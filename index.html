@@ -2259,6 +2259,7 @@
             <h3 class="pkg-card__name">Kurla Branch (Mumbai)</h3>
             <p style="color: var(--text-muted); font-size: 0.88rem; margin: 10px 0 12px;">Shop 45, 49, Mass Metropolis, Eastern Express Hwy, Near Kurla Signal, Kurla East, Mumbai - 400071</p>
             <p style="font-size: 0.85rem; margin-bottom: 6px; color: #e2e2e8;">Phone / WhatsApp: <a href="tel:+919137913083" style="color: var(--gold-soft); font-weight: 600;">+91 91379 13083</a></p>
+            <p style="font-size: 0.85rem; margin-bottom: 6px; color: #e2e2e8;">Support Email: <a href="mailto:[CLIENT_EMAIL_ID]" style="color: var(--gold-soft); font-weight: 600; word-break: break-word;">[CLIENT_EMAIL_ID]</a></p>
             <p style="font-size: 0.85rem; margin-bottom: 18px;">Instagram: <a id="contactKurlaIg" href="https://www.instagram.com/blinkevents_kurla" target="_blank" rel="noopener noreferrer" style="color: var(--rose); font-weight: 600;">@blinkevents_kurla ↗</a></p>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto;">
               <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=Mass+Metropolis+Kurla+East+Mumbai+400071" target="_blank" rel="noopener noreferrer" style="padding: 10px 12px; font-size: 0.84rem;">📍 Open in Maps</a>
@@ -2271,6 +2272,7 @@
             <h3 class="pkg-card__name">Vashi Branch (Navi Mumbai)</h3>
             <p style="color: var(--text-muted); font-size: 0.88rem; margin: 10px 0 12px;">Elite CHS, Plot No. 85, Juhu Nagar, Sector 10A, Vashi, Navi Mumbai - 400703</p>
             <p style="font-size: 0.85rem; margin-bottom: 6px; color: #e2e2e8;">Phone / WhatsApp: <a href="tel:+919833865567" style="color: var(--gold-soft); font-weight: 600;">+91 98338 65567</a></p>
+            <p style="font-size: 0.85rem; margin-bottom: 6px; color: #e2e2e8;">Support Email: <a href="mailto:[CLIENT_EMAIL_ID]" style="color: var(--gold-soft); font-weight: 600; word-break: break-word;">[CLIENT_EMAIL_ID]</a></p>
             <p style="font-size: 0.85rem; margin-bottom: 18px;">Instagram: <a id="contactVashiIg" href="https://www.instagram.com/blinkevent_vashi" target="_blank" rel="noopener noreferrer" style="color: var(--rose); font-weight: 600;">@blinkevent_vashi ↗</a></p>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto;">
               <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=Elite+CHS+Plot+85+Sector+10A+Vashi+Navi+Mumbai+400703" target="_blank" rel="noopener noreferrer" style="padding: 10px 12px; font-size: 0.84rem;">📍 Open in Maps</a>
@@ -2305,6 +2307,7 @@
         <button type="button" class="footer-link-btn js-open-policy" data-policy="terms">Terms &amp; Conditions</button>
         <button type="button" class="footer-link-btn js-open-policy" data-policy="refund">Refund &amp; Cancellation Policy</button>
       </nav>
+      <p style="color: var(--text-muted); font-size: 0.84rem;">Support Email: <a href="mailto:[CLIENT_EMAIL_ID]" style="color: var(--gold-soft); font-weight: 600;">[CLIENT_EMAIL_ID]</a></p>
       <p class="footer__bottom">© 2026 Blink Events. All Rights Reserved.</p>
     </div>
   </footer>
@@ -2462,6 +2465,7 @@
          ========================================================= */
       var BRAND = {
         name: 'BLINK EVENTS',
+        email: '[CLIENT_EMAIL_ID]',
         instagramHandle: '@blinkevents_kurla',
         instagramUrl: 'https://www.instagram.com/blinkevents_kurla',
         phoneDisplay: '+91 91379 13083',
@@ -2469,7 +2473,7 @@
       };
 
       var PAYMENT_CONFIG = {
-        razorpayKey: 'rzp_test_U3FOXcag8QFMIo',
+        razorpayKey: 'rzp_live_U8QIzNDulRoLln',
         venueAdvance: 750,
         gatewayFee: 45,
         expectedOnlineTotal: 795,
@@ -4988,7 +4992,7 @@
               currency: orderData.currency || 'INR',
               name: 'Blink Events',
               description: bookingBranch + ' Branch — ' + pricing.pkg.name + ' (' + roomLabel + ') \u2022 ' + slotStr + ' (' + formatDate(bookingDate) + ')',
-              prefill: { name: clean.customerName, email: clean.customerEmail || '', contact: clean.contactNumber },
+              prefill: { name: clean.customerName, email: clean.customerEmail || BRAND.email, contact: clean.contactNumber },
               theme: { color: '#20B152' },
               handler: function (response) {
                 paid = true;
@@ -5211,6 +5215,7 @@
           html: '<div class="policy-highlight">' +
                   '<div>Kurla Branch: <a href="tel:+919137913083" style="text-decoration:underline;">+91 91379 13083</a></div>' +
                   '<div style="margin-top:4px;">Vashi Branch: <a href="tel:+919833865567" style="text-decoration:underline;">+91 98338 65567</a></div>' +
+                  '<div style="margin-top:4px;">Support Email: <a href="mailto:[CLIENT_EMAIL_ID]" style="text-decoration:underline;">[CLIENT_EMAIL_ID]</a></div>' +
                 '</div>' +
                 '<h3>Kurla East Branch (Mumbai)</h3>' +
                 '<p>Shop 45, 49, Mass Metropolis, Eastern Express Hwy, Near Kurla Signal, Kurla East, Mumbai - 400071<br>Phone / WhatsApp: <a href="tel:+919137913083" style="color:var(--gold-soft);font-weight:600;">+91 91379 13083</a></p>' +
@@ -5228,6 +5233,7 @@
                 '<li>A copy of your confirmed booking is saved locally in your browser so you can view or download your PNG pass anytime.</li>' +
                 '<li>Online payments are processed through Razorpay Checkout. BLINK EVENTS does not store your card or UPI PIN details.</li>' +
                 '<li>For venue safety and security, premises are monitored by CCTV surveillance.</li>' +
+                '<li>For privacy inquiries or data requests, email us at <a href="mailto:[CLIENT_EMAIL_ID]" style="color:var(--gold-soft);font-weight:600;">[CLIENT_EMAIL_ID]</a>.</li>' +
                 '</ul>'
         },
         terms: {
@@ -5252,7 +5258,7 @@
                 '<li><strong>₹750 Venue Advance:</strong> Adjusted directly toward your total booking value. The remaining balance is payable at the venue.</li>' +
                 '<li><strong>₹45 Platform, Tax &amp; Gateway Charges:</strong> Covers online payment processing, platform, and applicable gateway charges. This ₹45 fee is separate from the ₹750 venue advance and is not credited toward your venue balance.</li>' +
                 '</ul>' +
-                '<p>For slot rescheduling or assistance, please contact us at <a href="tel:+919137913083" style="color:var(--gold-soft);font-weight:600;">+91 91379 13083</a> prior to your scheduled slot.</p>'
+                '<p>For slot rescheduling or assistance, please contact us at <a href="tel:+919137913083" style="color:var(--gold-soft);font-weight:600;">+91 91379 13083</a> or email <a href="mailto:[CLIENT_EMAIL_ID]" style="color:var(--gold-soft);font-weight:600;">[CLIENT_EMAIL_ID]</a> prior to your scheduled slot.</p>'
         }
       };
 
