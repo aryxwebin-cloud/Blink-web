@@ -1958,7 +1958,7 @@
           <span class="section__kicker">Live Availability &amp; Checkout</span>
           <h2>Book Your Celebration Slot</h2>
           <div class="gold-rule"></div>
-          <p>Select your date, consecutive hourly slot, optional add-ons, and confirm with ₹795 online advance (₹750 Venue Advance + ₹45 charges).</p>
+          <p>Select your date, consecutive hourly slot, optional add-ons, and confirm with ₹10 online advance (₹10 Venue Advance + ₹0 charges).</p> <!-- TEMP_10_TEST_MODE -->
         </div>
 
         <div class="booking-layout">
@@ -2092,7 +2092,7 @@
 
             <div style="margin-top: 20px;">
               <button type="submit" class="btn btn--rose" id="submitBtn" style="width: 100%; min-height: 54px;">
-                Pay ₹795 Online &amp; Confirm Booking
+                Pay ₹10 Online &amp; Confirm Booking
               </button>
             </div>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
@@ -2118,15 +2118,15 @@
               <div class="summary-paybox">
                 <div class="summary-paybox__row">
                   <span>Venue Advance</span>
-                  <b id="sumVenueAdvance">₹750</b>
+                  <b id="sumVenueAdvance">₹10</b>
                 </div>
                 <div class="summary-paybox__row">
                   <span>Platform, Tax &amp; Gateway Charges</span>
-                  <b id="sumGatewayFee">₹45</b>
+                  <b id="sumGatewayFee">₹0</b>
                 </div>
                 <div class="summary-paybox__row summary-paybox__total">
                   <span>Online Advance Payable</span>
-                  <b id="sumOnlinePay">₹795</b>
+                  <b id="sumOnlinePay">₹10</b>
                 </div>
               </div>
 
@@ -2136,7 +2136,7 @@
               </div>
 
               <p class="policy-note" id="paymentPolicyNote">
-                ₹750 Venue Advance is adjusted toward your total booking value. ₹45 covers platform, tax &amp; gateway charges and is not counted toward venue balance.
+                ₹10 Venue Advance is adjusted toward your total booking value. ₹0 covers platform, tax &amp; gateway charges (TEMP_10_TEST_MODE).
               </p>
             </div>
           </aside>
@@ -2474,9 +2474,9 @@
 
       var PAYMENT_CONFIG = {
         razorpayKey: 'rzp_live_U8QIzNDulRoLln',
-        venueAdvance: 750,
-        gatewayFee: 45,
-        expectedOnlineTotal: 795,
+        venueAdvance: 10, // TEMP_10_TEST_MODE (Original: 750)
+        gatewayFee: 0, // TEMP_10_TEST_MODE (Original: 45)
+        expectedOnlineTotal: 10, // TEMP_10_TEST_MODE (Original: 795)
         currency: 'INR',
         holdTtlMs: 5 * 60 * 1000 // 5-minute atomic temporary hold during checkout
       };
@@ -4930,9 +4930,9 @@
         try {
           pricing = computePricing();
           if (!isValidPositivePrice(pricing.totalBookingValue) ||
-              pricing.venueAdvance !== 750 ||
-              pricing.gatewayFee !== 45 ||
-              pricing.onlinePaymentAmount !== 795) {
+              pricing.venueAdvance !== 10 || // TEMP_10_TEST_MODE (Original: 750)
+              pricing.gatewayFee !== 0 || // TEMP_10_TEST_MODE (Original: 45)
+              pricing.onlinePaymentAmount !== 10) { // TEMP_10_TEST_MODE (Original: 795)
             throw new Error('Pricing validation failed');
           }
         } catch (priceErr) {
