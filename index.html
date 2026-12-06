@@ -1958,7 +1958,7 @@
           <span class="section__kicker">Live Availability &amp; Checkout</span>
           <h2>Book Your Celebration Slot</h2>
           <div class="gold-rule"></div>
-          <p>Select your date, consecutive hourly slot, optional add-ons, and confirm with ₹10 online advance (₹10 Venue Advance + ₹0 charges).</p> <!-- TEMP_10_TEST_MODE -->
+          <p>Select your date, consecutive hourly slot, optional add-ons, and confirm with ₹1 online advance (₹1 Venue Advance + ₹0 charges).</p> <!-- TEMP_1_TEST_MODE -->
         </div>
 
         <div class="booking-layout">
@@ -2092,7 +2092,7 @@
 
             <div style="margin-top: 20px;">
               <button type="submit" class="btn btn--rose" id="submitBtn" style="width: 100%; min-height: 54px;">
-                Pay ₹10 Online &amp; Confirm Booking
+                Pay ₹1 Online &amp; Confirm Booking
               </button>
             </div>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
@@ -2118,7 +2118,7 @@
               <div class="summary-paybox">
                 <div class="summary-paybox__row">
                   <span>Venue Advance</span>
-                  <b id="sumVenueAdvance">₹10</b>
+                  <b id="sumVenueAdvance">₹1</b>
                 </div>
                 <div class="summary-paybox__row">
                   <span>Platform, Tax &amp; Gateway Charges</span>
@@ -2126,7 +2126,7 @@
                 </div>
                 <div class="summary-paybox__row summary-paybox__total">
                   <span>Online Advance Payable</span>
-                  <b id="sumOnlinePay">₹10</b>
+                  <b id="sumOnlinePay">₹1</b>
                 </div>
               </div>
 
@@ -2136,7 +2136,7 @@
               </div>
 
               <p class="policy-note" id="paymentPolicyNote">
-                ₹10 Venue Advance is adjusted toward your total booking value. ₹0 covers platform, tax &amp; gateway charges (TEMP_10_TEST_MODE).
+                ₹1 Venue Advance is adjusted toward your total booking value. ₹0 covers platform, tax &amp; gateway charges (TEMP_1_TEST_MODE).
               </p>
             </div>
           </aside>
@@ -2474,9 +2474,9 @@
 
       var PAYMENT_CONFIG = {
         razorpayKey: 'rzp_live_U8QIzNDulRoLln',
-        venueAdvance: 10, // TEMP_10_TEST_MODE (Original: 750)
-        gatewayFee: 0, // TEMP_10_TEST_MODE (Original: 45)
-        expectedOnlineTotal: 10, // TEMP_10_TEST_MODE (Original: 795)
+        venueAdvance: 1, // TEMP_1_TEST_MODE (Original: 750)
+        gatewayFee: 0, // TEMP_1_TEST_MODE (Original: 45)
+        expectedOnlineTotal: 1, // TEMP_1_TEST_MODE (Original: 795)
         currency: 'INR',
         holdTtlMs: 5 * 60 * 1000 // 5-minute atomic temporary hold during checkout
       };
@@ -4930,9 +4930,9 @@
         try {
           pricing = computePricing();
           if (!isValidPositivePrice(pricing.totalBookingValue) ||
-              pricing.venueAdvance !== 10 || // TEMP_10_TEST_MODE (Original: 750)
-              pricing.gatewayFee !== 0 || // TEMP_10_TEST_MODE (Original: 45)
-              pricing.onlinePaymentAmount !== 10) { // TEMP_10_TEST_MODE (Original: 795)
+              pricing.venueAdvance !== 1 || // TEMP_1_TEST_MODE (Original: 750)
+              pricing.gatewayFee !== 0 || // TEMP_1_TEST_MODE (Original: 45)
+              pricing.onlinePaymentAmount !== 1) { // TEMP_1_TEST_MODE (Original: 795)
             throw new Error('Pricing validation failed');
           }
         } catch (priceErr) {
@@ -4986,16 +4986,31 @@
           .then(function (orderData) {
             if (!holdAcquired) throw makeSlotTakenError();
             var paid = false;
+            var finalizing = false;
+            var confirmedDone = false;
             var rzpOptions = {
               key: PAYMENT_CONFIG.razorpayKey,
-              amount: orderData.amount || pricing.onlinePaymentAmount * 100, // 79500 paise
+              amount: orderData.amount || pricing.onlinePaymentAmount * 100, // 100 paise (TEMP_1_TEST_MODE; Original: 79500)
               currency: orderData.currency || 'INR',
               name: 'Blink Events',
               description: bookingBranch + ' Branch — ' + pricing.pkg.name + ' (' + roomLabel + ') \u2022 ' + slotStr + ' (' + formatDate(bookingDate) + ')',
               prefill: { name: clean.customerName, email: clean.customerEmail || BRAND.email, contact: clean.contactNumber },
+              retry: { enabled: true },
               theme: { color: '#20B152' },
               handler: function (response) {
+                if (!response || !response.razorpay_payment_id) {
+                  state.processing = false;
+                  document.getElementById('submitBtn').disabled = false;
+                  statusEl.textContent = '';
+                  showNotice('Payment Verification Issue', 'Missing payment reference from Razorpay. Please contact ' + BRAND.phoneDisplay + ' if amount was debited.');
+                  return;
+                }
+                if (confirmedDone || finalizing) return;
                 paid = true;
+                finalizing = true;
+                if (db && typeof db.goOnline === 'function') {
+                  try { db.goOnline(); } catch (e) {}
+                }
                 var nowIso = new Date().toISOString();
                 var record = {
                   bookingId: pendingId,
@@ -5073,6 +5088,8 @@
 
                 finalizePromise
                   .then(function () {
+                    confirmedDone = true;
+                    finalizing = false;
                     saveBookingLocally(record);
                     syncBookingToGoogleSheet(record);
                     state.processing = false;
@@ -5083,6 +5100,7 @@
                     openConfirmation(record);
                   })
                   .catch(function (err) {
+                    finalizing = false;
                     console.error(err);
                     state.processing = false;
                     document.getElementById('submitBtn').disabled = false;
@@ -5097,7 +5115,7 @@
               },
               modal: {
                 ondismiss: function () {
-                  if (paid) return;
+                  if (paid || finalizing || confirmedDone) return;
                   releaseSlotHold(bookingBranch, roomType, bookingDate, startHour, duration, pendingId);
                   state.processing = false;
                   document.getElementById('submitBtn').disabled = false;
@@ -5109,6 +5127,7 @@
             if (orderData.orderId) rzpOptions.order_id = orderData.orderId;
             var rzp = new Razorpay(rzpOptions);
             rzp.on('payment.failed', function (resp) {
+              if (paid || finalizing || confirmedDone) return;
               releaseSlotHold(bookingBranch, roomType, bookingDate, startHour, duration, pendingId);
               state.processing = false;
               document.getElementById('submitBtn').disabled = false;
