@@ -1455,7 +1455,7 @@
         lookupBookingsUrl: ''
       };
 
-      var GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyKpS5jMyh6fUtVkPfCelhZVKb3XqwjjZn54_WZDXhBd-U3o-FiNxXgirDm7GOTBErN/exec';
+      var GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxhiQLEEOWzbi_kItWc1ruyOCQaf9ULNn8_IYvJZ6pITDjSXK7jisl-SuNFt7F2oJ-6/exec';
 
       var BOOKINGS_NODE = 'aryx_party_bookings';
       var LOCKS_NODE = 'aryx_party_locks';
@@ -2533,6 +2533,75 @@
             savePendingCheckout(canonicalPendingRecord);
             runPaymentRecovery('pre_checkout');
 
+            var graceCheckStarted = false;
+            var graceTimeoutId = null;
+            var gracePollId = null;
+            var lastFailureMessage = '';
+
+            function cancelGraceTimers() {
+              if (graceTimeoutId) { clearTimeout(graceTimeoutId); graceTimeoutId = null; }
+              if (gracePollId) { clearInterval(gracePollId); gracePollId = null; }
+            }
+
+            function handleRecoveredDuringGrace(fbRec) {
+              if (paid) return;
+              paid = true;
+              cancelGraceTimers();
+              closeModal(document.getElementById('noticeOverlay'));
+              processRecoveredConfirmation(fbRec, readPendingCheckout() || canonicalPendingRecord);
+            }
+
+            function startSixSecondVerification(failureDesc) {
+              if (paid || state.confirmedModalShown[pendingId]) return;
+              if (failureDesc) lastFailureMessage = failureDesc;
+              statusEl.textContent = 'Verifying payment status with server, please wait 6 seconds...';
+              runPaymentRecovery('upi_app_switch');
+
+              if (graceCheckStarted) return;
+              graceCheckStarted = true;
+
+              var checkFirebaseOnce = function () {
+                if (paid) return Promise.resolve(true);
+                return db.ref(BOOKINGS_NODE + '/' + pendingId).once('value')
+                  .then(function (snap) {
+                    var fbRec = snap ? snap.val() : null;
+                    if (fbRec && isBookingAuthoritativelyConfirmed(fbRec)) {
+                      handleRecoveredDuringGrace(fbRec);
+                      return true;
+                    }
+                    return false;
+                  });
+              };
+
+              gracePollId = setInterval(function () {
+                if (paid || state.confirmedModalShown[pendingId]) { cancelGraceTimers(); return; }
+                checkFirebaseOnce().catch(function () {});
+              }, 1500);
+
+              graceTimeoutId = setTimeout(function () {
+                cancelGraceTimers();
+                if (paid || state.confirmedModalShown[pendingId]) return;
+                checkFirebaseOnce()
+                  .then(function (confirmed) {
+                    if (confirmed || paid || state.confirmedModalShown[pendingId]) return;
+                    releaseSlotHold(bookingDateSnapshot, startHour, duration, pendingId);
+                    clearPendingCheckout(pendingId);
+                    detachRecoveryListener(pendingId);
+                    state.processing = false;
+                    document.getElementById('submitBtn').disabled = false;
+                    statusEl.textContent = '';
+                    showNotice('Payment Failed', lastFailureMessage || 'Payment could not be completed. Your slot hold has been released.');
+                  })
+                  .catch(function (err) {
+                    console.error('6-second verification read failed:', err);
+                    state.processing = false;
+                    document.getElementById('submitBtn').disabled = false;
+                    statusEl.textContent = '';
+                    toast('Could not verify payment status due to network error. Recovery remains active.', true);
+                  });
+              }, 6000);
+            }
+
             var rzpOptions = {
               key: PAYMENT_CONFIG.razorpayKey,
               amount: orderData.amount,
@@ -2559,6 +2628,7 @@
                 if (!payId || state.processedPaymentIds[payId]) return;
                 state.processedPaymentIds[payId] = true;
                 paid = true;
+                cancelGraceTimers();
                 statusEl.textContent = 'Finalizing confirmation\u2026';
 
                 verifyPaymentIfConfigured(pendingId, response)
@@ -2635,41 +2705,16 @@
               modal: {
                 ondismiss: function () {
                   if (paid) return;
-                  statusEl.textContent = 'Checking payment status\u2026';
-                  setTimeout(function () {
-                    if (paid) return;
-                    db.ref(BOOKINGS_NODE + '/' + pendingId).once('value')
-                      .then(function (snap) {
-                        var fbRec = snap ? snap.val() : null;
-                        if (fbRec && isBookingAuthoritativelyConfirmed(fbRec)) {
-                          paid = true;
-                          processRecoveredConfirmation(fbRec, readPendingCheckout() || canonicalPendingRecord);
-                          return;
-                        }
-                        releaseSlotHold(bookingDateSnapshot, startHour, duration, pendingId);
-                        clearPendingCheckout(pendingId);
-                        detachRecoveryListener(pendingId);
-                        state.processing = false;
-                        document.getElementById('submitBtn').disabled = false;
-                        statusEl.textContent = '';
-                        toast('Payment cancelled. Your slot hold has been released.', true);
-                      })
-                      .catch(function (err) {
-                        console.error('Dismiss verification read failed:', err);
-                        state.processing = false;
-                        document.getElementById('submitBtn').disabled = false;
-                        statusEl.textContent = '';
-                        toast('Could not verify payment status due to network error. Recovery remains active.', true);
-                      });
-                  }, 4000);
+                  startSixSecondVerification('');
                 }
               }
             };
             if (orderData.orderId) rzpOptions.order_id = orderData.orderId;
             var rzp = new Razorpay(rzpOptions);
             rzp.on('payment.failed', function (resp) {
-              statusEl.textContent = '';
-              showNotice('Payment Failed', (resp && resp.error && resp.error.description) ? resp.error.description : 'Payment failed. You may retry inside checkout.');
+              if (paid) return;
+              var desc = (resp && resp.error && resp.error.description) ? resp.error.description : '';
+              startSixSecondVerification(desc);
             });
             rzp.open();
           })
