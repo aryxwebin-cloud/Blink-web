@@ -2797,18 +2797,16 @@
       var BACKEND_CONFIG = {
         enabled: false,
         createOrderUrl: '',
-        verifyPaymentUrl: '',
-        recoveryStatusUrl: ''
+        verifyPaymentUrl: ''
       };
 
       var BOOKINGS_NODE = 'aryx_demo_bookings';
-      var PUBLIC_STATUS_NODE = 'booking_status_public';
       var LOCKS_NODE = 'slot_locks';
       var SETTINGS_NODE = 'site_settings';
       var OFFICIAL_RECEPTION_WA = '919137913083';
       var DEFAULT_GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzHQZoXHKgVOO-CbMYL_rQBB3hSSdMvJlk_gLeeBZi8pJwhUXQfYvuricCjabu04vnolw/exec';
       var GOOGLE_SHEET_WEBHOOK_URL = DEFAULT_GOOGLE_SHEET_WEBHOOK_URL;
-      var sheetSyncStateMap = {};
+      var syncedSheetCreateIds = {};
 
       function isValidGoogleScriptWebhookUrl(url) {
         if (typeof url !== 'string') return false;
@@ -2822,77 +2820,56 @@
         }
       }
 
-      function buildSheetEventId(act, record) {
-        return [
-          act || 'upsert',
-          (record && record.bookingId) || '',
-          (record && record.razorpayPaymentId) || '',
-          (record && record.paymentStatus) || '',
-          (record && record.bookingStatus) || ''
-        ].join('|');
-      }
-
-      function syncBookingToGoogleSheet(record, actionOverride, attempt) {
+      function syncBookingToGoogleSheet(bookingData, eventType) {
         try {
-          if (!record || typeof record !== 'object' || !record.bookingId) return Promise.resolve({ ok: false, skipped: true });
-          var act = actionOverride || 'upsert';
-          var tryNum = Number(attempt || 0);
-          var eventId = buildSheetEventId(act, record);
-          var existingState = sheetSyncStateMap[eventId];
-          if (tryNum === 0 && existingState && (existingState === 'synced' || existingState === 'in_flight')) {
-            return Promise.resolve({ ok: existingState === 'synced', deduped: true });
+          if (!bookingData || typeof bookingData !== 'object' || !bookingData.bookingId) {
+            return Promise.resolve();
+          }
+          var resolvedEventType = eventType || 'booking_created';
+          var act = (resolvedEventType === 'booking_created' || resolvedEventType === 'booking_confirmed' || resolvedEventType === 'create')
+            ? 'create'
+            : (resolvedEventType === 'booking_status_updated' ? 'updateStatus' : resolvedEventType);
+          var dedupeKey = resolvedEventType + '|' + bookingData.bookingId;
+          if (resolvedEventType === 'booking_created' || resolvedEventType === 'booking_confirmed') {
+            if (syncedSheetCreateIds[dedupeKey]) return Promise.resolve();
+            syncedSheetCreateIds[dedupeKey] = true;
+          } else {
+            var nowTs = Date.now();
+            if (syncedSheetCreateIds[dedupeKey] && (nowTs - syncedSheetCreateIds[dedupeKey] < 2000)) {
+              return Promise.resolve();
+            }
+            syncedSheetCreateIds[dedupeKey] = nowTs;
           }
           var url = isValidGoogleScriptWebhookUrl(GOOGLE_SHEET_WEBHOOK_URL)
             ? GOOGLE_SHEET_WEBHOOK_URL.trim()
             : DEFAULT_GOOGLE_SHEET_WEBHOOK_URL;
-          if (!url) return Promise.resolve({ ok: false, skipped: true });
+          if (!url) return Promise.resolve();
 
-          sheetSyncStateMap[eventId] = 'in_flight';
-          var payload = Object.assign({
-            action: act,
-            eventId: eventId,
-            eventTimestamp: new Date().toISOString()
-          }, record);
+          var payload = Object.assign({}, bookingData, {
+            action: bookingData.action || act,
+            eventType: resolvedEventType,
+            timestamp: bookingData.timestamp || new Date().toISOString()
+          });
 
           return fetch(url, {
             method: 'POST',
+            mode: 'no-cors',
+            keepalive: true,
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
-          }).then(function (res) {
-            if (!res.ok) throw new Error('HTTP_' + res.status);
-            return res.json().catch(function () { return null; });
-          }).then(function (data) {
-            if (data && data.ok === true) {
-              sheetSyncStateMap[eventId] = 'synced';
-              record.sheetsSyncStatus = 'synced';
-              return { ok: true, data: data };
-            }
-            throw new Error((data && data.error) ? data.error : 'UNCONFIRMED_SHEETS_RESPONSE');
           }).catch(function (err) {
-            if (tryNum < 3) {
-              var delay = 1500 * Math.pow(2, tryNum);
-              return new Promise(function (resolve) {
-                setTimeout(function () {
-                  resolve(syncBookingToGoogleSheet(record, act, tryNum + 1));
-                }, delay);
-              });
-            }
-            sheetSyncStateMap[eventId] = 'failed';
-            record.sheetsSyncStatus = 'failed';
             if (typeof console !== 'undefined' && console.warn) {
-              console.warn('Google Sheets sync failed after retries (non-blocking):', err);
+              console.warn('Google Sheets sync dispatch error (non-blocking):', err);
             }
-            return { ok: false, error: err && err.message ? err.message : 'sync_failed' };
           });
         } catch (err) {
           if (typeof console !== 'undefined' && console.warn) {
             console.warn('Google Sheets sync skipped:', err);
           }
-          return Promise.resolve({ ok: false, error: 'sync_exception' });
+          return Promise.resolve();
         }
       }
       var HISTORY_KEY = 'aryx_booking_history_v1';
-      var PENDING_CHECKOUT_KEY = 'blink_pending_checkout_v1';
 
       /*
        * AUTHORITATIVE DEFAULT VENUE GALLERY ASSETS (5 PER CATEGORY)
@@ -4595,10 +4572,7 @@
       function isActiveBookingRecord(b) {
         if (!b || typeof b !== 'object') return false;
         var st = String(b.bookingStatus || b.status || 'confirmed').toLowerCase();
-        var pst = String(b.paymentStatus || '').toLowerCase();
-        if (st === 'cancelled' || st === 'canceled' || st === 'released' || st === 'failed' || st === 'pending') return false;
-        if (pst === 'failed' || pst === 'cancelled') return false;
-        return st === 'confirmed';
+        return st !== 'cancelled' && st !== 'canceled' && st !== 'released';
       }
 
       function resolveBookingRoomTypeSafe(b) {
@@ -5314,63 +5288,6 @@
         statusEl.textContent = 'Verifying slot availability\u2026';
 
         var holdAcquired = false;
-        var createdAtIso = new Date().toISOString();
-        var baseRecord = {
-          bookingId: pendingId,
-          branch: bookingBranch,
-          category: pricing.pkg.category,
-          roomType: roomType,
-          roomLabel: roomLabel,
-          customerName: clean.customerName,
-          contactNumber: clean.customerName ? clean.contactNumber : '',
-          whatsappNumber: clean.whatsappNumber,
-          celebrationType: clean.celebrationType,
-          bookingDate: bookingDate,
-          date: bookingDate,
-          startHour: startHour,
-          startTime: formatHour12(startHour),
-          endTime: formatHour12(startHour + duration),
-          slot: slotStr,
-          durationHours: duration,
-          packageId: pricing.pkg.id,
-          packageName: pricing.pkg.name,
-          packagePrice: pricing.pkg.price,
-          baseGuests: pricing.pkg.baseGuests,
-          totalPersons: pricing.persons,
-          extraGuests: pricing.extraGuests,
-          extraGuestRate: pricing.extraGuestRate,
-          extraGuestCharge: pricing.extraGuestCharge,
-          selectedAddons: pricing.selectedAddonObjs.map(function (a) { return a.name; }),
-          addonsTotal: pricing.addonsTotal,
-          totalBookingValue: pricing.totalBookingValue,
-          venueAdvance: pricing.venueAdvance,
-          gatewayFee: pricing.gatewayFee,
-          onlinePaymentAmount: pricing.onlinePaymentAmount,
-          balanceAtVenue: pricing.balanceAtVenue,
-          razorpayOrderId: '',
-          razorpayPaymentId: '',
-          paymentStatus: 'created',
-          paymentMethod: '',
-          paymentApp: 'Not Provided by Gateway',
-          upiFlow: '',
-          maskedVpa: '',
-          signatureVerificationStatus: BACKEND_CONFIG.enabled ? 'pending_verification' : 'client_only_not_verified',
-          paymentCurrency: PAYMENT_CONFIG.currency || 'INR',
-          paymentCreatedAt: createdAtIso,
-          paymentConfirmedAt: '',
-          webhookEventName: '',
-          webhookProcessingStatus: BACKEND_CONFIG.enabled ? 'awaiting_webhook' : 'not_configured',
-          sheetsSyncStatus: 'pending',
-          firebaseSyncStatus: 'pending',
-          paymentFailureReason: '',
-          appSwitchCount: 0,
-          lastVisibilityReturnAt: '',
-          bookingStatus: 'pending',
-          status: 'pending',
-          createdAt: createdAtIso,
-          updatedAt: createdAtIso
-        };
-
         acquireSlotHold(bookingBranch, roomType, bookingDate, startHour, duration, pendingId)
           .then(function () {
             holdAcquired = true;
@@ -5389,8 +5306,7 @@
                   packageId: pricing.pkg.id,
                   totalPersons: pricing.persons,
                   selectedAddons: pricing.selectedAddonObjs.map(function (a) { return a.id; }),
-                  pendingBookingId: pendingId,
-                  bookingPayload: baseRecord
+                  pendingBookingId: pendingId
                 })
               }).then(function (r) { return r.json(); });
             }
@@ -5398,57 +5314,9 @@
           })
           .then(function (orderData) {
             if (!holdAcquired) throw makeSlotTakenError();
-            if (orderData && orderData.orderId) {
-              baseRecord.razorpayOrderId = orderData.orderId;
-            }
-            persistPendingCheckout(baseRecord);
-            writePublicStatusProjection(baseRecord);
-            if (!BACKEND_CONFIG.enabled) {
-              db.ref(BOOKINGS_NODE + '/' + pendingId).set(baseRecord).catch(function () {});
-            }
-            syncBookingToGoogleSheet(baseRecord, 'booking_created');
-
             var paid = false;
             var finalizing = false;
             var confirmedDone = false;
-            var switchedAway = false;
-            var reconcileTimer = null;
-
-            function cleanupAppSwitchListeners() {
-              document.removeEventListener('visibilitychange', onVisibilityChange);
-              window.removeEventListener('focus', onWindowReturn);
-              window.removeEventListener('pageshow', onWindowReturn);
-              if (reconcileTimer) { clearTimeout(reconcileTimer); reconcileTimer = null; }
-            }
-
-            function onVisibilityChange() {
-              if (paid || finalizing || confirmedDone) return;
-              if (document.hidden) {
-                switchedAway = true;
-                baseRecord.appSwitchCount = (baseRecord.appSwitchCount || 0) + 1;
-                baseRecord.updatedAt = new Date().toISOString();
-                persistPendingCheckout(baseRecord);
-              } else if (switchedAway) {
-                onWindowReturn();
-              }
-            }
-
-            function onWindowReturn() {
-              if (paid || finalizing || confirmedDone || !switchedAway) return;
-              baseRecord.lastVisibilityReturnAt = new Date().toISOString();
-              baseRecord.updatedAt = baseRecord.lastVisibilityReturnAt;
-              persistPendingCheckout(baseRecord);
-              if (reconcileTimer) clearTimeout(reconcileTimer);
-              reconcileTimer = setTimeout(function () {
-                if (paid || finalizing || confirmedDone) return;
-                reconcilePendingCheckout(baseRecord, 'app_switch_return');
-              }, 2200);
-            }
-
-            document.addEventListener('visibilitychange', onVisibilityChange);
-            window.addEventListener('focus', onWindowReturn);
-            window.addEventListener('pageshow', onWindowReturn);
-
             var rzpOptions = {
               key: PAYMENT_CONFIG.razorpayKey,
               amount: orderData.amount || pricing.onlinePaymentAmount * 100, // 100 paise (TEMP_1_TEST_MODE; Original: 79500)
@@ -5460,7 +5328,6 @@
               theme: { color: '#20B152' },
               handler: function (response) {
                 if (!response || !response.razorpay_payment_id) {
-                  cleanupAppSwitchListeners();
                   state.processing = false;
                   document.getElementById('submitBtn').disabled = false;
                   statusEl.textContent = '';
@@ -5468,26 +5335,52 @@
                   return;
                 }
                 if (confirmedDone || finalizing) return;
-                cleanupAppSwitchListeners();
                 paid = true;
                 finalizing = true;
                 if (db && typeof db.goOnline === 'function') {
                   try { db.goOnline(); } catch (e) {}
                 }
                 var nowIso = new Date().toISOString();
-                var record = Object.assign({}, baseRecord, {
-                  razorpayOrderId: response.razorpay_order_id || baseRecord.razorpayOrderId || '',
+                var record = {
+                  bookingId: pendingId,
+                  branch: bookingBranch,
+                  category: pricing.pkg.category,
+                  roomType: roomType,
+                  roomLabel: roomLabel,
+                  customerName: clean.customerName,
+                  contactNumber: clean.contactNumber,
+                  whatsappNumber: clean.whatsappNumber,
+                  celebrationType: clean.celebrationType,
+                  bookingDate: bookingDate,
+                  date: bookingDate,
+                  startHour: startHour,
+                  startTime: formatHour12(startHour),
+                  endTime: formatHour12(startHour + duration),
+                  slot: slotStr,
+                  durationHours: duration,
+                  packageId: pricing.pkg.id,
+                  packageName: pricing.pkg.name,
+                  packagePrice: pricing.pkg.price,
+                  baseGuests: pricing.pkg.baseGuests,
+                  totalPersons: pricing.persons,
+                  extraGuests: pricing.extraGuests,
+                  extraGuestRate: pricing.extraGuestRate,
+                  extraGuestCharge: pricing.extraGuestCharge,
+                  selectedAddons: pricing.selectedAddonObjs.map(function (a) { return a.name; }),
+                  addonsTotal: pricing.addonsTotal,
+                  totalBookingValue: pricing.totalBookingValue,
+                  venueAdvance: pricing.venueAdvance,         // 750
+                  gatewayFee: pricing.gatewayFee,             // 45
+                  onlinePaymentAmount: pricing.onlinePaymentAmount, // 795
+                  balanceAtVenue: pricing.balanceAtVenue,     // totalBookingValue - 750
+                  razorpayOrderId: response.razorpay_order_id || orderData.orderId || '',
                   razorpayPaymentId: response.razorpay_payment_id || '',
-                  paymentMethod: (response.method && String(response.method).toLowerCase() === 'upi') ? 'UPI' : (response.method || 'Not Provided by Gateway'),
-                  paymentApp: 'Not Provided by Gateway',
-                  paymentStatus: BACKEND_CONFIG.enabled ? 'paid_verified' : 'paid_client_unverified',
-                  signatureVerificationStatus: BACKEND_CONFIG.enabled ? 'verified' : 'client_only_not_verified',
-                  paymentConfirmedAt: nowIso,
-                  firebaseSyncStatus: 'syncing',
+                  paymentStatus: BACKEND_CONFIG.enabled ? 'paid_verified' : 'paid_client_unverified_demo',
                   bookingStatus: 'confirmed',
                   status: 'confirmed',
+                  createdAt: nowIso,
                   updatedAt: nowIso
-                });
+                };
 
                 statusEl.textContent = 'Finalizing confirmation\u2026';
 
@@ -5507,12 +5400,6 @@
                       }).then(function (r) {
                         if (!r.ok) throw new Error('verify-failed');
                         return r.json();
-                      }).then(function (verifiedJson) {
-                        if (verifiedJson && verifiedJson.booking) {
-                          record = Object.assign({}, record, verifiedJson.booking);
-                        }
-                        record.firebaseSyncStatus = 'synced';
-                        return record;
                       }).catch(function (verifyErr) {
                         return rollbackConfirmedSlotLock(bookingBranch, roomType, bookingDate, startHour, duration, pendingId)
                           .then(function () { throw verifyErr; }, function () { throw verifyErr; });
@@ -5521,10 +5408,7 @@
                 } else {
                   finalizePromise = confirmSlotLock(bookingBranch, roomType, bookingDate, startHour, duration, pendingId)
                     .then(function () {
-                      record.firebaseSyncStatus = 'synced';
-                      return db.ref(BOOKINGS_NODE + '/' + pendingId).set(record).then(function () {
-                        return writePublicStatusProjection(record);
-                      }).catch(function (writeErr) {
+                      return db.ref(BOOKINGS_NODE + '/' + pendingId).set(record).catch(function (writeErr) {
                         return rollbackConfirmedSlotLock(bookingBranch, roomType, bookingDate, startHour, duration, pendingId)
                           .then(function () { throw writeErr; }, function () { throw writeErr; });
                       });
@@ -5535,10 +5419,8 @@
                   .then(function () {
                     confirmedDone = true;
                     finalizing = false;
-                    clearPendingCheckout();
-                    hideRecoveryBanner();
                     saveBookingLocally(record);
-                    syncBookingToGoogleSheet(record, 'payment_confirmed');
+                    syncBookingToGoogleSheet(record, 'booking_confirmed').catch(function () {});
                     state.processing = false;
                     document.getElementById('submitBtn').disabled = false;
                     statusEl.textContent = '';
@@ -5563,18 +5445,6 @@
               modal: {
                 ondismiss: function () {
                   if (paid || finalizing || confirmedDone) return;
-                  cleanupAppSwitchListeners();
-                  var cancelIso = new Date().toISOString();
-                  var cancelledRec = Object.assign({}, baseRecord, {
-                    paymentStatus: 'cancelled',
-                    bookingStatus: 'cancelled',
-                    status: 'cancelled',
-                    paymentFailureReason: 'Customer dismissed Razorpay modal',
-                    updatedAt: cancelIso
-                  });
-                  writePublicStatusProjection(cancelledRec);
-                  syncBookingToGoogleSheet(cancelledRec, 'payment_cancelled');
-                  clearPendingCheckout();
                   releaseSlotHold(bookingBranch, roomType, bookingDate, startHour, duration, pendingId);
                   state.processing = false;
                   document.getElementById('submitBtn').disabled = false;
@@ -5587,26 +5457,11 @@
             var rzp = new Razorpay(rzpOptions);
             rzp.on('payment.failed', function (resp) {
               if (paid || finalizing || confirmedDone) return;
-              cleanupAppSwitchListeners();
-              var failIso = new Date().toISOString();
-              var failReason = (resp && resp.error && (resp.error.description || resp.error.reason)) ? (resp.error.description || resp.error.reason) : 'Payment could not be completed';
-              var failedRec = Object.assign({}, baseRecord, {
-                razorpayPaymentId: (resp && resp.error && resp.error.metadata && resp.error.metadata.payment_id) ? resp.error.metadata.payment_id : baseRecord.razorpayPaymentId,
-                razorpayOrderId: (resp && resp.error && resp.error.metadata && resp.error.metadata.order_id) ? resp.error.metadata.order_id : baseRecord.razorpayOrderId,
-                paymentStatus: 'failed',
-                bookingStatus: 'failed',
-                status: 'failed',
-                paymentFailureReason: failReason,
-                updatedAt: failIso
-              });
-              writePublicStatusProjection(failedRec);
-              syncBookingToGoogleSheet(failedRec, 'payment_failed');
-              clearPendingCheckout();
               releaseSlotHold(bookingBranch, roomType, bookingDate, startHour, duration, pendingId);
               state.processing = false;
               document.getElementById('submitBtn').disabled = false;
               statusEl.textContent = '';
-              showNotice('Payment Failed', failReason + '. Slot hold released.');
+              showNotice('Payment Failed', (resp && resp.error && resp.error.description) ? resp.error.description : 'Payment could not be completed. Slot hold released.');
             });
             rzp.open();
           })
@@ -5639,186 +5494,14 @@
       }
       function saveBookingLocally(rec) {
         try {
-          if (!rec || !rec.bookingId) return;
           var list = readHistory();
-          var idx = -1;
-          for (var i = 0; i < list.length; i++) {
-            if (list[i] && list[i].bookingId === rec.bookingId) { idx = i; break; }
-          }
-          if (idx >= 0) {
-            list[idx] = Object.assign({}, list[idx], rec);
-          } else {
+          var exists = list.some(function (x) { return x.bookingId === rec.bookingId; });
+          if (!exists) {
             list.unshift(rec);
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
           }
-          localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
           refreshCount();
         } catch (e) { console.error(e); }
-      }
-
-      function persistPendingCheckout(rec) {
-        try {
-          if (!rec || !rec.bookingId) return;
-          localStorage.setItem(PENDING_CHECKOUT_KEY, JSON.stringify(rec));
-        } catch (e) {}
-      }
-
-      function readPendingCheckout() {
-        try {
-          var raw = localStorage.getItem(PENDING_CHECKOUT_KEY);
-          if (!raw) return null;
-          var parsed = JSON.parse(raw);
-          return (parsed && parsed.bookingId) ? parsed : null;
-        } catch (e) { return null; }
-      }
-
-      function clearPendingCheckout() {
-        try { localStorage.removeItem(PENDING_CHECKOUT_KEY); } catch (e) {}
-      }
-
-      function buildPublicStatusProjection(rec) {
-        if (!rec || !rec.bookingId) return null;
-        return {
-          bookingId: rec.bookingId,
-          branch: rec.branch || 'Kurla',
-          roomType: rec.roomType || 'couples',
-          roomLabel: rec.roomLabel || '',
-          customerName: rec.customerName || 'Guest',
-          celebrationType: rec.celebrationType || 'Celebration',
-          bookingDate: rec.bookingDate || rec.date || '',
-          slot: rec.slot || '',
-          startHour: rec.startHour || 0,
-          durationHours: rec.durationHours || 1,
-          packageName: rec.packageName || '',
-          totalBookingValue: Number(rec.totalBookingValue || 0),
-          venueAdvance: Number(rec.venueAdvance || 0),
-          gatewayFee: Number(rec.gatewayFee || 0),
-          onlinePaymentAmount: Number(rec.onlinePaymentAmount || 0),
-          balanceAtVenue: Number(rec.balanceAtVenue || 0),
-          razorpayOrderId: rec.razorpayOrderId || '',
-          razorpayPaymentId: rec.razorpayPaymentId || '',
-          paymentStatus: rec.paymentStatus || 'created',
-          paymentMethod: rec.paymentMethod || '',
-          paymentApp: rec.paymentApp || 'Not Provided by Gateway',
-          signatureVerificationStatus: rec.signatureVerificationStatus || 'pending_verification',
-          bookingStatus: rec.bookingStatus || 'pending',
-          updatedAt: rec.updatedAt || new Date().toISOString()
-        };
-      }
-
-      function writePublicStatusProjection(rec) {
-        try {
-          if (!db || !rec || !rec.bookingId) return Promise.resolve();
-          var proj = buildPublicStatusProjection(rec);
-          if (!proj) return Promise.resolve();
-          return db.ref(PUBLIC_STATUS_NODE + '/' + rec.bookingId).set(proj).catch(function () {});
-        } catch (e) {
-          return Promise.resolve();
-        }
-      }
-
-      function hideRecoveryBanner() {
-        var el = document.getElementById('blinkRecoveryBanner');
-        if (el) el.remove();
-      }
-
-      function showRecoveryBanner(pendingRec, statusMsg) {
-        if (!pendingRec || !pendingRec.bookingId) return;
-        var el = document.getElementById('blinkRecoveryBanner');
-        if (!el) {
-          el = document.createElement('div');
-          el.id = 'blinkRecoveryBanner';
-          el.style.cssText = 'position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;margin:0 auto;z-index:9999;background:#181412;border:1px solid #d4af37;border-radius:14px;padding:14px 16px;box-shadow:0 12px 34px rgba(0,0,0,.65);color:#f5efe6;display:flex;flex-direction:column;gap:8px;font-family:inherit;';
-          document.body.appendChild(el);
-        }
-        el.innerHTML = '';
-        var title = document.createElement('div');
-        title.style.cssText = 'font-weight:700;font-size:14px;color:#f4d378;';
-        title.textContent = 'Payment Recovery — ' + pendingRec.bookingId;
-        var desc = document.createElement('div');
-        desc.style.cssText = 'font-size:12.5px;line-height:1.45;color:#e4dccf;';
-        desc.textContent = statusMsg || 'Checking your UPI / Razorpay payment status...';
-        var row = document.createElement('div');
-        row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;';
-        var checkBtn = document.createElement('button');
-        checkBtn.type = 'button';
-        checkBtn.className = 'btn btn--gold';
-        checkBtn.style.cssText = 'padding:7px 12px;font-size:12px;';
-        checkBtn.textContent = 'Check Payment Status';
-        checkBtn.addEventListener('click', function () {
-          reconcilePendingCheckout(pendingRec, 'manual_retry');
-        });
-        var dismissBtn = document.createElement('button');
-        dismissBtn.type = 'button';
-        dismissBtn.className = 'btn btn--ghost';
-        dismissBtn.style.cssText = 'padding:7px 12px;font-size:12px;';
-        dismissBtn.textContent = 'Dismiss';
-        dismissBtn.addEventListener('click', function () {
-          clearPendingCheckout();
-          hideRecoveryBanner();
-        });
-        row.appendChild(checkBtn);
-        row.appendChild(dismissBtn);
-        el.appendChild(title);
-        el.appendChild(desc);
-        el.appendChild(row);
-      }
-
-      function fetchReconciledBookingStatus(bookingId) {
-        if (!bookingId) return Promise.resolve(null);
-        if (BACKEND_CONFIG.enabled && BACKEND_CONFIG.recoveryStatusUrl) {
-          var sep = BACKEND_CONFIG.recoveryStatusUrl.indexOf('?') === -1 ? '?' : '&';
-          return fetch(BACKEND_CONFIG.recoveryStatusUrl + sep + 'bookingId=' + encodeURIComponent(bookingId))
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (data) { return (data && data.booking) ? data.booking : null; })
-            .catch(function () { return null; });
-        }
-        if (!db) return Promise.resolve(null);
-        return db.ref(PUBLIC_STATUS_NODE + '/' + bookingId).once('value').then(function (snap) {
-          if (snap && snap.exists()) return snap.val();
-          return db.ref(BOOKINGS_NODE + '/' + bookingId).once('value').then(function (bSnap) {
-            return (bSnap && bSnap.exists()) ? bSnap.val() : null;
-          }).catch(function () { return null; });
-        }).catch(function () { return null; });
-      }
-
-      function reconcilePendingCheckout(pendingRec, triggerSource) {
-        if (!pendingRec || !pendingRec.bookingId) return Promise.resolve(false);
-        return fetchReconciledBookingStatus(pendingRec.bookingId).then(function (remote) {
-          if (!remote) {
-            if (triggerSource === 'page_load_recovery' || triggerSource === 'manual_retry') {
-              showRecoveryBanner(pendingRec, 'Your previous checkout (' + pendingRec.bookingId + ') is still awaiting confirmation. If you completed UPI payment, tap "Check Payment Status".');
-            }
-            return false;
-          }
-          var merged = Object.assign({}, pendingRec, remote);
-          var bSt = String(merged.bookingStatus || merged.status || '').toLowerCase();
-          var pSt = String(merged.paymentStatus || '').toLowerCase();
-          if (bSt === 'confirmed' || pSt === 'paid_verified' || pSt === 'paid_client_unverified' || pSt === 'captured') {
-            merged.bookingStatus = 'confirmed';
-            merged.status = 'confirmed';
-            clearPendingCheckout();
-            hideRecoveryBanner();
-            saveBookingLocally(merged);
-            syncBookingToGoogleSheet(merged, 'payment_recovered');
-            state.processing = false;
-            var btn = document.getElementById('submitBtn');
-            if (btn) btn.disabled = false;
-            var stEl = document.getElementById('formStatus');
-            if (stEl) stEl.textContent = '';
-            renderSlotGrid();
-            openConfirmation(merged);
-            return true;
-          }
-          if (bSt === 'failed' || pSt === 'failed' || bSt === 'cancelled' || pSt === 'cancelled') {
-            clearPendingCheckout();
-            hideRecoveryBanner();
-            releaseSlotHold(merged.branch || 'Kurla', merged.roomType || 'couples', merged.bookingDate || merged.date || '', Number(merged.startHour || 0), Number(merged.durationHours || 1), merged.bookingId);
-            showNotice('Payment Not Completed', merged.paymentFailureReason || 'Your previous payment attempt did not succeed. Your slot hold has been released.');
-            return false;
-          }
-          showRecoveryBanner(merged, 'Payment is currently "' + (pSt || 'pending') + '". Tap "Check Payment Status" after completing UPI approval.');
-          return false;
-        });
       }
       function refreshCount() {
         var n = readHistory().length;
@@ -7611,7 +7294,7 @@
           countdownEl.textContent = res.text;
         }
 
-        verifyRef = db.ref(PUBLIC_STATUS_NODE + '/' + bookingId);
+        verifyRef = db.ref(BOOKINGS_NODE + '/' + bookingId);
         verifyRef.on('value', function (snap) {
           if (!snap.exists()) {
             latestBooking = null;
@@ -7699,22 +7382,6 @@
           var verifyId = params.get('verify');
           if (verifyId !== null) {
             initVerifyPassMode(verifyId.trim());
-            return;
-          }
-          var pending = readPendingCheckout();
-          var urlBookingId = params.get('booking_id') || params.get('bookingId') || '';
-          var urlPaymentId = params.get('razorpay_payment_id') || '';
-          if (pending && (!urlBookingId || pending.bookingId === urlBookingId)) {
-            if (urlPaymentId && !pending.razorpayPaymentId) {
-              pending.razorpayPaymentId = urlPaymentId;
-            }
-            setTimeout(function () {
-              reconcilePendingCheckout(pending, 'page_load_recovery');
-            }, 600);
-          } else if (urlBookingId) {
-            setTimeout(function () {
-              reconcilePendingCheckout({ bookingId: urlBookingId, razorpayPaymentId: urlPaymentId }, 'redirect_recovery');
-            }, 600);
           }
         } catch (e) {
           console.error('URL mode routing error:', e);
