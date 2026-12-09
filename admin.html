@@ -2089,7 +2089,7 @@
       var BOOKINGS_PATH = 'aryx_demo_bookings';
       var SLOT_LOCKS_PATH = 'slot_locks';
       var SITE_SETTINGS_PATH = 'site_settings';
-      var DEFAULT_GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbze_83CIQwWF4syE7uBX5lwDozvD9nR8eCATVZ3-uY_0zY2l2hv5817WTCZM9QS4JXA/exec';
+      var DEFAULT_GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzHQZoXHKgVOO-CbMYL_rQBB3hSSdMvJlk_gLeeBZi8pJwhUXQfYvuricCjabu04vnolw/exec';
       var recentSheetDispatches = {};
 
       function isValidGoogleScriptWebhookUrl(url) {
@@ -2109,32 +2109,54 @@
         return isValidGoogleScriptWebhookUrl(custom) ? custom.trim() : DEFAULT_GOOGLE_SHEET_WEBHOOK_URL;
       }
 
-      function syncToSheet(payload) {
+      function syncToSheet(payload, attempt) {
         try {
-          if (!payload || typeof payload !== 'object' || !payload.action) return;
+          if (!payload || typeof payload !== 'object' || !payload.action) return Promise.resolve({ ok: false, skipped: true });
           var url = getActiveGoogleSheetWebhookUrl();
-          if (!isValidGoogleScriptWebhookUrl(url)) return;
+          if (!isValidGoogleScriptWebhookUrl(url)) return Promise.resolve({ ok: false, skipped: true });
 
-          var dedupeKey = payload.action + '|' + (payload.bookingId || '') + '|' + JSON.stringify(payload);
+          var tryNum = Number(attempt || 0);
+          var eventId = payload.eventId || (payload.action + '|' + (payload.bookingId || '') + '|' + (payload.razorpayPaymentId || '') + '|' + (payload.paymentStatus || '') + '|' + (payload.bookingStatus || ''));
           var now = Date.now();
-          if (payload.action === 'create' && recentSheetDispatches[dedupeKey]) return;
-          if (recentSheetDispatches[dedupeKey] && (now - recentSheetDispatches[dedupeKey] < 2000)) return;
-          recentSheetDispatches[dedupeKey] = now;
+          if (tryNum === 0 && recentSheetDispatches[eventId] === 'synced') return Promise.resolve({ ok: true, deduped: true });
+          if (tryNum === 0 && recentSheetDispatches[eventId] === 'in_flight') return Promise.resolve({ ok: false, deduped: true });
 
-          fetch(url, {
+          recentSheetDispatches[eventId] = 'in_flight';
+          var bodyObj = Object.assign({ eventId: eventId, eventTimestamp: new Date().toISOString() }, payload);
+
+          return fetch(url, {
             method: 'POST',
-            mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          }).catch(function (err) {
-            if (typeof console !== 'undefined' && console.warn) {
-              console.warn('Google Sheets sync dispatch error (non-blocking):', err);
+            body: JSON.stringify(bodyObj)
+          }).then(function (res) {
+            if (!res.ok) throw new Error('HTTP_' + res.status);
+            return res.json().catch(function () { return null; });
+          }).then(function (data) {
+            if (data && data.ok === true) {
+              recentSheetDispatches[eventId] = 'synced';
+              return { ok: true, data: data };
             }
+            throw new Error((data && data.error) ? data.error : 'UNCONFIRMED_SHEETS_RESPONSE');
+          }).catch(function (err) {
+            if (tryNum < 3) {
+              var delay = 1500 * Math.pow(2, tryNum);
+              return new Promise(function (resolve) {
+                setTimeout(function () {
+                  resolve(syncToSheet(payload, tryNum + 1));
+                }, delay);
+              });
+            }
+            recentSheetDispatches[eventId] = 'failed';
+            if (typeof console !== 'undefined' && console.warn) {
+              console.warn('Google Sheets sync failed after retries (non-blocking):', err);
+            }
+            return { ok: false, error: err && err.message ? err.message : 'sync_failed' };
           });
         } catch (err) {
           if (typeof console !== 'undefined' && console.warn) {
             console.warn('Google Sheets sync skipped:', err);
           }
+          return Promise.resolve({ ok: false, error: 'sync_exception' });
         }
       }
       var BRANCHES = ['Kurla', 'Vashi'];
@@ -2767,7 +2789,8 @@
         var branch = raw.branch === 'Vashi' ? 'Vashi' : 'Kurla';
         var bookingDate = raw.bookingDate || raw.date || '';
         var status = (raw.bookingStatus || raw.status || 'confirmed').toLowerCase();
-        if (status !== 'cancelled') status = 'confirmed';
+        if (status === 'canceled') status = 'cancelled';
+        if (['confirmed', 'cancelled', 'pending', 'failed'].indexOf(status) === -1) status = 'confirmed';
 
         var startHour = Number(raw.startHour);
         if (isNaN(startHour) || startHour < 9 || startHour > 23) {
@@ -2842,6 +2865,18 @@
           source: source,
           bookingSource: bookingSource,
           isOfflineBlock: isOfflineBlock,
+          razorpayOrderId: raw.razorpayOrderId || '',
+          razorpayPaymentId: raw.razorpayPaymentId || '',
+          paymentStatus: raw.paymentStatus || '',
+          paymentMethod: raw.paymentMethod || '',
+          paymentApp: raw.paymentApp || 'Not Provided by Gateway',
+          upiFlow: raw.upiFlow || '',
+          maskedVpa: raw.maskedVpa || '',
+          signatureVerificationStatus: raw.signatureVerificationStatus || '',
+          webhookEventName: raw.webhookEventName || '',
+          webhookProcessingStatus: raw.webhookProcessingStatus || '',
+          sheetsSyncStatus: raw.sheetsSyncStatus || '',
+          paymentFailureReason: raw.paymentFailureReason || '',
           createdAt: raw.createdAt || '',
           updatedAt: raw.updatedAt || ''
         };
@@ -3237,7 +3272,7 @@
           var stGroup = document.createElement('div');
           stGroup.className = 'pill-group';
           var stPill = document.createElement('span');
-          stPill.className = 'pill ' + (b.bookingStatus === 'confirmed' ? 'pill--ok' : 'pill--cancel');
+          stPill.className = 'pill ' + (b.bookingStatus === 'confirmed' ? 'pill--ok' : (b.bookingStatus === 'pending' ? 'pill--pay-pending' : 'pill--cancel'));
           stPill.textContent = b.bookingStatus.toUpperCase();
           var srcSpan = document.createElement('span');
           srcSpan.className = 'pill pill--src';
@@ -3265,6 +3300,15 @@
               payPill.textContent = '⏳ VENUE PAYMENT PENDING';
             }
             stGroup.appendChild(payPill);
+          }
+          if (!b.isOfflineBlock && (b.paymentStatus || b.razorpayPaymentId)) {
+            var gwPill = document.createElement('span');
+            var pSt = String(b.paymentStatus || '').toLowerCase();
+            gwPill.className = 'pill ' + (pSt === 'paid_verified' ? 'pill--ok' : (pSt === 'failed' || pSt === 'cancelled' ? 'pill--cancel' : 'pill--pay-pending'));
+            var appLabel = (b.paymentApp && b.paymentApp !== 'Not Provided by Gateway') ? (' • ' + b.paymentApp) : '';
+            var methodLabel = b.paymentMethod ? (' • ' + b.paymentMethod) : '';
+            gwPill.textContent = (pSt || 'payment').toUpperCase() + methodLabel + appLabel;
+            stGroup.appendChild(gwPill);
           }
           c6.val.appendChild(stGroup);
 
