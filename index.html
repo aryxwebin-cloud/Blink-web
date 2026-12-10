@@ -516,73 +516,6 @@
       background: rgba(212, 175, 55, 0.36);
     }
 
-    @media (min-width: 900px) {
-      .hero {
-        min-height: auto;
-        align-items: center;
-        padding: calc(var(--nav-h) + 28px) 24px 36px;
-      }
-      .vg-hero-frame {
-        width: min(1060px, 100%);
-        min-height: auto;
-        padding: 42px 52px;
-      }
-      .vg-corner {
-        width: 112px;
-        height: 112px;
-      }
-      .hero__grid {
-        display: grid;
-        grid-template-columns: 220px 1fr;
-        column-gap: 48px;
-        row-gap: 14px;
-        align-items: center;
-        justify-items: start;
-        text-align: left;
-      }
-      .vg-emblem {
-        grid-column: 1;
-        grid-row: 1 / span 5;
-        width: 210px;
-        height: 210px;
-        justify-self: center;
-        margin-top: 0;
-      }
-      .vg-emblem .crest-wrap--lg {
-        width: 150px;
-        height: 150px;
-      }
-      .vg-branch-badge {
-        grid-column: 2;
-        grid-row: 1;
-      }
-      .vg-hero__title {
-        grid-column: 2;
-        grid-row: 2;
-        font-size: clamp(1.75rem, 2.6vw, 2.3rem);
-        letter-spacing: 0.12em;
-      }
-      .hero__ctas {
-        grid-column: 2;
-        grid-row: 3;
-        flex-direction: row;
-        max-width: 540px;
-        gap: 14px;
-        margin-top: 4px;
-      }
-      .vg-rating-line {
-        grid-column: 2;
-        grid-row: 4;
-        max-width: 540px;
-      }
-      .vg-stats-group {
-        grid-column: 2;
-        grid-row: 5;
-        max-width: 420px;
-        padding-top: 2px;
-      }
-    }
-
     @media (max-width: 600px) {
       .vg-corner { width: 74px; height: 74px; }
     }
@@ -1469,20 +1402,15 @@
     .bk-actions { display: grid; gap: 9px; }
     .bk-actions .btn { width: 100%; min-height: 46px; font-size: 0.86rem; }
 
-    .cf-body { padding: 16px 16px 18px; justify-items: center; text-align: center; gap: 10px; }
-    .cf-badge { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 1.15rem; font-weight: 800; color: var(--green); background: rgba(74, 222, 128, 0.12); border: 1.5px solid rgba(74, 222, 128, 0.55); }
-    .cf-id { width: 100%; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: #0c0c10; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .cf-id span { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
-    .cf-id b { font-family: var(--font-head); font-weight: 800; font-size: 1.25rem; color: var(--gold-soft); }
-    .cf-summary { width: 100%; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 11px 12px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); text-align: left; }
-    .cf-summary div { display: flex; flex-direction: column; gap: 1px; font-size: 0.8rem; min-width: 0; }
-    .cf-summary div.is-full { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; border-top: 1px dashed rgba(212, 175, 55, 0.25); padding-top: 6px; margin-top: 2px; }
-    .cf-summary dt { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
-    .cf-summary dd { margin: 0; font-family: var(--font-head); font-weight: 600; color: #fff; overflow-wrap: anywhere; }
-    .cf-summary div.is-full dd { color: var(--gold-soft); font-size: 0.9rem; font-weight: 700; }
-    .cf-secondary-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
-    .cf-secondary-row .btn { min-height: 40px; padding: 8px 12px; font-size: 0.8rem; }
-    .cf-wa-compact-note { font-size: 0.76rem; color: #86efac; font-weight: 600; background: rgba(37, 211, 102, 0.12); border: 1px solid rgba(74, 222, 128, 0.45); border-radius: 10px; padding: 7px 10px; text-align: center; }
+    .cf-body { padding-top: 24px; justify-items: center; text-align: center; }
+    .cf-badge { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: var(--green); background: rgba(74, 222, 128, 0.1); border: 2px solid rgba(74, 222, 128, 0.55); }
+    .cf-id { width: 100%; padding: 12px; border-radius: 14px; border: 1px solid var(--line-strong); background: #0c0c10; }
+    .cf-id span { display: block; font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+    .cf-id b { font-family: var(--font-head); font-weight: 800; font-size: 1.7rem; color: var(--gold-soft); }
+    .cf-summary { width: 100%; margin: 0; display: grid; gap: 7px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--line); text-align: left; }
+    .cf-summary div { display: flex; justify-content: space-between; gap: 10px; font-size: 0.85rem; }
+    .cf-summary dt { color: var(--text-muted); }
+    .cf-summary dd { margin: 0; font-family: var(--font-head); font-weight: 600; text-align: right; }
     .cf-wa-alert {
       width: 100%;
       padding: 14px 15px;
@@ -2793,30 +2721,37 @@
     <div class="mb-panel" id="cfPanel" role="dialog" aria-modal="true" aria-labelledby="cfTitle" tabindex="-1">
       <button type="button" class="mb-close mb-close--float" id="cfClose" aria-label="Close confirmation">✕</button>
       <div class="mb-panel__body cf-body">
-        <div class="cf-vip-header" style="padding-bottom: 8px; gap: 4px;">
+        <div class="cf-vip-header">
           <div class="cf-badge" aria-hidden="true">✓</div>
-          <h2 id="cfTitle" style="font-size: 1.15rem;">BOOKING CONFIRMED!</h2>
+          <span class="cf-brand-tag">BLINK EVENTS • VIP CELEBRATION PASS</span>
+          <h2 id="cfTitle">BOOKING CONFIRMED!</h2>
           <span class="cf-branch-pill" id="cfBranchPill">KURLA BRANCH</span>
         </div>
         <div class="cf-id"><span>Booking ID</span><b id="cfBookingId">BLINK-0000</b></div>
-        <div class="cf-balance-hero" style="padding: 10px 14px;">
+        <dl class="cf-summary" id="cfSummary"></dl>
+        <div class="cf-balance-hero">
           <span class="cf-balance-hero__label">Balance Payable at Venue</span>
-          <strong class="cf-balance-hero__amount" id="cfBalanceHeroAmount" style="font-size: 1.55rem;">₹0</strong>
+          <strong class="cf-balance-hero__amount" id="cfBalanceHeroAmount">₹0</strong>
           <span class="cf-balance-hero__sub" id="cfAdvanceCreditedSub">Online Advance Credited: ₹750</span>
         </div>
-        <dl class="cf-summary" id="cfSummary"></dl>
-        <div class="bk-actions" style="width: 100%; gap: 8px;">
-          <div class="cf-wa-compact-note" role="status">📲 Venue entry ke liye WhatsApp par booking pass bhejna zaroori hai.</div>
-          <button type="button" class="btn btn--wa-mandatory" id="cfWhatsApp" style="min-height: 48px;">
-            <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.74 6.51L3 29l6.65-1.74A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.62c-2.06 0-4.08-.56-5.84-1.61l-.42-.25-3.95 1.03 1.05-3.85-.27-.44A10.56 10.56 0 0 1 5.38 16C5.38 10.14 10.14 5.38 16 5.38S26.62 10.14 26.62 16 21.86 26.62 16 26.62zm5.82-7.92c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55-.18-.01-.4-.01-.61-.01-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>
-            Send Pass to WhatsApp
-          </button>
-          <button type="button" class="btn btn--gold" id="cfDownload" style="min-height: 44px;">📥 Download Pass (PNG)</button>
-          <button type="button" class="btn btn--ghost" id="cfShare" hidden>📤 Share Pass Image</button>
-          <div class="cf-secondary-row">
-            <button type="button" class="btn btn--ghost" id="cfView">🎟️ My Bookings</button>
-            <button type="button" class="btn btn--ghost" id="cfExplore">🌐 Home</button>
+        <div class="bk-actions" style="width: 100%;">
+          <div class="cf-wa-alert" role="status">
+            <span class="cf-wa-alert__badge">
+              <svg width="14" height="14" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.74 6.51L3 29l6.65-1.74A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.62c-2.06 0-4.08-.56-5.84-1.61l-.42-.25-3.95 1.03 1.05-3.85-.27-.44A10.56 10.56 0 0 1 5.38 16C5.38 10.14 10.14 5.38 16 5.38S26.62 10.14 26.62 16 21.86 26.62 16 26.62zm5.82-7.92c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55-.18-.01-.4-.01-.61-.01-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>
+              Mandatory For Venue Entry
+            </span>
+            <p class="cf-wa-alert__hi">IMPORTANT: Venue Entry Ke Liye Apna Booking Pass Official Branch WhatsApp Number Par Bhejna ZAROORI Hai.</p>
+            <p class="cf-wa-alert__en">Sending your booking pass to the official branch WhatsApp number is MANDATORY for venue entry.</p>
+            <p class="cf-wa-alert__sub">Your online payment is complete. Tap the WhatsApp button below and share your booking pass with the branch team.</p>
           </div>
+          <button type="button" class="btn btn--wa-mandatory" id="cfWhatsApp">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.74 6.51L3 29l6.65-1.74A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.62c-2.06 0-4.08-.56-5.84-1.61l-.42-.25-3.95 1.03 1.05-3.85-.27-.44A10.56 10.56 0 0 1 5.38 16C5.38 10.14 10.14 5.38 16 5.38S26.62 10.14 26.62 16 21.86 26.62 16 26.62zm5.82-7.92c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55-.18-.01-.4-.01-.61-.01-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>
+            Send Pass to WhatsApp (Mandatory for Entry)
+          </button>
+          <button type="button" class="btn btn--gold" id="cfDownload">📥 Download Digital Booking Pass (PNG)</button>
+          <button type="button" class="btn btn--ghost" id="cfShare" hidden>📤 Share Pass Image</button>
+          <button type="button" class="btn btn--ghost" id="cfView">🎟️ View My Bookings</button>
+          <button type="button" class="btn btn--ghost" id="cfExplore">🌐 Explore Our Website</button>
         </div>
       </div>
     </div>
@@ -2922,7 +2857,7 @@
       var LOCKS_NODE = 'slot_locks';
       var SETTINGS_NODE = 'site_settings';
       var OFFICIAL_RECEPTION_WA = '919137913083';
-      var DEFAULT_GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyGyUa_s3K8T1UJtCVBeL5ILTHauSSKbXACi-AIbcdcPF4qqZ0BxJ1FzU1zkZPWvIr_/exec';
+      var DEFAULT_GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzHQZoXHKgVOO-CbMYL_rQBB3hSSdMvJlk_gLeeBZi8pJwhUXQfYvuricCjabu04vnolw/exec';
       var GOOGLE_SHEET_WEBHOOK_URL = DEFAULT_GOOGLE_SHEET_WEBHOOK_URL;
       var syncedSheetCreateIds = {};
 
@@ -3343,12 +3278,13 @@
           extraHourRate: 700,
           badge: '',
           featured: false,
-          includedAddons: [],
+          includedAddons: ['screen_setup'],
           features: [
             'Birthday Setup (Clouds and Blue Theme)',
             'Romantic Tent Setup',
             'Party Speakers',
-            'Snacks Hamper (Complimentary)'
+            'Snacks Hamper (Complimentary)',
+            'Movie Screen'
           ]
         },
         vashi_heaven_2: {
@@ -3362,12 +3298,14 @@
           extraHourRate: 700,
           badge: '',
           featured: true,
-          includedAddons: ['screen_setup', 'cake_half_kg'],
+          includedAddons: ['screen_setup', 'letter_name', 'cake_half_kg'],
           features: [
             'Birthday Setup (Clouds and Blue Theme)',
             'Romantic Tent Setup',
             'Party Speakers',
             'Private Movie Screening',
+            'Snacks Hamper',
+            'Letter Light Name',
             'Half Kg Cake'
           ]
         },
@@ -5442,16 +5380,6 @@
               name: 'Blink Events',
               description: bookingBranch + ' Branch — ' + pricing.pkg.name + ' (' + roomLabel + ') \u2022 ' + slotStr + ' (' + formatDate(bookingDate) + ')',
               prefill: { name: clean.customerName, email: clean.customerEmail || BRAND.email, contact: clean.contactNumber },
-              notes: {
-                bookingId: pendingId,
-                branch: bookingBranch,
-                room: roomLabel,
-                packageName: pricing.pkg.name,
-                bookingDate: bookingDate,
-                slot: slotStr,
-                customerName: clean.customerName,
-                phone: clean.contactNumber
-              },
               retry: { enabled: true },
               theme: { color: '#20B152' },
               handler: function (response) {
@@ -5850,23 +5778,21 @@
 
         var sum = document.getElementById('cfSummary');
         sum.innerHTML = '';
-        var addonsDisplay = formatAddonsSummaryText(r);
-        var summaryRows = [
-          ['Guest', r.customerName || 'Guest', false],
-          ['Room', resolveBookingRoomLabel(r), false],
-          ['Package', r.packageName || 'Celebration Package', false],
-          ['Guests', formatGuestsSummaryText(r), false],
-          ['Date', formatDate(r.bookingDate || r.date), false],
-          ['Time Slot', r.slot || ((r.startTime || '') + ' – ' + (r.endTime || '')), false]
-        ];
-        if (addonsDisplay && addonsDisplay !== 'None') {
-          summaryRows.push(['Add-Ons', addonsDisplay, true]);
-        }
-        summaryRows.push(['Total Bill', money(totalBill), false]);
-        summaryRows.push(['Online Paid', money(onlinePaid), false]);
-        summaryRows.forEach(function (row) {
+        [
+          ['Guest Name', r.customerName || 'Guest'],
+          ['Booking ID', r.bookingId],
+          ['Branch', branchName],
+          ['Room / Suite', resolveBookingRoomLabel(r)],
+          ['Package', r.packageName || 'Celebration Package'],
+          ['Booking Date', formatDate(r.bookingDate || r.date)],
+          ['Time Slot', r.slot || ((r.startTime || '') + ' – ' + (r.endTime || ''))],
+          ['Guests', formatGuestsSummaryText(r)],
+          ['Selected Add-Ons', formatAddonsSummaryText(r)],
+          ['Total Bill', money(totalBill)],
+          ['Online Advance Paid', money(onlinePaid)],
+          ['Balance Payable at Venue', money(balanceDue)]
+        ].forEach(function (row) {
           var div = document.createElement('div');
-          if (row[2]) div.className = 'is-full';
           div.appendChild(h('dt', '', row[0]));
           div.appendChild(h('dd', '', row[1]));
           sum.appendChild(div);
