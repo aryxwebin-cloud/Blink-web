@@ -14,10 +14,6 @@
   <meta property="og:description" content="Luxury private celebration venues in Kurla &amp; Vashi. Pick your hourly slot, customize add-ons, and reserve with an instant digital pass.">
   <meta property="og:locale" content="en_IN">
 
-  <!-- Preload primary showcase photos for instant display -->
-  <link rel="preload" as="image" href="images/couples_01.jpg">
-  <link rel="preload" as="image" href="images/family_01.jpg">
-
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -256,11 +252,11 @@
        ========================================================= */
     .hero {
       position: relative;
-      min-height: auto;
+      min-height: 100dvh;
       display: flex;
-      align-items: flex-start;
+      align-items: stretch;
       justify-content: center;
-      padding: calc(var(--nav-h) + 10px) 12px 22px;
+      padding: calc(var(--nav-h) + 8px) 12px 12px;
       overflow: hidden;
       background: radial-gradient(circle at 50% 35%, #1E1833 0%, #0D0B16 62%, #07060B 100%);
     }
@@ -268,13 +264,13 @@
     .vg-hero-frame {
       position: relative;
       width: min(460px, 100%);
-      min-height: auto;
+      min-height: calc(100dvh - var(--nav-h) - 20px);
       margin: 0 auto;
-      padding: 16px 18px 26px;
+      padding: 18px 18px 16px;
       border-radius: 22px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: space-between;
       background:
         radial-gradient(340px 220px at 50% 24%, rgba(245, 217, 139, 0.08), transparent 72%),
         linear-gradient(170deg, rgba(22, 19, 36, 0.92) 0%, rgba(13, 11, 22, 0.96) 58%, rgba(7, 6, 11, 0.98) 100%);
@@ -311,14 +307,14 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      flex: 0 1 auto;
+      flex: 1 1 auto;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: space-between;
       text-align: center;
-      gap: 11px;
+      gap: 8px;
     }
 
     /* A. Central Brand Identity */
@@ -2280,7 +2276,7 @@
           </div>
 
           <div class="venue-carousel-frame" id="venueCarouselFrame" role="region" aria-roledescription="carousel" aria-label="Venue room showcase">
-            <img class="venue-carousel-img" id="venueCarouselImg" src="images/couples_01.jpg" alt="Couples Room Showcase" decoding="async" fetchpriority="high">
+            <img class="venue-carousel-img" id="venueCarouselImg" src="images/couples_01.jpg" alt="Couples Room Showcase">
 
             <div class="venue-carousel-placeholder" id="venueCarouselPlaceholder" hidden>
               <div class="venue-placeholder-icon" aria-hidden="true">✨</div>
@@ -2613,7 +2609,7 @@
             <h3 class="pkg-card__name">Kurla Branch (Mumbai)</h3>
             <p style="color: var(--text-muted); font-size: 0.88rem; margin: 10px 0 12px;">Shop 45, 49, Mass Metropolis, Eastern Express Hwy, Near Kurla Signal, Kurla East, Mumbai - 400071</p>
             <p style="font-size: 0.85rem; margin-bottom: 6px; color: #e2e2e8;">Phone / WhatsApp: <a href="tel:+919137913083" style="color: var(--gold-soft); font-weight: 600;">+91 91379 13083</a></p>
-            <p style="font-size: 0.85rem; margin-bottom: 6px; color: #e2e2e8;">Support Email: <a href="mailto:blinkevents3@gmail.com" style="color: var(--gold-soft); font-weight: 600; word-break: break-word;">blinkevents3@gmail.com</a></p>
+            <p style="font-size: 0.85rem; margin-bottom: 6px; color: #e2e2e8;">Support Email: <a href="mailto:[CLIENT_EMAIL_ID]" style="color: var(--gold-soft); font-weight: 600; word-break: break-word;">[CLIENT_EMAIL_ID]</a></p>
             <p style="font-size: 0.85rem; margin-bottom: 18px;">Instagram: <a id="contactKurlaIg" href="https://www.instagram.com/blinkevents_kurla" target="_blank" rel="noopener noreferrer" style="color: var(--rose); font-weight: 600;">@blinkevents_kurla ↗</a></p>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto;">
               <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=Mass+Metropolis+Kurla+East+Mumbai+400071" target="_blank" rel="noopener noreferrer" style="padding: 10px 12px; font-size: 0.84rem;">📍 Open in Maps</a>
@@ -2626,7 +2622,7 @@
             <h3 class="pkg-card__name">Vashi Branch (Navi Mumbai)</h3>
             <p style="color: var(--text-muted); font-size: 0.88rem; margin: 10px 0 12px;">Elite CHS, Plot No. 85, Juhu Nagar, Sector 10A, Vashi, Navi Mumbai - 400703</p>
             <p style="font-size: 0.85rem; margin-bottom: 6px; color: #e2e2e8;">Phone / WhatsApp: <a href="tel:+919833865567" style="color: var(--gold-soft); font-weight: 600;">+91 98338 65567</a></p>
-            <p style="font-size: 0.85rem; margin-bottom: 6px; color: #e2e2e8;">Support Email: <a href="mailto:blinkevents3@gmail.com" style="color: var(--gold-soft); font-weight: 600; word-break: break-word;">blinkevents3@gmail.com</a></p>
+            <p style="font-size: 0.85rem; margin-bottom: 6px; color: #e2e2e8;">Support Email: <a href="mailto:[CLIENT_EMAIL_ID]" style="color: var(--gold-soft); font-weight: 600; word-break: break-word;">[CLIENT_EMAIL_ID]</a></p>
             <p style="font-size: 0.85rem; margin-bottom: 18px;">Instagram: <a id="contactVashiIg" href="https://www.instagram.com/blinkevent_vashi" target="_blank" rel="noopener noreferrer" style="color: var(--rose); font-weight: 600;">@blinkevent_vashi ↗</a></p>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto;">
               <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=Elite+CHS+Plot+85+Sector+10A+Vashi+Navi+Mumbai+400703" target="_blank" rel="noopener noreferrer" style="padding: 10px 12px; font-size: 0.84rem;">📍 Open in Maps</a>
@@ -2661,7 +2657,7 @@
         <button type="button" class="footer-link-btn js-open-policy" data-policy="terms">Terms &amp; Conditions</button>
         <button type="button" class="footer-link-btn js-open-policy" data-policy="refund">Refund &amp; Cancellation Policy</button>
       </nav>
-      <p style="color: var(--text-muted); font-size: 0.84rem;">Support Email: <a href="mailto:blinkevents3@gmail.com" style="color: var(--gold-soft); font-weight: 600;">blinkevents3@gmail.com</a></p>
+      <p style="color: var(--text-muted); font-size: 0.84rem;">Support Email: <a href="mailto:[CLIENT_EMAIL_ID]" style="color: var(--gold-soft); font-weight: 600;">[CLIENT_EMAIL_ID]</a></p>
       <p class="footer__bottom">© 2026 Blink Events. All Rights Reserved.</p>
     </div>
   </footer>
@@ -2829,7 +2825,7 @@
          ========================================================= */
       var BRAND = {
         name: 'BLINK EVENTS',
-        email: 'blinkevents3@gmail.com',
+        email: '[CLIENT_EMAIL_ID]',
         instagramHandle: '@blinkevents_kurla',
         instagramUrl: 'https://www.instagram.com/blinkevents_kurla',
         phoneDisplay: '+91 91379 13083',
@@ -2861,7 +2857,7 @@
       var LOCKS_NODE = 'slot_locks';
       var SETTINGS_NODE = 'site_settings';
       var OFFICIAL_RECEPTION_WA = '919137913083';
-      var DEFAULT_GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbze_83CIQwWF4syE7uBX5lwDozvD9nR8eCATVZ3-uY_0zY2l2hv5817WTCZM9QS4JXA/exec';
+      var DEFAULT_GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzHQZoXHKgVOO-CbMYL_rQBB3hSSdMvJlk_gLeeBZi8pJwhUXQfYvuricCjabu04vnolw/exec';
       var GOOGLE_SHEET_WEBHOOK_URL = DEFAULT_GOOGLE_SHEET_WEBHOOK_URL;
       var syncedSheetCreateIds = {};
 
@@ -4173,29 +4169,15 @@
 
         var activePhoto = photos[state.carouselIndex];
         if (img && activePhoto) {
+          img.classList.add('is-fading');
           hideCarouselPlaceholder();
           img.alt = activePhoto.alt || (getGalleryRoomLabel(roomKey) + ' Photo #' + (state.carouselIndex + 1));
           img.dataset.roomKey = roomKey;
           img.dataset.photoIdx = String(state.carouselIndex);
-          if (img.getAttribute('src') !== activePhoto.src) {
-            img.classList.add('is-fading');
-            img.src = activePhoto.src;
-          }
+          img.src = activePhoto.src;
           requestAnimationFrame(function () {
             img.classList.remove('is-fading');
           });
-          // Preload adjacent slides for instant zero-delay switching
-          if (photos.length > 1) {
-            var nextPhoto = photos[(state.carouselIndex + 1) % photos.length];
-            var prevPhoto = photos[(state.carouselIndex - 1 + photos.length) % photos.length];
-            [nextPhoto, prevPhoto].forEach(function (pObj) {
-              if (pObj && pObj.src) {
-                var pre = new Image();
-                pre.decoding = 'async';
-                pre.src = pObj.src;
-              }
-            });
-          }
         } else {
           showCarouselPlaceholder(roomKey, state.carouselIndex);
         }
@@ -5304,9 +5286,7 @@
       }
 
       function generateBookingId() {
-        var tsPart = Date.now().toString(36).toUpperCase().slice(-4);
-        var randPart = Math.floor(1000 + Math.random() * 9000);
-        return 'BLINK-' + tsPart + randPart;
+        return 'BLINK-' + Math.floor(100000 + Math.random() * 900000);
       }
 
       document.getElementById('bookingForm').addEventListener('submit', function (e) {
@@ -5400,15 +5380,11 @@
               retry: { enabled: true },
               theme: { color: '#20B152' },
               handler: function (response) {
-                var payId = response && typeof response.razorpay_payment_id === 'string' ? response.razorpay_payment_id.trim() : '';
-                var isValidPayId = /^pay_[A-Za-z0-9]{10,}$/.test(payId);
-                var orderMismatch = orderData.orderId && response && response.razorpay_order_id && response.razorpay_order_id !== orderData.orderId;
-                if (!response || !isValidPayId || orderMismatch) {
-                  releaseSlotHold(bookingBranch, roomType, bookingDate, startHour, duration, pendingId);
+                if (!response || !response.razorpay_payment_id) {
                   state.processing = false;
                   document.getElementById('submitBtn').disabled = false;
                   statusEl.textContent = '';
-                  showNotice('Payment Verification Issue', 'Invalid or incomplete payment reference from Razorpay. Your slot hold has been released. Contact ' + BRAND.phoneDisplay + ' if any amount was debited.');
+                  showNotice('Payment Verification Issue', 'Missing payment reference from Razorpay. Please contact ' + BRAND.phoneDisplay + ' if amount was debited.');
                   return;
                 }
                 if (confirmedDone || finalizing) return;
@@ -5452,8 +5428,6 @@
                   balanceAtVenue: pricing.balanceAtVenue,     // totalBookingValue - 750
                   razorpayOrderId: response.razorpay_order_id || orderData.orderId || '',
                   razorpayPaymentId: response.razorpay_payment_id || '',
-                  venuePaymentMode: 'pending',
-                  venuePaymentStatus: 'pending',
                   paymentStatus: BACKEND_CONFIG.enabled ? 'paid_verified' : 'paid_client_unverified_demo',
                   bookingStatus: 'confirmed',
                   status: 'confirmed',
@@ -5642,7 +5616,7 @@
           html: '<div class="policy-highlight">' +
                   '<div>Kurla Branch: <a href="tel:+919137913083" style="text-decoration:underline;">+91 91379 13083</a></div>' +
                   '<div style="margin-top:4px;">Vashi Branch: <a href="tel:+919833865567" style="text-decoration:underline;">+91 98338 65567</a></div>' +
-                  '<div style="margin-top:4px;">Support Email: <a href="mailto:blinkevents3@gmail.com" style="text-decoration:underline;">blinkevents3@gmail.com</a></div>' +
+                  '<div style="margin-top:4px;">Support Email: <a href="mailto:[CLIENT_EMAIL_ID]" style="text-decoration:underline;">[CLIENT_EMAIL_ID]</a></div>' +
                 '</div>' +
                 '<h3>Kurla East Branch (Mumbai)</h3>' +
                 '<p>Shop 45, 49, Mass Metropolis, Eastern Express Hwy, Near Kurla Signal, Kurla East, Mumbai - 400071<br>Phone / WhatsApp: <a href="tel:+919137913083" style="color:var(--gold-soft);font-weight:600;">+91 91379 13083</a></p>' +
@@ -5660,7 +5634,7 @@
                 '<li>A copy of your confirmed booking is saved locally in your browser so you can view or download your PNG pass anytime.</li>' +
                 '<li>Online payments are processed through Razorpay Checkout. BLINK EVENTS does not store your card or UPI PIN details.</li>' +
                 '<li>For venue safety and security, premises are monitored by CCTV surveillance.</li>' +
-                '<li>For privacy inquiries or data requests, email us at <a href="mailto:blinkevents3@gmail.com" style="color:var(--gold-soft);font-weight:600;">blinkevents3@gmail.com</a>.</li>' +
+                '<li>For privacy inquiries or data requests, email us at <a href="mailto:[CLIENT_EMAIL_ID]" style="color:var(--gold-soft);font-weight:600;">[CLIENT_EMAIL_ID]</a>.</li>' +
                 '</ul>'
         },
         terms: {
@@ -5685,7 +5659,7 @@
                 '<li><strong>₹750 Venue Advance:</strong> Adjusted directly toward your total booking value. The remaining balance is payable at the venue.</li>' +
                 '<li><strong>₹45 Platform, Tax &amp; Gateway Charges:</strong> Covers online payment processing, platform, and applicable gateway charges. This ₹45 fee is separate from the ₹750 venue advance and is not credited toward your venue balance.</li>' +
                 '</ul>' +
-                '<p>For slot rescheduling or assistance, please contact us at <a href="tel:+919137913083" style="color:var(--gold-soft);font-weight:600;">+91 91379 13083</a> or email <a href="mailto:blinkevents3@gmail.com" style="color:var(--gold-soft);font-weight:600;">blinkevents3@gmail.com</a> prior to your scheduled slot.</p>'
+                '<p>For slot rescheduling or assistance, please contact us at <a href="tel:+919137913083" style="color:var(--gold-soft);font-weight:600;">+91 91379 13083</a> or email <a href="mailto:[CLIENT_EMAIL_ID]" style="color:var(--gold-soft);font-weight:600;">[CLIENT_EMAIL_ID]</a> prior to your scheduled slot.</p>'
         }
       };
 

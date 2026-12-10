@@ -140,7 +140,7 @@
     }
     .pin-group {
       text-align: left;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .pin-group label {
       display: block;
@@ -149,19 +149,19 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--gold-light);
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
     .pin-input {
       width: 100%;
-      min-height: 48px;
-      padding: 11px 14px;
+      min-height: 50px;
+      padding: 12px 16px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-gold);
       background: var(--bg-input);
       color: var(--text);
-      font-size: 0.96rem;
-      letter-spacing: 0.02em;
-      text-align: left;
+      font-size: 1.15rem;
+      letter-spacing: 0.35em;
+      text-align: center;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     .pin-input:focus {
@@ -1413,25 +1413,21 @@
     </svg>
   </template>
 
-  <!-- ==================== ADMIN LOGIN SCREEN ==================== -->
+  <!-- ==================== PIN LOGIN SCREEN ==================== -->
   <section class="login-screen" id="loginScreen" aria-label="Administrator Login">
     <div class="login-card">
       <div class="crest-box crest-box--lg" data-crest="login"></div>
       <div class="login-brand">BLINK EVENTS</div>
       <div class="login-sub">Kurla &bull; Vashi &bull; Admin Portal</div>
-      <p class="login-desc">Sign in with your authorized Owner or Reception Email &amp; Password to manage bookings, slots, and settings.</p>
+      <p class="login-desc">Enter your administrative PIN to access multi-branch bookings, slot locks, payment tracking, and site settings.</p>
 
       <form id="loginForm" novalidate>
         <div class="pin-group">
-          <label for="emailInput">Admin / Reception Email</label>
-          <input id="emailInput" class="pin-input" type="email" placeholder="Enter authorized email" autocomplete="username" required>
-        </div>
-        <div class="pin-group">
-          <label for="pinInput">Password</label>
-          <input id="pinInput" class="pin-input" type="password" maxlength="64" placeholder="Enter password" autocomplete="current-password" required>
+          <label for="pinInput">Admin Access PIN</label>
+          <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="current-password" required>
         </div>
         <div class="login-error" id="loginError" role="alert"></div>
-        <button type="submit" class="btn btn--gold btn--full" id="loginSubmitBtn">Sign In to Admin Portal</button>
+        <button type="submit" class="btn btn--gold btn--full">Unlock Admin Portal</button>
       </form>
 
     </div>
@@ -1701,37 +1697,14 @@
               </div>
 
               <div class="rate-card" style="grid-column: 1 / -1;">
-                <h3>Razorpay Standard Checkout Settings</h3>
+                <h3>Razorpay Standard Checkout Settings (Test Mode)</h3>
                 <div class="form-grid">
                   <div class="field field--full">
                     <label for="razorpayKeyId">Razorpay Key ID (Public Key Only)</label>
                     <input type="text" id="razorpayKeyId" placeholder="rzp_live_U8QIzNDulRoLln" value="rzp_live_U8QIzNDulRoLln" autocomplete="off" required>
-                    <div class="subline">Used for Razorpay Standard Web Checkout. Never enter or store <code>RAZORPAY_KEY_SECRET</code> in frontend code or Firebase settings.</div>
+                    <div class="subline">Used for Razorpay Standard Web Checkout in Test Mode. Never enter or store <code>RAZORPAY_KEY_SECRET</code> in frontend code or Firebase settings.</div>
                   </div>
                 </div>
-              </div>
-
-              <div class="rate-card" style="grid-column: 1 / -1;" id="staffAccessCard">
-                <h3>🔐 Owner &amp; Reception Staff Login Access</h3>
-                <p class="subline" style="margin-bottom: 12px;">Manage authorized Reception staff logins below (no public sign-up on login screen).</p>
-                <div class="form-grid" style="margin-bottom: 12px;">
-                  <div class="field">
-                    <label for="newStaffEmail">Reception Staff Email</label>
-                    <input type="email" id="newStaffEmail" placeholder="reception.kurla@gmail.com" autocomplete="off">
-                  </div>
-                  <div class="field">
-                    <label for="newStaffPassword">Set Login Password</label>
-                    <input type="text" id="newStaffPassword" placeholder="e.g. BlinkStaff@2026" autocomplete="off">
-                  </div>
-                  <div class="field">
-                    <label for="newStaffRole">Role / Branch Label</label>
-                    <input type="text" id="newStaffRole" placeholder="Reception (Kurla / Vashi)" value="Reception Staff" autocomplete="off">
-                  </div>
-                  <div class="field" style="justify-content: flex-end;">
-                    <button type="button" class="btn btn--outline" id="addStaffBtn">➕ Add / Update Staff Login</button>
-                  </div>
-                </div>
-                <div id="staffAccountsList" class="rate-list"></div>
               </div>
             </div>
           </form>
@@ -2100,9 +2073,8 @@
 
   <div class="toast-host" id="toastHost" aria-live="polite"></div>
 
-  <!-- Firebase v8 SDK (App, Auth & Realtime Database) -->
+  <!-- Firebase v8 SDK (App & Realtime Database) -->
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
   <script>
@@ -2112,7 +2084,7 @@
       /* =====================================================================
          1. CONFIGURATION (FIREBASE & BUSINESS CONSTANTS)
          ===================================================================== */
-      var STAFF_USERS_PATH = 'site_settings/staff_accounts';
+      var DEMO_ADMIN_PIN = '1234';
       var SESSION_STORAGE_KEY = 'blink_events_admin_session_v1';
       var BOOKINGS_PATH = 'aryx_demo_bookings';
       var SLOT_LOCKS_PATH = 'slot_locks';
@@ -2633,53 +2605,29 @@
       }
 
       /* =====================================================================
-         5. FIREBASE AUTH EMAIL & PASSWORD LOGIN & SESSION GATE
+         5. PIN LOGIN & SESSION GATE
          ===================================================================== */
-      function emailToKey(em) {
-        return String(em || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
-      }
-
       function getStoredSession() {
         try {
-          var raw = sessionStorage.getItem(SESSION_STORAGE_KEY);
-          if (!raw) return null;
-          var parsed = JSON.parse(raw);
-          return (parsed && parsed.email) ? parsed : null;
+          return sessionStorage.getItem(SESSION_STORAGE_KEY) === '1';
         } catch (e) {
-          return null;
+          return false;
         }
       }
 
-      function setStoredSession(sessionObj) {
+      function setStoredSession(active) {
         try {
-          if (sessionObj) sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessionObj));
+          if (active) sessionStorage.setItem(SESSION_STORAGE_KEY, '1');
           else sessionStorage.removeItem(SESSION_STORAGE_KEY);
         } catch (e) {
           /* Ignore storage restrictions */
         }
       }
 
-      function ensureFirebaseApp() {
-        if (!window.firebase) throw new Error('Firebase SDK did not load.');
-        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-        if (!state.db) state.db = firebase.database();
-        return state.db;
-      }
-
       function applyAuthUI() {
-        var session = getStoredSession();
-        state.authenticated = Boolean(session);
         $('loginScreen').hidden = state.authenticated;
         $('dashboardApp').hidden = !state.authenticated;
         if (state.authenticated) {
-          var pill = $('sessionPill');
-          if (pill && session) {
-            pill.textContent = (session.role || 'Admin') + ' • ' + session.email;
-          }
-          var staffCard = $('staffAccessCard');
-          if (staffCard) {
-            staffCard.hidden = session.authType !== 'firebase_auth';
-          }
           initFirebaseIfNeeded();
           startLifecycleRefreshTimer();
           renderAll();
@@ -2688,79 +2636,24 @@
         }
       }
 
-      $('loginForm').addEventListener('submit', async function (e) {
+      $('loginForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        var email = $('emailInput').value.trim().toLowerCase();
-        var password = $('pinInput').value;
-        var errEl = $('loginError');
-        var btn = $('loginSubmitBtn');
-
-        if (!email || !password) {
-          errEl.textContent = 'Please enter both Email ID and Password.';
-          return;
-        }
-
-        btn.disabled = true;
-        btn.textContent = 'Signing In…';
-        errEl.textContent = '';
-
-        try {
-          var dbInst = ensureFirebaseApp();
-
-          // 1. Primary verification via Firebase Authentication (Email/Password)
-          if (firebase.auth) {
-            try {
-              var cred = await firebase.auth().signInWithEmailAndPassword(email, password);
-              if (cred && cred.user) {
-                $('pinInput').value = '';
-                setStoredSession({
-                  email: cred.user.email || email,
-                  uid: cred.user.uid,
-                  role: 'Owner / Admin',
-                  authType: 'firebase_auth'
-                });
-                applyAuthUI();
-                return;
-              }
-            } catch (fbAuthErr) {
-              var code = (fbAuthErr && fbAuthErr.code) || '';
-              if (code === 'auth/too-many-requests') {
-                errEl.textContent = 'Too many failed attempts. Please wait a few minutes and try again.';
-                return;
-              }
-              // Fall through to check Reception Staff accounts in Realtime Database
-            }
-          }
-
-          // 2. Reception Staff verification via Realtime Database staff_accounts
-          var snap = await dbInst.ref(STAFF_USERS_PATH + '/' + emailToKey(email)).once('value');
-          var staff = snap.val();
-          if (staff && staff.active !== false && String(staff.email || '').toLowerCase() === email && String(staff.password || '') === password) {
-            $('pinInput').value = '';
-            setStoredSession({
-              email: email,
-              role: staff.role || 'Reception',
-              authType: 'staff_db'
-            });
-            applyAuthUI();
-          } else {
-            errEl.textContent = 'Invalid Email ID or Password.';
-            $('pinInput').focus();
-          }
-        } catch (authErr) {
-          errEl.textContent = 'Unable to verify credentials right now. Check internet connection.';
-        } finally {
-          btn.disabled = false;
-          btn.textContent = 'Sign In to Admin Portal';
+        var pin = $('pinInput').value.trim();
+        if (pin === DEMO_ADMIN_PIN) {
+          $('loginError').textContent = '';
+          $('pinInput').value = '';
+          state.authenticated = true;
+          setStoredSession(true);
+          applyAuthUI();
+        } else {
+          $('loginError').textContent = 'Invalid PIN. Please check your credentials and try again.';
+          $('pinInput').focus();
         }
       });
 
       $('logoutBtn').addEventListener('click', function () {
         state.authenticated = false;
-        setStoredSession(null);
-        if (window.firebase && firebase.auth) {
-          firebase.auth().signOut().catch(function () {});
-        }
+        setStoredSession(false);
         applyAuthUI();
       });
 
@@ -2847,11 +2740,9 @@
             googleSheetWebhookUrl: (typeof val.googleSheetWebhookUrl === 'string' && isValidGoogleScriptWebhookUrl(val.googleSheetWebhookUrl))
               ? val.googleSheetWebhookUrl.trim()
               : DEFAULT_GOOGLE_SHEET_WEBHOOK_URL,
-            staffAccounts: (val.staff_accounts && typeof val.staff_accounts === 'object') ? val.staff_accounts : {},
             gallery: (val.gallery && typeof val.gallery === 'object') ? val.gallery : {}
           };
           renderRatesManager();
-          renderStaffAccountsList();
           renderGalleryManager();
           if (!$('quickBookModal').hidden) {
             refreshQuickBookLivePrices();
@@ -3757,17 +3648,7 @@
             conflictErr.code = 'SLOT_CONFLICT';
             throw conflictErr;
           }
-          return state.db.ref(BOOKINGS_PATH + '/' + bookingRecord.bookingId).transaction(function (existingBooking) {
-            if (existingBooking !== null) return undefined;
-            return bookingRecord;
-          }).then(function (bTx) {
-            if (!bTx || !bTx.committed) {
-              var dupErr = new Error('Duplicate Booking ID collision. Please retry.');
-              dupErr.code = 'SLOT_CONFLICT';
-              throw dupErr;
-            }
-            return bTx;
-          }).catch(function (writeErr) {
+          return state.db.ref(BOOKINGS_PATH + '/' + bookingRecord.bookingId).set(bookingRecord).catch(function (writeErr) {
             return dateLockRef.transaction(function (curr) {
               if (!curr || typeof curr !== 'object') return curr;
               var n = Object.assign({}, curr);
@@ -4492,8 +4373,6 @@
           venueAdvance: 0,
           onlinePaymentAmount: 0,
           balanceAtVenue: 0,
-          venuePaymentMode: 'pending',
-          venuePaymentStatus: 'completed',
           bookingStatus: 'confirmed',
           status: 'confirmed',
           source: 'Offline Block',
@@ -5804,79 +5683,6 @@
         });
       }
 
-      function renderStaffAccountsList() {
-        var box = $('staffAccountsList');
-        if (!box) return;
-        box.innerHTML = '';
-        var accounts = (state.siteSettings && state.siteSettings.staffAccounts) || {};
-        var keys = Object.keys(accounts);
-        if (!keys.length) {
-          var empty = document.createElement('div');
-          empty.className = 'subline';
-          empty.textContent = 'No extra reception staff accounts added yet.';
-          box.appendChild(empty);
-          return;
-        }
-        keys.forEach(function (k) {
-          var acc = accounts[k];
-          if (!acc || !acc.email) return;
-          var row = document.createElement('div');
-          row.className = 'rate-item';
-          var info = document.createElement('label');
-          info.textContent = acc.email + ' (' + (acc.role || 'Reception') + ')';
-          var pwSmall = document.createElement('small');
-          pwSmall.textContent = 'Status: ' + (acc.active === false ? 'Disabled' : 'Active Reception Login');
-          info.appendChild(pwSmall);
-
-          var delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'btn btn--danger btn--xs';
-          delBtn.textContent = '🗑️ Remove';
-          delBtn.addEventListener('click', function () {
-            if (!state.db) return;
-            state.db.ref(STAFF_USERS_PATH + '/' + k).remove().then(function () {
-              showToast('Removed staff access for ' + acc.email, 'ok');
-            }).catch(function () {
-              showToast('Failed to remove staff account.', 'err');
-            });
-          });
-          row.appendChild(info);
-          row.appendChild(delBtn);
-          box.appendChild(row);
-        });
-      }
-
-      if ($('addStaffBtn')) {
-        $('addStaffBtn').addEventListener('click', function () {
-          if (!state.authenticated || !state.db) return;
-          var em = $('newStaffEmail').value.trim().toLowerCase();
-          var pw = $('newStaffPassword').value.trim();
-          var role = $('newStaffRole').value.trim() || 'Reception Staff';
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
-            showToast('Please enter a valid reception email address.', 'err');
-            return;
-          }
-
-          if (pw.length < 4) {
-            showToast('Password must be at least 4 characters.', 'err');
-            return;
-          }
-          state.db.ref(STAFF_USERS_PATH + '/' + emailToKey(em)).set({
-            email: em,
-            password: pw,
-            role: role,
-            active: true,
-            updatedAt: new Date().toISOString()
-          }).then(function () {
-            $('newStaffEmail').value = '';
-            $('newStaffPassword').value = '';
-            showToast('Reception login saved for ' + em, 'ok');
-          }).catch(function (err) {
-            showToast('Failed to save staff login: ' + (err && err.message ? err.message : 'Error'), 'err');
-          });
-        });
-      }
-
       /* =====================================================================
          20. BOOTSTRAP
          ===================================================================== */
@@ -5886,26 +5692,8 @@
       syncSlotRoomButtons();
       state.slotDate = getKolkataTodayISO();
       $('slotDateInput').value = state.slotDate;
-      state.authenticated = Boolean(getStoredSession());
+      state.authenticated = getStoredSession();
       applyAuthUI();
-      if (window.firebase) {
-        try {
-          ensureFirebaseApp();
-          if (firebase.auth) {
-            firebase.auth().onAuthStateChanged(function (user) {
-              if (user && user.email) {
-                setStoredSession({
-                  email: user.email,
-                  uid: user.uid,
-                  role: 'Owner / Admin',
-                  authType: 'firebase_auth'
-                });
-                if (!state.authenticated) applyAuthUI();
-              }
-            });
-          }
-        } catch (e) {}
-      }
     })();
   </script>
 </body>
