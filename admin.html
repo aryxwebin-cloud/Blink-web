@@ -138,43 +138,93 @@
       color: var(--text-muted);
       font-size: 0.88rem;
     }
-    .pin-group {
+    .auth-group {
       text-align: left;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .pin-group label {
+    .auth-group label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--gold-light);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .pin-input {
+    .auth-input {
       width: 100%;
-      min-height: 50px;
-      padding: 12px 16px;
+      min-height: 46px;
+      padding: 11px 14px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-gold);
       background: var(--bg-input);
       color: var(--text);
-      font-size: 1.15rem;
-      letter-spacing: 0.35em;
-      text-align: center;
+      font-size: 0.92rem;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .pin-input:focus {
+    .auth-input:focus {
       outline: none;
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
     }
+    .pw-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pw-wrap .auth-input {
+      padding-right: 68px;
+    }
+    .pw-toggle {
+      position: absolute;
+      right: 8px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-charcoal);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      min-height: 30px;
+    }
+    .pw-toggle:hover { border-color: var(--gold); }
+    .login-aux {
+      display: flex;
+      justify-content: flex-end;
+      margin: -4px 0 8px;
+    }
+    .link-btn {
+      background: transparent;
+      border: 0;
+      padding: 2px 0;
+      color: var(--rose);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .link-btn:hover { color: var(--gold-light); }
+    .login-checking {
+      padding: 18px 0 8px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
     .login-error {
       min-height: 20px;
-      margin: 8px 0 14px;
+      margin: 6px 0 12px;
       font-size: 0.84rem;
       color: var(--danger);
       font-weight: 500;
+    }
+    .login-success {
+      margin: 6px 0 12px;
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      background: var(--ok-bg);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--ok);
+      font-size: 0.82rem;
+      text-align: left;
     }
     .security-note {
       margin-top: 18px;
@@ -1241,94 +1291,133 @@
       border-color: var(--gold);
     }
 
-    /* ---------- Dec 21-31 Batch Import & Sheet Sync ---------- */
-    .import-summary-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    /* ---------- Reel Save Controls & Invalid Highlights ---------- */
+    .rate-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .rate-card-head h3 { margin: 0; }
+    .url-input-row {
+      display: flex;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 14px;
-      padding: 10px 12px;
+      min-width: 0;
+    }
+    .url-input-row input { flex: 1 1 auto; min-width: 0; }
+    .is-invalid {
+      border-color: var(--danger) !important;
+      box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.25) !important;
+    }
+    .dirty-badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--warn);
+      font-size: 0.68rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    /* ---------- Add-Ons Pills, Summaries & Edit Custom Add-On Row ---------- */
+    .addons-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 5px;
+      max-width: 100%;
+    }
+    .pill--addon {
+      background: rgba(232, 155, 174, 0.12);
+      border-color: rgba(232, 155, 174, 0.42);
+      color: #FBCFE8;
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      white-space: normal;
+      text-align: left;
+    }
+    .addon-summary-box {
+      margin-top: 8px;
+      padding: 8px 11px;
       border-radius: var(--radius-md);
-      background: rgba(212, 175, 55, 0.08);
+      background: rgba(212, 175, 55, 0.06);
       border: 1px solid var(--border-gold);
       font-size: 0.78rem;
-    }
-    .import-summary-strip strong {
-      display: block;
-      color: var(--gold-light);
-      font-size: 0.96rem;
-    }
-    .import-list {
-      display: grid;
-      gap: 10px;
-      max-height: 52vh;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-    .import-card {
-      background: var(--bg-input);
-      border: 1px solid var(--border-gold);
-      border-radius: var(--radius-md);
-      padding: 12px;
-    }
-    .import-card.is-done { opacity: 0.65; border-color: rgba(52, 211, 153, 0.45); }
-    .import-card.is-conflict { border-color: rgba(248, 113, 113, 0.55); }
-    .import-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .import-card-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-      font-size: 0.84rem;
-      color: var(--text);
-    }
-    .import-card-title input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--gold);
-      margin: 0;
-      flex-shrink: 0;
-    }
-    .import-card-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1.1fr 0.8fr 0.8fr 1fr;
-      gap: 8px;
-    }
-    .import-card-grid .field label { font-size: 0.66rem; }
-    .import-card-grid .field input,
-    .import-card-grid .field select { min-height: 36px; padding: 6px 8px; font-size: 0.8rem; }
-    .import-warn {
-      margin-top: 6px;
-      font-size: 0.74rem;
-      color: var(--warn);
-      line-height: 1.4;
-      overflow-wrap: anywhere;
-    }
-    .import-opt-row {
-      margin-top: 12px;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 0.8rem;
       color: var(--text-muted);
-      cursor: pointer;
+      line-height: 1.45;
     }
-    .import-opt-row input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--gold);
-      margin-top: 2px;
-      flex-shrink: 0;
+    .addon-summary-box strong { color: var(--gold-light); }
+    .addon-summary-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
     }
-    @media (max-width: 720px) {
-      .import-card-grid { grid-template-columns: 1fr 1fr; }
+    .addon-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .addon-chip-del {
+      border: 0;
+      background: transparent;
+      color: var(--danger);
+      font-weight: 700;
+      padding: 0 2px;
+      line-height: 1;
+      font-size: 0.82rem;
+    }
+    .custom-addon-row {
+      display: grid;
+      grid-template-columns: 1fr 120px auto;
+      gap: 8px;
+      margin-top: 9px;
+      align-items: center;
+    }
+    .custom-addon-row input {
+      min-height: 38px !important;
+      padding: 7px 10px !important;
+      font-size: 0.82rem !important;
+    }
+    .bill-delta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .bill-delta--up { background: var(--warn-bg); color: var(--warn); }
+    .bill-delta--down { background: var(--ok-bg); color: var(--ok); }
+    .bill-alert {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      font-size: 0.79rem;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+    @media (max-width: 780px) {
+      .addons-pills { justify-content: flex-end; }
+    }
+    @media (max-width: 580px) {
+      .url-input-row { flex-direction: column; align-items: stretch; }
+      .custom-addon-row { grid-template-columns: 1fr 1fr; }
+      .custom-addon-row button { grid-column: 1 / -1; }
     }
 
     /* ---------- Toast ---------- */
@@ -1503,23 +1592,48 @@
     </svg>
   </template>
 
-  <!-- ==================== PIN LOGIN SCREEN ==================== -->
+  <!-- ==================== FIREBASE EMAIL & PASSWORD LOGIN SCREEN ==================== -->
   <section class="login-screen" id="loginScreen" aria-label="Administrator Login">
     <div class="login-card">
       <div class="crest-box crest-box--lg" data-crest="login"></div>
       <div class="login-brand">BLINK EVENTS</div>
       <div class="login-sub">Kurla &bull; Vashi &bull; Admin Portal</div>
-      <p class="login-desc">Enter your administrative PIN to access multi-branch bookings, slot locks, payment tracking, and site settings.</p>
 
-      <form id="loginForm" novalidate>
-        <div class="pin-group">
-          <label for="pinInput">Admin Access PIN</label>
-          <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="current-password" required>
+      <div class="login-checking" id="loginChecking">
+        <div class="spinner"></div>
+        Checking admin session…
+      </div>
+
+      <div id="loginFormWrap" hidden>
+        <p class="login-desc">Sign in with your Firebase admin email and password to manage Kurla &amp; Vashi bookings, add-ons, slots, reels, and gallery.</p>
+
+        <form id="loginForm" novalidate>
+          <div class="auth-group">
+            <label for="emailInput">Admin Email ID</label>
+            <input id="emailInput" class="auth-input" type="email" inputmode="email" placeholder="admin@theblinkevent.in" autocomplete="username" required>
+          </div>
+
+          <div class="auth-group">
+            <label for="passwordInput">Password</label>
+            <div class="pw-wrap">
+              <input id="passwordInput" class="auth-input" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+              <button type="button" class="pw-toggle" id="togglePasswordBtn" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="login-aux">
+            <button type="button" class="link-btn" id="forgotPasswordBtn">Forgot Password?</button>
+          </div>
+
+          <div class="login-error" id="loginError" role="alert"></div>
+          <div class="login-success" id="loginSuccess" hidden role="status"></div>
+          <button type="submit" class="btn btn--gold btn--full" id="loginSubmitBtn">Sign In to Admin Portal</button>
+        </form>
+
+        <div class="security-note">
+          🔒 Secured by <strong>Firebase Authentication</strong>. Credentials are verified directly by Google Firebase and are never stored inside this file.
         </div>
-        <div class="login-error" id="loginError" role="alert"></div>
-        <button type="submit" class="btn btn--gold btn--full">Unlock Admin Portal</button>
-      </form>
-
+      </div>
     </div>
   </section>
 
@@ -1554,7 +1668,6 @@
         </div>
         <div class="action-bar-btns">
           <button type="button" class="btn btn--gold" id="openQuickBookBtn">➕ Add WhatsApp / Walk-In Booking</button>
-          <button type="button" class="btn btn--outline" id="openDecImportBtn">📥 Vashi 21–31 Dec (9 Bookings)</button>
         </div>
       </div>
 
@@ -1703,7 +1816,7 @@
                   <th>Booking ID &amp; Branch</th>
                   <th>Customer &amp; WhatsApp</th>
                   <th>Schedule</th>
-                  <th>Package &amp; Guests</th>
+                  <th>Package, Guests &amp; Add-Ons</th>
                   <th>Financial Breakdown</th>
                   <th>Source &amp; Status</th>
                   <th>Actions</th>
@@ -1741,38 +1854,69 @@
               </div>
 
               <div class="rate-card" style="grid-column: 1 / -1;">
-                <h3>Instagram Reel Links</h3>
+                <div class="rate-card-head">
+                  <div>
+                    <h3>Instagram Reel Links <span class="dirty-badge" id="catReelsDirtyBadge" hidden>Unsaved</span></h3>
+                    <p class="subline">Paste full or short Instagram URLs (<code>https://www.instagram.com/reel/...</code>, <code>instagram.com/...</code>, <code>instagr.am/...</code>). Click <strong>Save</strong> next to any single link or save all together.</p>
+                  </div>
+                  <button type="button" class="btn btn--gold btn--sm" id="saveCategoryReelsBtn">💾 Save Category Reels</button>
+                </div>
+                <div id="reelsFeedback" class="modal-note" style="margin:0 0 12px;" hidden></div>
                 <div class="form-grid">
                   <div class="field">
                     <label for="reelUrlKurlaCouples">Kurla Couples Reel URL</label>
-                    <input type="url" id="reelUrlKurlaCouples" placeholder="https://www.instagram.com/reel/..." required>
+                    <div class="url-input-row">
+                      <input type="url" id="reelUrlKurlaCouples" data-cat-reel-key="kurla_couples" placeholder="https://www.instagram.com/reel/...">
+                      <button type="button" class="btn btn--outline btn--xs" data-save-cat-reel="kurla_couples" data-input-id="reelUrlKurlaCouples" data-reel-label="Kurla Couples">Save</button>
+                    </div>
                   </div>
                   <div class="field">
                     <label for="reelUrlKurlaFamily">Kurla Family Reel URL</label>
-                    <input type="url" id="reelUrlKurlaFamily" placeholder="https://www.instagram.com/reel/..." required>
+                    <div class="url-input-row">
+                      <input type="url" id="reelUrlKurlaFamily" data-cat-reel-key="kurla_family" placeholder="https://www.instagram.com/reel/...">
+                      <button type="button" class="btn btn--outline btn--xs" data-save-cat-reel="kurla_family" data-input-id="reelUrlKurlaFamily" data-reel-label="Kurla Family">Save</button>
+                    </div>
                   </div>
                   <div class="field">
                     <label for="reelUrlVashiCouples">Vashi Couples Reel URL</label>
-                    <input type="url" id="reelUrlVashiCouples" placeholder="https://www.instagram.com/reel/..." required>
+                    <div class="url-input-row">
+                      <input type="url" id="reelUrlVashiCouples" data-cat-reel-key="vashi_couples" placeholder="https://www.instagram.com/reel/...">
+                      <button type="button" class="btn btn--outline btn--xs" data-save-cat-reel="vashi_couples" data-input-id="reelUrlVashiCouples" data-reel-label="Vashi Couples">Save</button>
+                    </div>
                   </div>
                   <div class="field">
                     <label for="reelUrlVashiFamily">Vashi Family Reel URL</label>
-                    <input type="url" id="reelUrlVashiFamily" placeholder="https://www.instagram.com/reel/..." required>
+                    <div class="url-input-row">
+                      <input type="url" id="reelUrlVashiFamily" data-cat-reel-key="vashi_family" placeholder="https://www.instagram.com/reel/...">
+                      <button type="button" class="btn btn--outline btn--xs" data-save-cat-reel="vashi_family" data-input-id="reelUrlVashiFamily" data-reel-label="Vashi Family">Save</button>
+                    </div>
                   </div>
                   <div class="field">
                     <label for="reelUrlVashiHeaven">Vashi Heaven (Blue) Reel URL</label>
-                    <input type="url" id="reelUrlVashiHeaven" placeholder="https://www.instagram.com/reel/..." required>
+                    <div class="url-input-row">
+                      <input type="url" id="reelUrlVashiHeaven" data-cat-reel-key="vashi_heaven" placeholder="https://www.instagram.com/reel/...">
+                      <button type="button" class="btn btn--outline btn--xs" data-save-cat-reel="vashi_heaven" data-input-id="reelUrlVashiHeaven" data-reel-label="Vashi Heaven">Save</button>
+                    </div>
                   </div>
                   <div class="field">
                     <label for="reelUrlVashiPremiumDinner">Vashi Premium Dinner Reel URL</label>
-                    <input type="url" id="reelUrlVashiPremiumDinner" placeholder="https://www.instagram.com/reel/...">
+                    <div class="url-input-row">
+                      <input type="url" id="reelUrlVashiPremiumDinner" data-cat-reel-key="vashi_premium_dinner" placeholder="https://www.instagram.com/reel/...">
+                      <button type="button" class="btn btn--outline btn--xs" data-save-cat-reel="vashi_premium_dinner" data-input-id="reelUrlVashiPremiumDinner" data-reel-label="Vashi Premium Dinner">Save</button>
+                    </div>
                   </div>
                 </div>
               </div>
 
               <div class="rate-card" style="grid-column: 1 / -1;">
-                <h3>Package-Wise Setup Reel Links</h3>
-                <p class="subline" style="margin-bottom: 14px;">Stored at <code>site_settings/packageReels/&lt;packageId&gt;</code>. Leave an input blank and save to restore that venue's default Instagram fallback URL.</p>
+                <div class="rate-card-head">
+                  <div>
+                    <h3>Package-Wise Setup Reel Links <span class="dirty-badge" id="pkgReelsDirtyBadge" hidden>Unsaved</span></h3>
+                    <p class="subline">Stored at <code>site_settings/packageReels/&lt;packageId&gt;</code>. Update any single package link directly using its <strong>Save</strong> button, or save all together. Leave blank to restore that venue's default Instagram link.</p>
+                  </div>
+                  <button type="button" class="btn btn--gold btn--sm" id="savePackageReelsBtn">💾 Save All Package Reels</button>
+                </div>
+                <div id="pkgReelsFeedback" class="modal-note" style="margin:0 0 12px;" hidden></div>
                 <div class="rate-list" id="packageReelsList"></div>
               </div>
 
@@ -1788,12 +1932,12 @@
               </div>
 
               <div class="rate-card" style="grid-column: 1 / -1;">
-                <h3>Razorpay Standard Checkout Settings (Test Mode)</h3>
+                <h3>Razorpay Standard Checkout Settings</h3>
                 <div class="form-grid">
                   <div class="field field--full">
                     <label for="razorpayKeyId">Razorpay Key ID (Public Key Only)</label>
                     <input type="text" id="razorpayKeyId" placeholder="rzp_live_U8QIzNDulRoLln" value="rzp_live_U8QIzNDulRoLln" autocomplete="off" required>
-                    <div class="subline">Used for Razorpay Standard Web Checkout in Test Mode. Never enter or store <code>RAZORPAY_KEY_SECRET</code> in frontend code or Firebase settings.</div>
+                    <div class="subline">Used for Razorpay Standard Web Checkout (Test or Live public Key ID). Never enter or store <code>RAZORPAY_KEY_SECRET</code> in frontend code or Firebase settings.</div>
                   </div>
                 </div>
               </div>
@@ -1808,7 +1952,7 @@
           <div class="panel-head">
             <div>
               <h2 class="panel-title" id="photosHeading">🖼️ Photos &amp; Gallery Manager</h2>
-              <p class="panel-sub">Upload, replace, reorder, or delete compressed photographs directly in Firebase Realtime Database (<code>site_settings/gallery</code>) across all 6 Kurla &amp; Vashi venue zones.</p>
+              <p class="panel-sub">Upload, replace, reorder, or delete compressed photographs directly in Firebase Realtime Database (<code>site_settings/gallery</code>) across all 8 Kurla &amp; Vashi venue zones.</p>
             </div>
           </div>
 
@@ -1995,6 +2139,7 @@
           <div class="field field--full">
             <label>Optional Add-Ons (Live Prices)</label>
             <div class="addons-grid" id="qbAddonsGrid"></div>
+            <div class="addon-summary-box" id="qbAddonsSelectedSummary">Selected Add-Ons: <strong>None</strong></div>
           </div>
 
           <div class="field">
@@ -2040,13 +2185,13 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: EDIT BOOKING TIME / EXTEND ==================== -->
+  <!-- ==================== MODAL: EDIT BOOKING, ADD-ONS & EXTEND TIME ==================== -->
   <div class="modal-backdrop" id="editTimeModal" hidden role="dialog" aria-modal="true" aria-labelledby="etTitle">
-    <div class="modal">
+    <div class="modal" style="width:min(720px, 100%)">
       <div class="modal-head">
         <div>
-          <h3 id="etTitle">✏️ Edit Booking Time / Extend</h3>
-          <div class="panel-sub">Safely shift time, branch, date, or extend hours without losing booking ID or payment history.</div>
+          <h3 id="etTitle">✏️ Edit Booking, Add-Ons &amp; Extend Time</h3>
+          <div class="panel-sub">Add or remove last-moment add-ons, shift time/room, or extend hours — total and remaining venue balance recalculate live.</div>
         </div>
         <button type="button" class="modal-close" id="etHeaderCloseBtn" aria-label="Close">✕</button>
       </div>
@@ -2104,15 +2249,29 @@
           </div>
         </div>
 
+        <div class="field field--full" style="margin-top:14px;">
+          <label>Manage Add-Ons (Add / Remove — Live Bill Update)</label>
+          <div class="addons-grid" id="etAddonsGrid"></div>
+          <div class="custom-addon-row">
+            <input type="text" id="etCustomAddonName" placeholder="Custom item (e.g., Custom Cake, Water, Chai)" maxlength="60">
+            <input type="number" id="etCustomAddonPrice" min="0" step="1" placeholder="Price (₹)">
+            <button type="button" class="btn btn--outline btn--sm" id="etAddCustomAddonBtn">➕ Add Item</button>
+          </div>
+          <div class="addon-summary-box" id="etAddonsSelectedSummary">Selected Add-Ons: <strong>None</strong></div>
+        </div>
+
         <div id="editSlotAvailability" class="avail-banner" role="status" aria-live="polite"></div>
 
         <div class="bill-preview-box" id="etBillPreview">
-          <div class="bill-preview-row"><span>Original Booking Total</span><strong id="etPrevTotal">₹0</strong></div>
+          <div class="bill-preview-row"><span>Base Amount (excl. add-ons)</span><strong id="etBaseAmount">₹0</strong></div>
+          <div class="bill-preview-row"><span>Previous Add-Ons</span><strong id="etPrevAddonsTotal">₹0</strong></div>
+          <div class="bill-preview-row"><span>Updated Add-Ons (<span id="etAddonsCountLbl">0</span>)<span id="etAddonsDeltaBadge" class="bill-delta" hidden></span></span><strong id="etNewAddonsTotal">₹0</strong></div>
           <div class="bill-preview-row"><span>Extension Charge (<span id="etExtraHoursLbl">0</span> hr)</span><strong id="etExtraTotal">₹0</strong></div>
           <div class="bill-preview-row is-total"><span>Updated Booking Total</span><strong id="etUpdatedTotal">₹0</strong></div>
           <div class="bill-preview-row"><span>Original Advance Credited</span><strong id="etAdvancePaid">₹0</strong></div>
           <div class="bill-preview-row is-total"><span>Updated Balance at Venue</span><strong id="etUpdatedBalance">₹0</strong></div>
         </div>
+        <div id="etBillAlert" class="bill-alert" hidden></div>
 
         <div class="modal-note" id="etNote" hidden></div>
 
@@ -2147,35 +2306,6 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: VASHI 21-31 DEC BATCH IMPORT & SHEET SYNC ==================== -->
-  <div class="modal-backdrop" id="decImportModal" hidden role="dialog" aria-modal="true" aria-labelledby="decImportTitle">
-    <div class="modal" style="width:min(880px, 100%)">
-      <div class="modal-head">
-        <div>
-          <h3 id="decImportTitle">📥 Vashi Bookings (21–31 Dec 2026)</h3>
-          <div class="panel-sub">9 bookings (21 Dec Big Heart extra entry hatayi gayi hai). Sabka advance ₹750 hai; 21 Dec balance Online Paid hai.</div>
-        </div>
-        <button type="button" class="modal-close" id="decImportXBtn" aria-label="Close">✕</button>
-      </div>
-
-      <div class="import-summary-strip" id="decImportSummary"></div>
-      <div class="import-list" id="decImportList"></div>
-
-      <label class="import-opt-row">
-        <input type="checkbox" id="decImportAutoSheet">
-        <span>Firebase save hone ke turant baad Google Sheet par bhi auto-update bhejo (warna baad mein neeche <strong>Update on Sheet</strong> dabana)</span>
-      </label>
-
-      <div class="modal-note" id="decImportNote" hidden></div>
-
-      <div class="modal-actions">
-        <button type="button" class="btn btn--outline" id="decImportCloseBtn">Close</button>
-        <button type="button" class="btn btn--wa" id="decImportSheetBtn">📤 Update on Sheet</button>
-        <button type="button" class="btn btn--gold" id="decImportSaveBtn">☁️ Save Selected to Firebase</button>
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== MODAL: CONFIRMATION DIALOG ==================== -->
   <div class="modal-backdrop" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle">
     <div class="modal" style="width:min(460px, 100%)">
@@ -2193,8 +2323,9 @@
 
   <div class="toast-host" id="toastHost" aria-live="polite"></div>
 
-  <!-- Firebase v8 SDK (App & Realtime Database) -->
+  <!-- Firebase v8 SDK (App, Auth & Realtime Database) -->
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
   <script>
@@ -2204,8 +2335,7 @@
       /* =====================================================================
          1. CONFIGURATION (FIREBASE & BUSINESS CONSTANTS)
          ===================================================================== */
-      var DEMO_ADMIN_PIN = '1234';
-      var SESSION_STORAGE_KEY = 'blink_events_admin_session_v1';
+      var ADMIN_AUTH_PROVIDER = 'firebase_email_password';
       var BOOKINGS_PATH = 'aryx_demo_bookings';
       var SLOT_LOCKS_PATH = 'slot_locks';
       var SITE_SETTINGS_PATH = 'site_settings';
@@ -2479,6 +2609,8 @@
 
       var state = {
         authenticated: false,
+        authUser: null,
+        auth: null,
         activeModule: 'operations',
         db: null,
         connected: false,
@@ -2725,82 +2857,97 @@
       }
 
       /* =====================================================================
-         5. PIN LOGIN & SESSION GATE
+         5. FIREBASE AUTHENTICATION (EMAIL & PASSWORD) & SESSION GATE
          ===================================================================== */
-      function getStoredSession() {
-        try {
-          return sessionStorage.getItem(SESSION_STORAGE_KEY) === '1';
-        } catch (e) {
-          return false;
+      var activeListenersAttached = false;
+      var ratesDirtyFields = Object.create(null);
+
+      function mapAuthError(err) {
+        var code = (err && err.code) || '';
+        switch (code) {
+          case 'auth/invalid-email':
+            return 'Please enter a valid email address.';
+          case 'auth/user-not-found':
+          case 'auth/wrong-password':
+          case 'auth/invalid-credential':
+          case 'auth/invalid-login-credentials':
+            return 'Incorrect email ID or password. Please verify and try again.';
+          case 'auth/user-disabled':
+            return 'This admin account has been disabled in Firebase Authentication.';
+          case 'auth/too-many-requests':
+            return 'Too many failed attempts. Please wait a few minutes or reset your password.';
+          case 'auth/operation-not-allowed':
+            return 'Email/Password sign-in is disabled in Firebase Console. Enable it under Authentication → Sign-in method.';
+          case 'auth/unauthorized-domain':
+            return 'This website domain is not authorized in Firebase Console. Add it under Authentication → Settings → Authorized domains.';
+          case 'auth/network-request-failed':
+            return 'Network error while connecting to Firebase. Check your internet connection.';
+          default:
+            return (err && err.message) ? err.message : 'Unable to sign in. Please try again.';
         }
       }
 
-      function setStoredSession(active) {
-        try {
-          if (active) sessionStorage.setItem(SESSION_STORAGE_KEY, '1');
-          else sessionStorage.removeItem(SESSION_STORAGE_KEY);
-        } catch (e) {
-          /* Ignore storage restrictions */
-        }
+      function clearAuthMessages() {
+        $('loginError').textContent = '';
+        $('loginSuccess').hidden = true;
+        $('loginSuccess').textContent = '';
       }
 
-      function applyAuthUI() {
-        $('loginScreen').hidden = state.authenticated;
-        $('dashboardApp').hidden = !state.authenticated;
-        if (state.authenticated) {
-          initFirebaseIfNeeded();
-          startLifecycleRefreshTimer();
-          renderAll();
-        } else {
-          stopLifecycleRefreshTimer();
-        }
-      }
-
-      $('loginForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var pin = $('pinInput').value.trim();
-        if (pin === DEMO_ADMIN_PIN) {
-          $('loginError').textContent = '';
-          $('pinInput').value = '';
-          state.authenticated = true;
-          setStoredSession(true);
-          applyAuthUI();
-        } else {
-          $('loginError').textContent = 'Invalid PIN. Please check your credentials and try again.';
-          $('pinInput').focus();
-        }
-      });
-
-      $('logoutBtn').addEventListener('click', function () {
-        state.authenticated = false;
-        setStoredSession(false);
-        applyAuthUI();
-      });
-
-      /* =====================================================================
-         6. FIREBASE INITIALIZATION & REAL-TIME LISTENERS
-         ===================================================================== */
       function setConnectionUI(mode, label) {
         var badge = $('liveBadge');
         badge.className = 'status-pill' + (mode === 'live' ? ' is-live' : mode === 'err' ? ' is-err' : '');
         $('liveText').textContent = label;
       }
 
-      var firebaseStarted = false;
-      function initFirebaseIfNeeded() {
-        if (firebaseStarted) return;
-        firebaseStarted = true;
+      function initFirebaseApp() {
+        if (state.auth && state.db) return true;
         try {
           if (!window.firebase) throw new Error('Firebase SDK did not load.');
           if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+          state.auth = firebase.auth();
           state.db = firebase.database();
+          try {
+            state.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function () {});
+          } catch (persistErr) { /* ignore restricted storage */ }
+          return true;
         } catch (err) {
-          state.bookingsError = 'Unable to initialize Firebase. Check internet connectivity.';
-          state.slotLocksError = state.bookingsError;
+          $('loginChecking').hidden = true;
+          $('loginFormWrap').hidden = false;
+          $('loginError').textContent = 'Unable to initialize Firebase. Check your internet connection and reload.';
           setConnectionUI('err', 'Disconnected');
-          renderAll();
-          return;
+          return false;
         }
+      }
+
+      function resetCachedData() {
+        state.bookings = [];
+        state.bookingsLoaded = false;
+        state.bookingsError = null;
+        state.slotLocksTree = {};
+        state.slotLocksLoaded = false;
+        state.slotLocksError = null;
+        state.siteSettingsLoaded = false;
+        ratesDirtyFields = Object.create(null);
+        ['quickBookModal', 'slotActionModal', 'editTimeModal', 'replacePhotoModal', 'confirmModal'].forEach(function (id) {
+          var el = $(id);
+          if (el) el.hidden = true;
+        });
+      }
+
+      function detachRealtimeListeners() {
+        if (!state.db || !activeListenersAttached) return;
+        activeListenersAttached = false;
+        try {
+          state.db.ref('.info/connected').off();
+          state.db.ref(BOOKINGS_PATH).off();
+          state.db.ref(SLOT_LOCKS_PATH).off();
+          state.db.ref(SITE_SETTINGS_PATH).off();
+        } catch (e) { /* ignore */ }
+      }
+
+      function attachRealtimeListeners() {
+        if (!state.db || activeListenersAttached) return;
+        activeListenersAttached = true;
 
         state.db.ref('.info/connected').on('value', function (snap) {
           state.connected = snap.val() === true;
@@ -2823,7 +2970,7 @@
         }, function (err) {
           state.bookingsLoaded = true;
           state.bookingsError = err && err.code === 'PERMISSION_DENIED'
-            ? 'Permission denied reading "' + BOOKINGS_PATH + '". Check Firebase Security Rules.'
+            ? 'Permission denied reading "' + BOOKINGS_PATH + '". Check Firebase Security Rules for authenticated admin.'
             : 'Failed to load bookings: ' + (err && err.message ? err.message : 'Unknown error');
           setConnectionUI('err', 'DB Error');
           renderAll();
@@ -2862,7 +3009,7 @@
               : DEFAULT_GOOGLE_SHEET_WEBHOOK_URL,
             gallery: (val.gallery && typeof val.gallery === 'object') ? val.gallery : {}
           };
-          renderRatesManager();
+          renderRatesManager(true);
           renderGalleryManager();
           if (!$('quickBookModal').hidden) {
             refreshQuickBookLivePrices();
@@ -2872,6 +3019,110 @@
         });
       }
 
+      function applyAuthUI(user) {
+        $('loginChecking').hidden = true;
+        if (user) {
+          state.authenticated = true;
+          state.authUser = user;
+          $('sessionPill').textContent = user.email || 'Admin';
+          $('loginScreen').hidden = true;
+          $('dashboardApp').hidden = false;
+          clearAuthMessages();
+          attachRealtimeListeners();
+          startLifecycleRefreshTimer();
+          renderAll();
+        } else {
+          state.authenticated = false;
+          state.authUser = null;
+          $('sessionPill').textContent = 'Signed Out';
+          stopLifecycleRefreshTimer();
+          detachRealtimeListeners();
+          resetCachedData();
+          $('dashboardApp').hidden = true;
+          $('loginScreen').hidden = false;
+          $('loginFormWrap').hidden = false;
+        }
+      }
+
+      function startAuthListener() {
+        if (!initFirebaseApp()) return;
+        state.auth.onAuthStateChanged(function (user) {
+          applyAuthUI(user);
+        });
+      }
+
+      $('togglePasswordBtn').addEventListener('click', function () {
+        var pw = $('passwordInput');
+        var isHidden = pw.type === 'password';
+        pw.type = isHidden ? 'text' : 'password';
+        this.textContent = isHidden ? 'Hide' : 'Show';
+        this.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+
+      $('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearAuthMessages();
+        if (!initFirebaseApp()) return;
+
+        var email = $('emailInput').value.trim();
+        var password = $('passwordInput').value;
+        if (!email || email.indexOf('@') === -1) {
+          $('loginError').textContent = 'Please enter a valid admin email ID.';
+          $('emailInput').focus();
+          return;
+        }
+        if (!password) {
+          $('loginError').textContent = 'Please enter your password.';
+          $('passwordInput').focus();
+          return;
+        }
+
+        var btn = $('loginSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Signing In…';
+
+        state.auth.signInWithEmailAndPassword(email, password).then(function () {
+          $('passwordInput').value = '';
+        }).catch(function (err) {
+          $('loginError').textContent = mapAuthError(err);
+          $('passwordInput').focus();
+        }).then(function () {
+          btn.disabled = false;
+          btn.textContent = 'Sign In to Admin Portal';
+        });
+      });
+
+      $('forgotPasswordBtn').addEventListener('click', function () {
+        clearAuthMessages();
+        if (!initFirebaseApp()) return;
+        var email = $('emailInput').value.trim();
+        if (!email || email.indexOf('@') === -1) {
+          $('loginError').textContent = 'Enter your registered admin email ID first, then click Forgot Password.';
+          $('emailInput').focus();
+          return;
+        }
+        var btn = this;
+        btn.disabled = true;
+        state.auth.sendPasswordResetEmail(email).then(function () {
+          $('loginSuccess').textContent = 'Password reset link sent to ' + email + '. Check your inbox (and spam folder).';
+          $('loginSuccess').hidden = false;
+        }).catch(function (err) {
+          $('loginError').textContent = mapAuthError(err);
+        }).then(function () {
+          btn.disabled = false;
+        });
+      });
+
+      $('logoutBtn').addEventListener('click', function () {
+        if (state.auth) {
+          state.auth.signOut().catch(function () {
+            applyAuthUI(null);
+          });
+        } else {
+          applyAuthUI(null);
+        }
+      });
+
       function normalizeVenuePaymentMode(mode) {
         if (mode === 'cash' || mode === 'online') return mode;
         return 'pending';
@@ -2880,6 +3131,53 @@
       function normalizeVenuePaymentStatus(status, mode) {
         if (status === 'completed' || status === 'pending') return status;
         return (mode === 'cash' || mode === 'online') ? 'completed' : 'pending';
+      }
+
+      function normalizeAddonsList(rawAddons) {
+        if (!Array.isArray(rawAddons)) return [];
+        var list = [];
+        rawAddons.forEach(function (item, idx) {
+          if (!item) return;
+          if (typeof item === 'string') {
+            var nameStr = item.trim();
+            if (!nameStr) return;
+            var match = ADDON_MASTER_LIST.filter(function (a) {
+              return a.label.toLowerCase() === nameStr.toLowerCase() || a.id === nameStr;
+            })[0];
+            list.push({
+              id: match ? match.id : ('addon_' + idx + '_' + nameStr.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 20)),
+              name: match ? match.label : nameStr,
+              price: match ? getLiveAddonPrice(match) : 0
+            });
+            return;
+          }
+          if (typeof item === 'object') {
+            var label = String(item.name || item.label || item.id || '').trim();
+            if (!label) return;
+            var p = Number(item.price);
+            if (!isFinite(p) || p < 0) p = 0;
+            list.push({
+              id: String(item.id || ('custom_' + idx + '_' + label.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 20))),
+              name: label,
+              price: Math.round(p)
+            });
+          }
+        });
+        return list;
+      }
+
+      function sumAddonsPrice(addons) {
+        return (Array.isArray(addons) ? addons : []).reduce(function (sum, a) {
+          return sum + Math.max(0, Math.round(Number(a && a.price) || 0));
+        }, 0);
+      }
+
+      function formatAddonsSummaryText(addons) {
+        var list = Array.isArray(addons) ? addons : [];
+        if (!list.length) return 'None';
+        return list.map(function (a) {
+          return a.name + ' (' + formatMoney(a.price) + ')';
+        }).join(', ');
       }
 
       /* Normalize both new multi-branch schema and any legacy records safely */
@@ -2943,13 +3241,20 @@
           endTime: raw.endTime || (startHour ? formatHour12(startHour + durationHours) : ''),
           slot: raw.slot || (startHour ? formatRange12(startHour, durationHours) : '–'),
           durationHours: durationHours,
+          packageId: raw.packageId || '',
           packageName: raw.packageName || (raw.packageHours ? raw.packageHours + ' Hours Package' : 'Standard Package'),
           packagePrice: Number(raw.packagePrice || totalVal || 0),
           totalPersons: Number(raw.totalPersons || 0),
           extraGuests: Number(raw.extraGuests || 0),
           extraGuestCharge: Number(raw.extraGuestCharge || 0),
-          selectedAddons: Array.isArray(raw.selectedAddons) ? raw.selectedAddons : [],
-          addonsTotal: Number(raw.addonsTotal || 0),
+          extraHourlyCharge: Number(raw.extraHourlyCharge || 0),
+          additionalHoursCharge: Number(raw.additionalHoursCharge || 0),
+          manualTotalOverride: Boolean(raw.manualTotalOverride),
+          notes: typeof raw.notes === 'string' ? raw.notes : '',
+          selectedAddons: normalizeAddonsList(raw.selectedAddons),
+          addonsTotal: (raw.addonsTotal !== undefined && raw.addonsTotal !== null && !isNaN(Number(raw.addonsTotal)))
+            ? Math.max(0, Math.round(Number(raw.addonsTotal)))
+            : sumAddonsPrice(normalizeAddonsList(raw.selectedAddons)),
           totalBookingValue: totalVal,
           venueAdvance: venueAdvance,
           onlinePaymentAmount: onlinePaid,
@@ -2962,7 +3267,6 @@
           source: source,
           bookingSource: bookingSource,
           isOfflineBlock: isOfflineBlock,
-          notes: typeof raw.notes === 'string' ? raw.notes : '',
           createdAt: raw.createdAt || '',
           updatedAt: raw.updatedAt || ''
         };
@@ -3000,7 +3304,8 @@
           if (state.branchFilter !== 'All' && b.branch !== state.branchFilter) return false;
           if (!matchesDateFilter(b, todayISO)) return false;
           if (q) {
-            var hay = [b.bookingId, b.customerName, b.whatsappNumber, b.contactNumber, b.packageName, b.branch, b.bookingSource, b.source].join(' ').toLowerCase();
+            var addonNames = (b.selectedAddons || []).map(function (a) { return a.name; }).join(' ');
+            var hay = [b.bookingId, b.customerName, b.whatsappNumber, b.contactNumber, b.packageName, b.branch, b.bookingSource, b.source, addonNames].join(' ').toLowerCase();
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
@@ -3282,8 +3587,8 @@
           c3.val.appendChild(dtEl);
           c3.val.appendChild(slEl);
 
-          /* Col 4: Package & Guests */
-          var c4 = makeTd('Package & Guests');
+          /* Col 4: Package, Guests & Add-Ons */
+          var c4 = makeTd('Package, Guests & Add-Ons');
           var pkEl = document.createElement('div');
           pkEl.textContent = b.packageName;
           var gsEl = document.createElement('div');
@@ -3291,6 +3596,29 @@
           gsEl.textContent = (b.totalPersons ? b.totalPersons + ' Guests' : 'Standard') + (b.celebrationType ? ' • ' + b.celebrationType : '');
           c4.val.appendChild(pkEl);
           c4.val.appendChild(gsEl);
+
+          if (!b.isOfflineBlock) {
+            if (b.selectedAddons && b.selectedAddons.length) {
+              var addWrap = document.createElement('div');
+              addWrap.className = 'addons-pills';
+              b.selectedAddons.forEach(function (ad) {
+                var aPill = document.createElement('span');
+                aPill.className = 'pill pill--addon';
+                aPill.textContent = '✨ ' + ad.name + ' (' + formatMoney(ad.price) + ')';
+                addWrap.appendChild(aPill);
+              });
+              c4.val.appendChild(addWrap);
+              var adTotEl = document.createElement('div');
+              adTotEl.className = 'subline';
+              adTotEl.textContent = 'Add-Ons Total: ' + formatMoney(sumAddonsPrice(b.selectedAddons) || b.addonsTotal);
+              c4.val.appendChild(adTotEl);
+            } else {
+              var noAdEl = document.createElement('div');
+              noAdEl.className = 'subline';
+              noAdEl.textContent = 'Add-Ons: None';
+              c4.val.appendChild(noAdEl);
+            }
+          }
           if (b.notes) {
             var ntEl = document.createElement('div');
             ntEl.className = 'subline';
@@ -3414,7 +3742,7 @@
             var editBtn = document.createElement('button');
             editBtn.type = 'button';
             editBtn.className = 'btn btn--outline btn--sm';
-            editBtn.textContent = '✏️ Edit Time / Extend';
+            editBtn.textContent = '✏️ Edit / Add-Ons';
             editBtn.addEventListener('click', function () {
               openEditTimeModal(b);
             });
@@ -3440,16 +3768,6 @@
           deleteBtn.addEventListener('click', function () {
             promptPermanentDeleteBooking(b);
           });
-          if (!b.isOfflineBlock) {
-            var sheetRowBtn = document.createElement('button');
-            sheetRowBtn.type = 'button';
-            sheetRowBtn.className = 'btn btn--outline btn--sm';
-            sheetRowBtn.textContent = '📤 Sheet';
-            sheetRowBtn.addEventListener('click', function () {
-              syncSingleBookingToSheet(b);
-            });
-            actions.appendChild(sheetRowBtn);
-          }
           actions.appendChild(deleteBtn);
 
           c7.val.appendChild(actions);
@@ -3942,6 +4260,7 @@
           '📅 *Date:* ' + formatPrettyDate(b.bookingDate),
           '⏰ *Time:* ' + b.startTime + ' – ' + b.endTime + ' (' + b.durationHours + ' Hour' + (b.durationHours > 1 ? 's' : '') + ')',
           '🎁 *Package:* ' + b.packageName,
+          (b.selectedAddons && b.selectedAddons.length ? ('✨ *Add-Ons:* ' + formatAddonsSummaryText(b.selectedAddons)) : null),
           '💰 *Total Amount:* ' + formatMoney(b.totalBookingValue),
           '✅ *' + paymentLine + '*',
           '🏦 *Balance Due at Venue:* ' + formatMoney(b.balanceAtVenue),
@@ -3950,7 +4269,7 @@
           '',
           'We look forward to hosting you at Blink Events!'
         ];
-        var text = encodeURIComponent(lines.join('\n'));
+        var text = encodeURIComponent(lines.filter(function (l) { return l !== null; }).join('\n'));
         return phone ? ('https://wa.me/91' + phone + '?text=' + text) : ('https://wa.me/' + branchCfg.whatsapp + '?text=' + text);
       }
 
@@ -4134,6 +4453,30 @@
 
         $('qbOverrideBadge').hidden = !state.qbManualTotalOverride;
         $('qbRestoreAutoBtn').hidden = !state.qbManualTotalOverride;
+
+        var qbSummaryBox = $('qbAddonsSelectedSummary');
+        if (qbSummaryBox) {
+          qbSummaryBox.innerHTML = '';
+          var qbLbl = document.createElement('span');
+          qbLbl.textContent = selectedAddons.length
+            ? ('Selected Add-Ons (' + selectedAddons.length + '): ')
+            : 'Selected Add-Ons: ';
+          qbSummaryBox.appendChild(qbLbl);
+          var qbTot = document.createElement('strong');
+          qbTot.textContent = selectedAddons.length ? formatMoney(addonsTotal) : 'None';
+          qbSummaryBox.appendChild(qbTot);
+          if (selectedAddons.length) {
+            var qbChips = document.createElement('div');
+            qbChips.className = 'addon-summary-chips';
+            selectedAddons.forEach(function (a) {
+              var ch = document.createElement('span');
+              ch.className = 'addon-chip';
+              ch.textContent = a.name + ' (' + formatMoney(a.price) + ')';
+              qbChips.appendChild(ch);
+            });
+            qbSummaryBox.appendChild(qbChips);
+          }
+        }
 
         var parts = ['Package: ' + formatMoney(packagePrice)];
         if (extraGuests > 0) parts.push('Extra Guests (' + extraGuests + '): ' + formatMoney(extraGuestCharges));
@@ -4426,6 +4769,12 @@
             addRow('WhatsApp', linkedBooking.whatsappNumber ? '+91 ' + linkedBooking.whatsappNumber : 'N/A');
             addRow('Full Window', linkedBooking.slot + ' (' + linkedBooking.durationHours + ' hr)');
             addRow('Package', linkedBooking.packageName);
+            if (!linkedBooking.isOfflineBlock) {
+              var slotAddonsText = linkedBooking.selectedAddons && linkedBooking.selectedAddons.length
+                ? formatAddonsSummaryText(linkedBooking.selectedAddons) + ' [Total: ' + formatMoney(sumAddonsPrice(linkedBooking.selectedAddons)) + ']'
+                : 'None';
+              addRow('Add-Ons', slotAddonsText);
+            }
             addRow('Total / Venue Bal.', formatMoney(linkedBooking.totalBookingValue) + ' / ' + formatMoney(linkedBooking.balanceAtVenue));
             addRow('Venue Payment', linkedBooking.venuePaymentStatus === 'completed'
               ? ('PAID (' + linkedBooking.venuePaymentMode.toUpperCase() + ')')
@@ -4456,7 +4805,7 @@
             var slotEditBtn = document.createElement('button');
             slotEditBtn.type = 'button';
             slotEditBtn.className = 'btn btn--gold';
-            slotEditBtn.textContent = '✏️ Edit Time / Extend';
+            slotEditBtn.textContent = '✏️ Edit / Add-Ons';
             slotEditBtn.addEventListener('click', function () {
               modal.hidden = true;
               openEditTimeModal(linkedBooking);
@@ -4669,17 +5018,18 @@
         renderAnalytics();
         renderSlotGrid();
         renderBookingsTable();
-        renderRatesManager();
+        renderRatesManager(true);
         renderGalleryManager();
-        updateDecImportBtnBadge();
       }
 
       /* =====================================================================
-         17. SEQUENTIAL EDIT TIME, SLOT EXTENSION & BILL SYNCHRONIZATION
+         17. SEQUENTIAL EDIT BOOKING, ADD-ONS, SLOT EXTENSION & BILL SYNC
          ===================================================================== */
       var activeEditingBookingId = null;
       var isSavingEdit = false;
       var currentEditSnapshot = null;
+      var currentEditAddonsDraft = [];
+      var editSavedSinceLastChange = false;
 
       function isBookingEligibleForEdit(b) {
         return Boolean(b && b.bookingStatus === 'confirmed' && !b.isOfflineBlock && b.bookingId && b._key);
@@ -4697,25 +5047,65 @@
         });
       }
 
-      function calculateRevisedBill(origSnap, newDuration, extraHourlyCharge) {
+      function syncEditRoomOptions(preferredRoom) {
+        var branch = $('etBranch').value;
+        var allowed = getAvailableRoomsForBranch(branch);
+        var roomSel = $('etRoom');
+        Array.prototype.slice.call(roomSel.options).forEach(function (opt) {
+          var ok = allowed.indexOf(opt.value) !== -1;
+          opt.hidden = !ok;
+          opt.disabled = !ok;
+        });
+        var target = (preferredRoom && allowed.indexOf(preferredRoom) !== -1)
+          ? preferredRoom
+          : (allowed.indexOf(roomSel.value) !== -1 ? roomSel.value : allowed[0]);
+        roomSel.value = target;
+      }
+
+      function getEditOrigAddonsTotal(origSnap) {
+        var listSum = sumAddonsPrice(origSnap.selectedAddons);
+        if (origSnap.selectedAddons && origSnap.selectedAddons.length) return listSum;
+        return Math.max(0, Math.round(Number(origSnap.addonsTotal || 0)));
+      }
+
+      function calculateRevisedBill(origSnap, newDuration, extraHourlyCharge, newAddonsList) {
         var origTotal = Math.round(Number(origSnap.totalBookingValue || 0));
         var origAdvance = Math.round(Number(origSnap.venueAdvance || 0));
+        var origAddonsTotal = getEditOrigAddonsTotal(origSnap);
+        var baseWithoutAddons = Math.max(0, origTotal - origAddonsTotal);
+
+        var addonsClean = normalizeAddonsList(newAddonsList !== undefined ? newAddonsList : origSnap.selectedAddons);
+        var newAddonsTotal = sumAddonsPrice(addonsClean);
+        var addonsDelta = newAddonsTotal - origAddonsTotal;
+
         var additionalHours = Math.max(0, Number(newDuration) - Number(origSnap.durationHours || 1));
         var rate = Math.max(0, Number(extraHourlyCharge) || 0);
         var extraAmount = Math.round(additionalHours * rate);
-        var updatedTotal = Math.round(origTotal + extraAmount);
+
+        var updatedTotal = Math.max(0, Math.round(baseWithoutAddons + newAddonsTotal + extraAmount));
         var updatedBalance = Math.max(0, updatedTotal - origAdvance);
+        var overpaidBy = Math.max(0, origAdvance - updatedTotal);
+
         return {
+          baseWithoutAddons: baseWithoutAddons,
+          origAddonsTotal: origAddonsTotal,
+          selectedAddons: addonsClean,
+          newAddonsTotal: newAddonsTotal,
+          addonsDelta: addonsDelta,
           additionalHours: additionalHours,
           extraAmount: extraAmount,
           updatedTotal: updatedTotal,
-          updatedBalance: updatedBalance
+          updatedBalance: updatedBalance,
+          overpaidBy: overpaidBy
         };
       }
 
       function renderEditCurrentSummary(b) {
         var box = $('etCurrentSummary');
         box.innerHTML = '';
+        var addonsLabel = (b.selectedAddons && b.selectedAddons.length)
+          ? (b.selectedAddons.length + ' item(s) • ' + formatMoney(sumAddonsPrice(b.selectedAddons)))
+          : 'None';
         var items = [
           ['Booking ID', b.bookingId],
           ['Customer', b.customerName],
@@ -4723,7 +5113,8 @@
           ['Current Room', b.roomLabel || 'Room Not Set'],
           ['Current Date', formatPrettyDate(b.bookingDate)],
           ['Current Time', b.startTime + ' (' + b.durationHours + ' hr)'],
-          ['Current Total', formatMoney(b.totalBookingValue)]
+          ['Current Add-Ons', addonsLabel],
+          ['Current Total / Bal.', formatMoney(b.totalBookingValue) + ' / ' + formatMoney(b.balanceAtVenue)]
         ];
         items.forEach(function (pair) {
           var div = document.createElement('div');
@@ -4738,9 +5129,163 @@
         });
       }
 
+      function findAddonInDraft(addonId) {
+        for (var i = 0; i < currentEditAddonsDraft.length; i++) {
+          if (currentEditAddonsDraft[i].id === addonId) return i;
+        }
+        return -1;
+      }
+
+      function markEditDirty() {
+        if (editSavedSinceLastChange) {
+          editSavedSinceLastChange = false;
+          $('etSaveBtn').textContent = 'Save & Update Booking';
+        }
+      }
+
+      function renderEditAddonsEditor() {
+        var grid = $('etAddonsGrid');
+        if (!grid || !currentEditSnapshot) return;
+        grid.innerHTML = '';
+
+        var masterIds = Object.create(null);
+        var origAddonPriceMap = Object.create(null);
+        (currentEditSnapshot.selectedAddons || []).forEach(function (a) {
+          origAddonPriceMap[a.id] = Math.max(0, Math.round(Number(a.price) || 0));
+        });
+
+        ADDON_MASTER_LIST.forEach(function (addon) {
+          masterIds[addon.id] = true;
+          var draftIdx = findAddonInDraft(addon.id);
+          var isChecked = draftIdx !== -1;
+          var itemPrice = isChecked
+            ? currentEditAddonsDraft[draftIdx].price
+            : (origAddonPriceMap[addon.id] !== undefined ? origAddonPriceMap[addon.id] : getLiveAddonPrice(addon));
+
+          var lbl = document.createElement('label');
+          lbl.className = 'addon-check' + (isChecked ? ' is-checked' : '');
+
+          var left = document.createElement('span');
+          left.className = 'addon-check-left';
+          var cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = isChecked;
+          cb.disabled = isSavingEdit;
+          cb.addEventListener('change', function () {
+            markEditDirty();
+            var idx = findAddonInDraft(addon.id);
+            if (cb.checked && idx === -1) {
+              currentEditAddonsDraft.push({ id: addon.id, name: addon.label, price: itemPrice });
+            } else if (!cb.checked && idx !== -1) {
+              currentEditAddonsDraft.splice(idx, 1);
+            }
+            lbl.classList.toggle('is-checked', cb.checked);
+            evaluateEditModalState();
+          });
+
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'addon-check-name';
+          nameSpan.textContent = addon.label;
+
+          left.appendChild(cb);
+          left.appendChild(nameSpan);
+
+          var priceSpan = document.createElement('span');
+          priceSpan.className = 'addon-check-price';
+          priceSpan.textContent = formatMoney(itemPrice);
+
+          lbl.appendChild(left);
+          lbl.appendChild(priceSpan);
+          grid.appendChild(lbl);
+        });
+
+        // Also render custom or legacy add-ons not in ADDON_MASTER_LIST
+        currentEditAddonsDraft.slice().forEach(function (customItem) {
+          if (masterIds[customItem.id]) return;
+          var lbl = document.createElement('label');
+          lbl.className = 'addon-check is-checked';
+
+          var left = document.createElement('span');
+          left.className = 'addon-check-left';
+          var cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = true;
+          cb.disabled = isSavingEdit;
+          cb.addEventListener('change', function () {
+            markEditDirty();
+            var idx = findAddonInDraft(customItem.id);
+            if (!cb.checked && idx !== -1) {
+              currentEditAddonsDraft.splice(idx, 1);
+              renderEditAddonsEditor();
+              evaluateEditModalState();
+            }
+          });
+
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'addon-check-name';
+          nameSpan.textContent = customItem.name + ' (Custom)';
+
+          left.appendChild(cb);
+          left.appendChild(nameSpan);
+
+          var priceSpan = document.createElement('span');
+          priceSpan.className = 'addon-check-price';
+          priceSpan.textContent = formatMoney(customItem.price);
+
+          lbl.appendChild(left);
+          lbl.appendChild(priceSpan);
+          grid.appendChild(lbl);
+        });
+      }
+
+      function renderEditAddonsSummaryStrip() {
+        var box = $('etAddonsSelectedSummary');
+        if (!box) return;
+        box.innerHTML = '';
+        var total = sumAddonsPrice(currentEditAddonsDraft);
+        var lbl = document.createElement('span');
+        lbl.textContent = currentEditAddonsDraft.length
+          ? ('Selected Add-Ons (' + currentEditAddonsDraft.length + '): ')
+          : 'Selected Add-Ons: ';
+        box.appendChild(lbl);
+        var tot = document.createElement('strong');
+        tot.textContent = currentEditAddonsDraft.length ? formatMoney(total) : 'None';
+        box.appendChild(tot);
+
+        if (currentEditAddonsDraft.length) {
+          var chips = document.createElement('div');
+          chips.className = 'addon-summary-chips';
+          currentEditAddonsDraft.forEach(function (a) {
+            var ch = document.createElement('span');
+            ch.className = 'addon-chip';
+            ch.appendChild(document.createTextNode(a.name + ' (' + formatMoney(a.price) + ') '));
+            var del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'addon-chip-del';
+            del.textContent = '×';
+            del.title = 'Remove ' + a.name;
+            del.disabled = isSavingEdit;
+            del.addEventListener('click', function () {
+              markEditDirty();
+              var idx = findAddonInDraft(a.id);
+              if (idx !== -1) currentEditAddonsDraft.splice(idx, 1);
+              renderEditAddonsEditor();
+              evaluateEditModalState();
+            });
+            ch.appendChild(del);
+            chips.appendChild(ch);
+          });
+          box.appendChild(chips);
+        }
+      }
+
       function setEditFormDisabled(disabled) {
-        ['etBranch', 'etRoom', 'etDate', 'etStartHour', 'etDuration', 'etExtraCharge'].forEach(function (id) {
-          $(id).disabled = disabled;
+        ['etBranch', 'etRoom', 'etDate', 'etStartHour', 'etDuration', 'etExtraCharge', 'etCustomAddonName', 'etCustomAddonPrice', 'etAddCustomAddonBtn'].forEach(function (id) {
+          var el = $(id);
+          if (el) el.disabled = disabled;
+        });
+        document.querySelectorAll('#etAddonsGrid input[type="checkbox"], #etAddonsSelectedSummary button').forEach(function (el) {
+          el.disabled = disabled;
         });
       }
 
@@ -4754,13 +5299,43 @@
         var extraChargeVal = $('etExtraCharge').value.trim();
         var extraRate = extraChargeVal === '' ? 0 : Number(extraChargeVal);
 
-        var bill = calculateRevisedBill(currentEditSnapshot, duration, extraRate);
-        $('etPrevTotal').textContent = formatMoney(currentEditSnapshot.totalBookingValue);
+        renderEditAddonsSummaryStrip();
+        var bill = calculateRevisedBill(currentEditSnapshot, duration, extraRate, currentEditAddonsDraft);
+
+        $('etBaseAmount').textContent = formatMoney(bill.baseWithoutAddons);
+        $('etPrevAddonsTotal').textContent = formatMoney(bill.origAddonsTotal);
+        $('etAddonsCountLbl').textContent = String(bill.selectedAddons.length);
+        $('etNewAddonsTotal').textContent = formatMoney(bill.newAddonsTotal);
+
+        var deltaBadge = $('etAddonsDeltaBadge');
+        if (bill.addonsDelta !== 0) {
+          deltaBadge.hidden = false;
+          deltaBadge.className = 'bill-delta ' + (bill.addonsDelta > 0 ? 'bill-delta--up' : 'bill-delta--down');
+          deltaBadge.textContent = (bill.addonsDelta > 0 ? '+' : '-') + formatMoney(Math.abs(bill.addonsDelta));
+        } else {
+          deltaBadge.hidden = true;
+        }
+
         $('etExtraHoursLbl').textContent = String(bill.additionalHours);
         $('etExtraTotal').textContent = formatMoney(bill.extraAmount);
         $('etUpdatedTotal').textContent = formatMoney(bill.updatedTotal);
         $('etAdvancePaid').textContent = formatMoney(currentEditSnapshot.venueAdvance);
         $('etUpdatedBalance').textContent = formatMoney(bill.updatedBalance);
+
+        var alertEl = $('etBillAlert');
+        var alerts = [];
+        if (bill.overpaidBy > 0) {
+          alerts.push('Advance exceeds revised total by ' + formatMoney(bill.overpaidBy) + '. Balance is capped at ₹0 — handle refund/adjustment manually if required.');
+        }
+        if (currentEditSnapshot.raw && currentEditSnapshot.raw.venuePaymentStatus === 'completed' && (bill.addonsDelta !== 0 || bill.extraAmount > 0)) {
+          alerts.push('This booking is currently marked PAID (' + String(currentEditSnapshot.raw.venuePaymentMode || 'online').toUpperCase() + '). Verify the updated balance (' + formatMoney(bill.updatedBalance) + ') and update payment status if extra payment is pending.');
+        }
+        if (alerts.length) {
+          alertEl.textContent = '⚠️ ' + alerts.join(' ');
+          alertEl.hidden = false;
+        } else {
+          alertEl.hidden = true;
+        }
 
         var banner = $('editSlotAvailability');
         var saveBtn = $('etSaveBtn');
@@ -4779,18 +5354,28 @@
           return false;
         }
 
+        var slotUnchanged = (
+          branch === currentEditSnapshot.branch &&
+          roomType === currentEditSnapshot.roomType &&
+          date === currentEditSnapshot.bookingDate &&
+          startHour === currentEditSnapshot.startHour &&
+          duration === currentEditSnapshot.durationHours
+        );
+
         var conflicts = [];
-        for (var i = 0; i < duration; i++) {
-          var hr = startHour + i;
-          var lock = getSlotLock(branch, roomType, date, hr);
-          if (lock && isActiveSlotLock(lock, Date.now()) && lock.bookingId !== currentEditSnapshot.bookingId) {
-            conflicts.push('Slot clash with Booking ID ' + (lock.bookingId || 'UNKNOWN') + ' at ' + formatHour12(hr) + '. Shift that booking first, then retry.');
+        if (!slotUnchanged) {
+          for (var i = 0; i < duration; i++) {
+            var hr = startHour + i;
+            var lock = getSlotLock(branch, roomType, date, hr);
+            if (lock && isActiveSlotLock(lock, Date.now()) && lock.bookingId !== currentEditSnapshot.bookingId) {
+              conflicts.push('Slot clash with Booking ID ' + (lock.bookingId || 'UNKNOWN') + ' at ' + formatHour12(hr) + '. Shift that booking first, then retry.');
+            }
           }
-        }
-        if (conflicts.length === 0) {
-          var recClash = hasBookingRecordConflict(branch, roomType, date, startHour, duration, currentEditSnapshot.bookingId);
-          if (recClash) {
-            conflicts.push('Slot clash with Booking ID ' + (recClash.bookingId || 'UNKNOWN') + '. Shift that booking first, then retry.');
+          if (conflicts.length === 0) {
+            var recClash = hasBookingRecordConflict(branch, roomType, date, startHour, duration, currentEditSnapshot.bookingId);
+            if (recClash) {
+              conflicts.push('Slot clash with Booking ID ' + (recClash.bookingId || 'UNKNOWN') + '. Shift that booking first, then retry.');
+            }
           }
         }
 
@@ -4802,7 +5387,9 @@
         }
 
         banner.className = 'avail-banner is-free';
-        banner.textContent = '✓ All target hours are free to shift/extend.';
+        banner.textContent = slotUnchanged
+          ? '✓ Same time slot retained (add-ons & bill update only — no slot lock rewrite needed).'
+          : '✓ All target hours are free to shift/extend.';
         saveBtn.disabled = isSavingEdit;
         return true;
       }
@@ -4817,7 +5404,9 @@
           return;
         }
 
+        var origAddons = normalizeAddonsList(booking.selectedAddons);
         activeEditingBookingId = booking.bookingId;
+        editSavedSinceLastChange = false;
         currentEditSnapshot = {
           _key: booking._key,
           bookingId: booking.bookingId,
@@ -4827,26 +5416,32 @@
           bookingDate: booking.bookingDate,
           startHour: booking.startHour,
           durationHours: booking.durationHours,
+          selectedAddons: origAddons,
+          addonsTotal: booking.addonsTotal !== undefined ? Number(booking.addonsTotal) : sumAddonsPrice(origAddons),
           totalBookingValue: booking.totalBookingValue,
           venueAdvance: booking.venueAdvance,
           updatedAt: booking.updatedAt || '',
           raw: Object.assign({}, booking)
         };
+        currentEditAddonsDraft = origAddons.map(function (a) { return Object.assign({}, a); });
 
         renderEditCurrentSummary(booking);
         $('etBranch').value = booking.branch;
-        $('etRoom').value = normalizeRoomType(booking.roomType) || normalizeRoomType(state.slotRoom) || 'couples';
-        $('etDate').min = getKolkataTodayISO();
+        syncEditRoomOptions(normalizeRoomType(booking.roomType) || normalizeRoomType(state.slotRoom) || 'couples');
+        $('etDate').removeAttribute('min');
         $('etDate').value = booking.bookingDate;
         $('etStartHour').value = String(booking.startHour);
         $('etDuration').value = String(Math.min(6, Math.max(1, booking.durationHours || 1)));
         $('etExtraCharge').value = '';
+        $('etCustomAddonName').value = '';
+        $('etCustomAddonPrice').value = '';
         syncRateChipSelection('0');
         $('etNote').hidden = true;
         $('etWhatsappBtn').hidden = true;
-        $('etSaveBtn').textContent = 'Save & Update Slots';
+        $('etSaveBtn').textContent = 'Save & Update Booking';
         setEditFormDisabled(false);
 
+        renderEditAddonsEditor();
         evaluateEditModalState();
         $('editTimeModal').hidden = false;
       }
@@ -4859,11 +5454,45 @@
         $('editTimeModal').hidden = true;
         activeEditingBookingId = null;
         currentEditSnapshot = null;
+        currentEditAddonsDraft = [];
+        editSavedSinceLastChange = false;
       }
 
-      ['etBranch', 'etRoom', 'etDate', 'etStartHour', 'etDuration', 'etExtraCharge'].forEach(function (id) {
-        $(id).addEventListener('input', evaluateEditModalState);
-        $(id).addEventListener('change', evaluateEditModalState);
+      $('etBranch').addEventListener('change', function () {
+        markEditDirty();
+        syncEditRoomOptions(null);
+        evaluateEditModalState();
+      });
+
+      ['etRoom', 'etDate', 'etStartHour', 'etDuration', 'etExtraCharge'].forEach(function (id) {
+        $(id).addEventListener('input', function () { markEditDirty(); evaluateEditModalState(); });
+        $(id).addEventListener('change', function () { markEditDirty(); evaluateEditModalState(); });
+      });
+
+      $('etAddCustomAddonBtn').addEventListener('click', function () {
+        if (!currentEditSnapshot || isSavingEdit) return;
+        var nameInp = $('etCustomAddonName');
+        var priceInp = $('etCustomAddonPrice');
+        var nm = nameInp.value.trim().replace(/\s+/g, ' ');
+        var prRaw = priceInp.value.trim();
+        var pr = prRaw === '' ? 0 : Number(prRaw);
+        if (nm.length < 2) {
+          nameInp.focus();
+          showToast('Custom add-on ka naam likhein (kam se kam 2 letters).', 'err');
+          return;
+        }
+        if (isNaN(pr) || pr < 0 || !isFinite(pr)) {
+          priceInp.focus();
+          showToast('Valid price (₹0 ya zyada) dalein.', 'err');
+          return;
+        }
+        markEditDirty();
+        var cid = 'custom_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
+        currentEditAddonsDraft.push({ id: cid, name: nm, price: Math.round(pr) });
+        nameInp.value = '';
+        priceInp.value = '';
+        renderEditAddonsEditor();
+        evaluateEditModalState();
       });
 
       $('etCloseBtn').addEventListener('click', closeEditTimeModal);
@@ -4878,6 +5507,7 @@
 
       document.querySelectorAll('#etRateChips .rate-chip').forEach(function (chip) {
         chip.addEventListener('click', function () {
+          markEditDirty();
           var rate = chip.getAttribute('data-rate');
           $('etExtraCharge').value = rate;
           syncRateChipSelection(rate);
@@ -4893,7 +5523,9 @@
         var newHours = getRequiredHours(newStartHour, newDuration);
         var origHours = getRequiredHours(snap.startHour, snap.durationHours);
         var sameLocation = (snap.roomType && !snap.legacyRoomType && newBranch === snap.branch && newRoomType === snap.roomType && newDate === snap.bookingDate);
+        var slotUnchanged = (sameLocation && newStartHour === snap.startHour && newDuration === snap.durationHours);
         var nowISO = new Date().toISOString();
+        var editorEmail = (state.authUser && state.authUser.email) ? state.authUser.email : 'admin';
 
         var bookingUpdates = {
           branch: newBranch,
@@ -4906,29 +5538,37 @@
           endTime: formatHour12(newStartHour + newDuration),
           slot: formatRange12(newStartHour, newDuration),
           durationHours: newDuration,
+          selectedAddons: bill.selectedAddons,
+          addonsTotal: bill.newAddonsTotal,
           totalBookingValue: bill.updatedTotal,
           balanceAtVenue: bill.updatedBalance,
           updatedAt: nowISO,
           lastEditAudit: {
             bookingId: snap.bookingId,
+            editedBy: editorEmail,
             previousBranch: snap.branch,
             previousRoomType: snap.legacyRoomType || snap.roomType || 'legacy',
             previousDate: snap.bookingDate,
             previousStartTime: formatHour12(snap.startHour),
             previousDuration: snap.durationHours,
+            previousAddonsTotal: bill.origAddonsTotal,
+            previousAddonsCount: (snap.selectedAddons || []).length,
             previousTotal: snap.totalBookingValue,
             newBranch: newBranch,
             newRoomType: newRoomType,
             newDate: newDate,
             newStartTime: formatHour12(newStartHour),
             newDuration: newDuration,
+            newAddonsTotal: bill.newAddonsTotal,
+            newAddonsCount: bill.selectedAddons.length,
             updatedTotal: bill.updatedTotal,
+            updatedBalance: bill.updatedBalance,
             updatedAt: nowISO
           }
         };
         if (bill.extraAmount > 0) {
           bookingUpdates.extraHourlyCharge = extraRate;
-          bookingUpdates.additionalHoursCharge = bill.extraAmount;
+          bookingUpdates.additionalHoursCharge = (Number(snap.raw && snap.raw.additionalHoursCharge) || 0) + bill.extraAmount;
         }
 
         return state.db.ref(BOOKINGS_PATH + '/' + snap._key).once('value').then(function (bSnap) {
@@ -4943,8 +5583,14 @@
               liveNorm.startHour !== snap.startHour ||
               liveNorm.durationHours !== snap.durationHours ||
               Number(liveNorm.totalBookingValue) !== Number(snap.totalBookingValue) ||
+              Number(liveNorm.addonsTotal) !== Number(snap.addonsTotal) ||
               (liveRaw.updatedAt || '') !== (snap.updatedAt || '')) {
             throw new Error('This booking was modified by another administrator. Please close, refresh, and reopen.');
+          }
+
+          if (slotUnchanged) {
+            // Add-ons / billing only edit — no slot lock changes required
+            return state.db.ref(BOOKINGS_PATH + '/' + snap._key).update(bookingUpdates);
           }
 
           var recClash = hasBookingRecordConflict(newBranch, newRoomType, newDate, newStartHour, newDuration, snap.bookingId);
@@ -4952,117 +5598,117 @@
             throw new Error('Slot clash with Booking ID ' + (recClash.bookingId || 'UNKNOWN') + '. Shift that booking first, then retry.');
           }
 
-          return hasLegacyHourConflict(newBranch, newRoomType, newDate, newHours, snap.bookingId);
-        }).then(function (legacyConflict) {
-          if (legacyConflict) {
-            throw new Error('Slot clash with Booking ID ' + legacyConflict.bookingId + ' at ' + formatHour12(legacyConflict.hour) + '. Shift that booking first, then retry.');
-          }
+          return hasLegacyHourConflict(newBranch, newRoomType, newDate, newHours, snap.bookingId).then(function (legacyConflict) {
+            if (legacyConflict) {
+              throw new Error('Slot clash with Booking ID ' + legacyConflict.bookingId + ' at ' + formatHour12(legacyConflict.hour) + '. Shift that booking first, then retry.');
+            }
 
-          if (sameLocation) {
-            var sameRef = state.db.ref(SLOT_LOCKS_PATH + '/' + newBranch + '/' + newRoomType + '/' + newDate);
-            var txConflictMsg = null;
-            return sameRef.transaction(function (current) {
+            if (sameLocation) {
+              var sameRef = state.db.ref(SLOT_LOCKS_PATH + '/' + newBranch + '/' + newRoomType + '/' + newDate);
+              var txConflictMsg = null;
+              return sameRef.transaction(function (current) {
+                var nowTs = Date.now();
+                var node = (current && typeof current === 'object') ? Object.assign({}, current) : {};
+                for (var i = 0; i < newHours.length; i++) {
+                  var hh = newHours[i];
+                  var existing = node[hh];
+                  if (existing && isActiveSlotLock(existing, nowTs) && existing.bookingId !== snap.bookingId) {
+                    txConflictMsg = 'Slot clash with Booking ID ' + (existing.bookingId || 'UNKNOWN') + ' at ' + formatHour12(Number(hh)) + '. Shift that booking first, then retry.';
+                    return undefined;
+                  }
+                }
+                Object.keys(node).forEach(function (k) {
+                  if (node[k] && node[k].bookingId === snap.bookingId) delete node[k];
+                });
+                newHours.forEach(function (hh) {
+                  node[hh] = { status: 'confirmed', bookingId: snap.bookingId, roomType: newRoomType };
+                });
+                return node;
+              }).then(function (txRes) {
+                if (!txRes || txRes.committed !== true) {
+                  throw new Error(txConflictMsg || 'Concurrent slot conflict detected. Transaction aborted safely.');
+                }
+                return state.db.ref(BOOKINGS_PATH + '/' + snap._key).update(bookingUpdates).catch(function (writeErr) {
+                  return sameRef.transaction(function (curr) {
+                    var n = (curr && typeof curr === 'object') ? Object.assign({}, curr) : {};
+                    Object.keys(n).forEach(function (k) {
+                      if (n[k] && n[k].bookingId === snap.bookingId) delete n[k];
+                    });
+                    origHours.forEach(function (hh) {
+                      n[hh] = { status: 'confirmed', bookingId: snap.bookingId, roomType: snap.roomType };
+                    });
+                    return n;
+                  }).then(function () { throw writeErr; }, function () { throw writeErr; });
+                });
+              });
+            }
+
+            var newRef = state.db.ref(SLOT_LOCKS_PATH + '/' + newBranch + '/' + newRoomType + '/' + newDate);
+            var oldPath = snap.legacyRoomType
+              ? (SLOT_LOCKS_PATH + '/' + snap.branch + '/' + snap.legacyRoomType + '/' + snap.bookingDate)
+              : (snap.roomType
+                ? (SLOT_LOCKS_PATH + '/' + snap.branch + '/' + snap.roomType + '/' + snap.bookingDate)
+                : (SLOT_LOCKS_PATH + '/' + snap.branch + '/' + snap.bookingDate));
+            var oldRef = state.db.ref(oldPath);
+            var crossConflictMsg = null;
+            var newLocksSecured = false;
+            var oldLocksRemoved = false;
+
+            return newRef.transaction(function (current) {
               var nowTs = Date.now();
               var node = (current && typeof current === 'object') ? Object.assign({}, current) : {};
               for (var i = 0; i < newHours.length; i++) {
                 var hh = newHours[i];
                 var existing = node[hh];
                 if (existing && isActiveSlotLock(existing, nowTs) && existing.bookingId !== snap.bookingId) {
-                  txConflictMsg = 'Slot clash with Booking ID ' + (existing.bookingId || 'UNKNOWN') + ' at ' + formatHour12(Number(hh)) + '. Shift that booking first, then retry.';
+                  crossConflictMsg = 'Slot clash with Booking ID ' + (existing.bookingId || 'UNKNOWN') + ' at ' + formatHour12(Number(hh)) + '. Shift that booking first, then retry.';
                   return undefined;
                 }
               }
-              Object.keys(node).forEach(function (k) {
-                if (node[k] && node[k].bookingId === snap.bookingId) delete node[k];
-              });
               newHours.forEach(function (hh) {
                 node[hh] = { status: 'confirmed', bookingId: snap.bookingId, roomType: newRoomType };
               });
               return node;
-            }).then(function (txRes) {
-              if (!txRes || txRes.committed !== true) {
-                throw new Error(txConflictMsg || 'Concurrent slot conflict detected. Transaction aborted safely.');
+            }).then(function (newTx) {
+              if (!newTx || newTx.committed !== true) {
+                throw new Error(crossConflictMsg || 'Target slot was just claimed by another booking. Migration aborted.');
               }
-              return state.db.ref(BOOKINGS_PATH + '/' + snap._key).update(bookingUpdates).catch(function (writeErr) {
-                return sameRef.transaction(function (curr) {
+              newLocksSecured = true;
+              return oldRef.transaction(function (current) {
+                var node = (current && typeof current === 'object') ? Object.assign({}, current) : {};
+                Object.keys(node).forEach(function (k) {
+                  if (node[k] && node[k].bookingId === snap.bookingId) delete node[k];
+                });
+                return node;
+              });
+            }).then(function () {
+              oldLocksRemoved = true;
+              return state.db.ref(BOOKINGS_PATH + '/' + snap._key).update(bookingUpdates);
+            }).catch(function (migErr) {
+              var recoveryOps = [];
+              if (newLocksSecured) {
+                recoveryOps.push(newRef.transaction(function (curr) {
                   var n = (curr && typeof curr === 'object') ? Object.assign({}, curr) : {};
-                  Object.keys(n).forEach(function (k) {
-                    if (n[k] && n[k].bookingId === snap.bookingId) delete n[k];
-                  });
-                  origHours.forEach(function (hh) {
-                    n[hh] = { status: 'confirmed', bookingId: snap.bookingId, roomType: snap.roomType };
+                  newHours.forEach(function (hh) {
+                    if (n[hh] && n[hh].bookingId === snap.bookingId) delete n[hh];
                   });
                   return n;
-                }).then(function () { throw writeErr; }, function () { throw writeErr; });
-              });
-            });
-          }
-
-          var newRef = state.db.ref(SLOT_LOCKS_PATH + '/' + newBranch + '/' + newRoomType + '/' + newDate);
-          var oldPath = snap.legacyRoomType
-            ? (SLOT_LOCKS_PATH + '/' + snap.branch + '/' + snap.legacyRoomType + '/' + snap.bookingDate)
-            : (snap.roomType
-              ? (SLOT_LOCKS_PATH + '/' + snap.branch + '/' + snap.roomType + '/' + snap.bookingDate)
-              : (SLOT_LOCKS_PATH + '/' + snap.branch + '/' + snap.bookingDate));
-          var oldRef = state.db.ref(oldPath);
-          var crossConflictMsg = null;
-          var newLocksSecured = false;
-          var oldLocksRemoved = false;
-
-          return newRef.transaction(function (current) {
-            var nowTs = Date.now();
-            var node = (current && typeof current === 'object') ? Object.assign({}, current) : {};
-            for (var i = 0; i < newHours.length; i++) {
-              var hh = newHours[i];
-              var existing = node[hh];
-              if (existing && isActiveSlotLock(existing, nowTs) && existing.bookingId !== snap.bookingId) {
-                crossConflictMsg = 'Slot clash with Booking ID ' + (existing.bookingId || 'UNKNOWN') + ' at ' + formatHour12(Number(hh)) + '. Shift that booking first, then retry.';
-                return undefined;
+                }));
               }
-            }
-            newHours.forEach(function (hh) {
-              node[hh] = { status: 'confirmed', bookingId: snap.bookingId, roomType: newRoomType };
+              if (oldLocksRemoved) {
+                recoveryOps.push(oldRef.transaction(function (curr) {
+                  var n = (curr && typeof curr === 'object') ? Object.assign({}, curr) : {};
+                  origHours.forEach(function (hh) {
+                    if (!n[hh]) {
+                      n[hh] = { status: 'confirmed', bookingId: snap.bookingId };
+                      if (snap.legacyRoomType || snap.roomType) n[hh].roomType = snap.legacyRoomType || snap.roomType;
+                    }
+                  });
+                  return n;
+                }));
+              }
+              return Promise.all(recoveryOps).then(function () { throw migErr; }, function () { throw migErr; });
             });
-            return node;
-          }).then(function (newTx) {
-            if (!newTx || newTx.committed !== true) {
-              throw new Error(crossConflictMsg || 'Target slot was just claimed by another booking. Migration aborted.');
-            }
-            newLocksSecured = true;
-            return oldRef.transaction(function (current) {
-              var node = (current && typeof current === 'object') ? Object.assign({}, current) : {};
-              Object.keys(node).forEach(function (k) {
-                if (node[k] && node[k].bookingId === snap.bookingId) delete node[k];
-              });
-              return node;
-            });
-          }).then(function () {
-            oldLocksRemoved = true;
-            return state.db.ref(BOOKINGS_PATH + '/' + snap._key).update(bookingUpdates);
-          }).catch(function (migErr) {
-            var recoveryOps = [];
-            if (newLocksSecured) {
-              recoveryOps.push(newRef.transaction(function (curr) {
-                var n = (curr && typeof curr === 'object') ? Object.assign({}, curr) : {};
-                newHours.forEach(function (hh) {
-                  if (n[hh] && n[hh].bookingId === snap.bookingId) delete n[hh];
-                });
-                return n;
-              }));
-            }
-            if (oldLocksRemoved) {
-              recoveryOps.push(oldRef.transaction(function (curr) {
-                var n = (curr && typeof curr === 'object') ? Object.assign({}, curr) : {};
-                origHours.forEach(function (hh) {
-                  if (!n[hh]) {
-                    n[hh] = { status: 'confirmed', bookingId: snap.bookingId };
-                    if (snap.legacyRoomType || snap.roomType) n[hh].roomType = snap.legacyRoomType || snap.roomType;
-                  }
-                });
-                return n;
-              }));
-            }
-            return Promise.all(recoveryOps).then(function () { throw migErr; }, function () { throw migErr; });
           });
         }).then(function () {
           return Object.assign({}, snap.raw, bookingUpdates);
@@ -5071,7 +5717,7 @@
 
       $('editTimeForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        if (isSavingEdit || !currentEditSnapshot || !state.db) return;
+        if (isSavingEdit || !currentEditSnapshot || !state.db || !state.authenticated) return;
         if (!evaluateEditModalState()) return;
 
         var newBranch = $('etBranch').value;
@@ -5081,42 +5727,75 @@
         var newDuration = Number($('etDuration').value);
         var extraVal = $('etExtraCharge').value.trim();
         var extraRate = extraVal === '' ? 0 : Number(extraVal);
-        var bill = calculateRevisedBill(currentEditSnapshot, newDuration, extraRate);
+        var bill = calculateRevisedBill(currentEditSnapshot, newDuration, extraRate, currentEditAddonsDraft);
 
         isSavingEdit = true;
         setEditFormDisabled(true);
         $('etSaveBtn').disabled = true;
-        $('etSaveBtn').textContent = 'Syncing Slots…';
+        $('etSaveBtn').textContent = 'Saving Changes…';
 
         var noteEl = $('etNote');
         noteEl.className = 'modal-note';
-        noteEl.textContent = 'Verifying booking state and locking target hours in Firebase…';
+        noteEl.textContent = 'Verifying booking state and saving add-ons, slots & updated bill to Firebase…';
         noteEl.hidden = false;
 
         executeSafeSlotAndBookingUpdate(currentEditSnapshot, newBranch, newRoomType, newDate, newStartHour, newDuration, bill, extraRate)
           .then(function (updatedBooking) {
+            var sheetPayMode = updatedBooking.venuePaymentStatus === 'completed'
+              ? (updatedBooking.venuePaymentMode === 'cash' ? 'Cash' : 'Online')
+              : 'Pending';
             syncToSheet({
               action: 'updateStatus',
               bookingId: updatedBooking.bookingId,
               bookingDate: updatedBooking.bookingDate,
               slot: updatedBooking.slot,
-              balanceAtVenue: updatedBooking.balanceAtVenue
+              selectedAddons: updatedBooking.selectedAddons,
+              addonsTotal: updatedBooking.addonsTotal,
+              addonsSummary: formatAddonsSummaryText(updatedBooking.selectedAddons),
+              totalBookingValue: updatedBooking.totalBookingValue,
+              balanceAtVenue: updatedBooking.balanceAtVenue,
+              bookingStatus: 'Confirmed',
+              paymentMode: sheetPayMode
             });
             isSavingEdit = false;
-            activeEditingBookingId = null;
+            editSavedSinceLastChange = true;
+            currentEditSnapshot = {
+              _key: updatedBooking._key,
+              bookingId: updatedBooking.bookingId,
+              branch: updatedBooking.branch,
+              roomType: normalizeRoomType(updatedBooking.roomType),
+              legacyRoomType: '',
+              bookingDate: updatedBooking.bookingDate,
+              startHour: updatedBooking.startHour,
+              durationHours: updatedBooking.durationHours,
+              selectedAddons: normalizeAddonsList(updatedBooking.selectedAddons),
+              addonsTotal: updatedBooking.addonsTotal,
+              totalBookingValue: updatedBooking.totalBookingValue,
+              venueAdvance: updatedBooking.venueAdvance,
+              updatedAt: updatedBooking.updatedAt,
+              raw: Object.assign({}, updatedBooking)
+            };
+            currentEditAddonsDraft = currentEditSnapshot.selectedAddons.map(function (a) { return Object.assign({}, a); });
+            $('etExtraCharge').value = '';
+            syncRateChipSelection('0');
+            setEditFormDisabled(false);
+            renderEditCurrentSummary(updatedBooking);
+            renderEditAddonsEditor();
+            evaluateEditModalState();
+
             noteEl.className = 'modal-note is-ok';
-            noteEl.textContent = 'Booking updated successfully! New time slots and revised bill have been saved.';
+            noteEl.textContent = 'Updated! Total: ' + formatMoney(updatedBooking.totalBookingValue) + ' • Add-Ons: ' + formatMoney(updatedBooking.addonsTotal) + ' • Balance at Venue: ' + formatMoney(updatedBooking.balanceAtVenue) + '.';
             $('etSaveBtn').textContent = 'Saved ✓';
             var waBtn = $('etWhatsappBtn');
             waBtn.href = buildWhatsAppUrl(updatedBooking);
             waBtn.hidden = false;
-            showToast('Booking updated successfully! New time slots and revised bill have been saved.', 'ok');
+            showToast('Booking & add-ons updated. New Balance: ' + formatMoney(updatedBooking.balanceAtVenue) + '.', 'ok');
             renderAll();
           })
           .catch(function (err) {
             isSavingEdit = false;
             setEditFormDisabled(false);
-            $('etSaveBtn').textContent = 'Save & Update Slots';
+            $('etSaveBtn').textContent = 'Save & Update Booking';
             noteEl.className = 'modal-note is-err';
             noteEl.textContent = err && err.message ? err.message : 'Failed to update booking. Original booking preserved.';
             evaluateEditModalState();
@@ -5125,7 +5804,7 @@
       });
 
       /* =====================================================================
-         18. RATES & LINKS MANAGER (site_settings)
+         18. RATES & REEL LINKS MANAGER (site_settings — SCOPED & AUTO-NORMALIZED)
          ===================================================================== */
       function buildMergedPriceMap(defaultsObj, liveObj) {
         var merged = {};
@@ -5154,7 +5833,91 @@
         return merged;
       }
 
-      function renderPriceList(containerEl, priceMap, groupAttr) {
+      function markRateFieldDirty(key, section) {
+        ratesDirtyFields[key] = true;
+        if (section === 'catReels') $('catReelsDirtyBadge').hidden = false;
+        if (section === 'pkgReels') $('pkgReelsDirtyBadge').hidden = false;
+      }
+
+      function clearRateDirtyForPrefix(prefix, badgeId) {
+        Object.keys(ratesDirtyFields).forEach(function (k) {
+          if (k.indexOf(prefix) === 0) delete ratesDirtyFields[k];
+        });
+        if (badgeId) {
+          var stillDirty = Object.keys(ratesDirtyFields).some(function (k) { return k.indexOf(prefix) === 0; });
+          var badge = $(badgeId);
+          if (badge) badge.hidden = !stillDirty;
+        }
+      }
+
+      function setFieldInvalid(el, invalid) {
+        if (!el) return;
+        el.classList.toggle('is-invalid', Boolean(invalid));
+      }
+
+      function showScopedNote(el, msg, isOk, shouldScroll) {
+        if (!el) return;
+        el.className = 'modal-note ' + (isOk ? 'is-ok' : 'is-err');
+        el.textContent = msg;
+        el.hidden = false;
+        if (shouldScroll) {
+          try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        }
+      }
+
+      function formatFirebaseWriteError(err, pathLabel) {
+        var code = err && err.code ? err.code : '';
+        if (code === 'PERMISSION_DENIED' || /permission_denied/i.test(String(err && err.message))) {
+          return 'Permission Denied on "' + pathLabel + '". Make sure you are signed in with your Firebase Admin Email/Password and your Firebase Realtime Database rules allow authenticated writes to "' + pathLabel + '".';
+        }
+        return 'Failed to save "' + pathLabel + '": ' + (err && err.message ? err.message : 'Database error');
+      }
+
+      function normalizeAndValidateReelUrl(raw, allowAnyHttps) {
+        var s = String(raw || '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
+        if (!s) return { ok: true, value: '' };
+
+        // Auto-prepend https:// if pasted without scheme
+        if (!/^https?:\/\//i.test(s)) {
+          if (/^(www\.|m\.)?(instagram\.com|instagr\.am|youtube\.com|youtu\.be|drive\.google\.com)\//i.test(s)) {
+            s = 'https://' + s;
+          } else if (allowAnyHttps && /^[a-z0-9-]+\.[a-z]{2,}\//i.test(s)) {
+            s = 'https://' + s;
+          }
+        }
+
+        var parsed;
+        try {
+          parsed = new URL(s);
+        } catch (e) {
+          return { ok: false, error: 'URL format galat hai. Example: https://www.instagram.com/reel/...' };
+        }
+
+        var host = parsed.hostname.toLowerCase();
+        var isInstagramHost = host === 'instagram.com' || host === 'www.instagram.com' || host === 'm.instagram.com' || host === 'l.instagram.com' || host === 'instagr.am' || host === 'www.instagr.am';
+
+        if (isInstagramHost && parsed.protocol === 'http:') {
+          parsed.protocol = 'https:';
+        }
+
+        if (allowAnyHttps) {
+          if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+            return { ok: false, error: 'Only https:// or http:// links are allowed.' };
+          }
+          return { ok: true, value: parsed.toString() };
+        }
+
+        if (parsed.protocol !== 'https:' || !isInstagramHost) {
+          return { ok: false, error: 'Valid Instagram URL dalein (instagram.com / m.instagram.com / instagr.am).' };
+        }
+        return { ok: true, value: parsed.toString() };
+      }
+
+      function renderPriceList(containerEl, priceMap, groupAttr, respectDirty) {
+        if (respectDirty && containerEl.contains(document.activeElement)) return;
+        var hasDirty = respectDirty && Object.keys(ratesDirtyFields).some(function (k) { return k.indexOf(groupAttr + ':') === 0; });
+        if (hasDirty) return;
+
         containerEl.innerHTML = '';
         Object.keys(priceMap).forEach(function (key) {
           var item = priceMap[key];
@@ -5177,30 +5940,15 @@
           inp.setAttribute('data-rate-key', key);
           inp.setAttribute('data-rate-label', item.label);
           inp.value = String(Number(item.price) || 0);
+          inp.addEventListener('input', function () {
+            setFieldInvalid(inp, false);
+            markRateFieldDirty(groupAttr + ':' + key, 'prices');
+          });
 
           row.appendChild(lbl);
           row.appendChild(inp);
           containerEl.appendChild(row);
         });
-      }
-
-      function renderRatesManager() {
-        var pkgMap = buildMergedPriceMap(DEFAULT_PACKAGE_PRICES, state.siteSettings.packagePrices);
-        var addonMap = buildMergedPriceMap(DEFAULT_ADDON_PRICES, state.siteSettings.addonPrices);
-        renderPriceList($('packageRatesList'), pkgMap, 'packagePrices');
-        renderPriceList($('addonRatesList'), addonMap, 'addonPrices');
-
-        var reels = state.siteSettings.instagramReels || DEFAULT_REELS;
-        $('reelUrlKurlaCouples').value = reels.kurla_couples || DEFAULT_REELS.kurla_couples;
-        $('reelUrlKurlaFamily').value = reels.kurla_family || DEFAULT_REELS.kurla_family;
-        $('reelUrlVashiCouples').value = reels.vashi_couples || DEFAULT_REELS.vashi_couples;
-        $('reelUrlVashiFamily').value = reels.vashi_family || DEFAULT_REELS.vashi_family;
-        $('reelUrlVashiHeaven').value = reels.vashi_heaven || DEFAULT_REELS.vashi_heaven;
-        $('reelUrlVashiPremiumDinner').value = reels.vashi_premium_dinner || '';
-        $('razorpayKeyId').value = (state.siteSettings && state.siteSettings.razorpayKeyId) || DEFAULT_RAZORPAY_KEY_ID;
-        $('googleSheetWebhookUrl').value = getActiveGoogleSheetWebhookUrl();
-
-        renderPackageReelsList();
       }
 
       var DEFAULT_VENUE_REELS = {
@@ -5226,9 +5974,101 @@
         return list;
       }
 
-      function renderPackageReelsList() {
+      function saveSingleCategoryReel(reelKey, inputId, label, triggerBtn) {
+        if (!state.authenticated || !state.db) {
+          showToast('Please sign in with Firebase Admin email & password first.', 'err');
+          return;
+        }
+        var inp = $(inputId);
+        var fb = $('reelsFeedback');
+        var raw = inp.value;
+        var res = normalizeAndValidateReelUrl(raw, false);
+        if (!res.ok) {
+          setFieldInvalid(inp, true);
+          inp.focus();
+          showScopedNote(fb, label + ': ' + res.error, false, true);
+          return;
+        }
+        if (reelKey !== 'vashi_premium_dinner' && !res.value) {
+          setFieldInvalid(inp, true);
+          inp.focus();
+          showScopedNote(fb, label + ': Reel URL cannot be empty.', false, true);
+          return;
+        }
+        setFieldInvalid(inp, false);
+        inp.value = res.value;
+
+        var origTxt = triggerBtn ? triggerBtn.textContent : 'Save';
+        if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.textContent = '…'; }
+
+        var path = SITE_SETTINGS_PATH + '/instagramReels';
+        var payload = {};
+        payload[reelKey] = res.value === '' ? null : res.value;
+
+        state.db.ref(path).update(payload).then(function () {
+          return state.db.ref(SITE_SETTINGS_PATH).update({ updatedAt: new Date().toISOString() }).catch(function () {});
+        }).then(function () {
+          delete ratesDirtyFields['catReel:' + reelKey];
+          clearRateDirtyForPrefix('catReel:', 'catReelsDirtyBadge');
+          showScopedNote(fb, 'Saved "' + label + '" reel link successfully!', true, false);
+          showToast(label + ' reel link updated.', 'ok');
+        }).catch(function (err) {
+          showScopedNote(fb, formatFirebaseWriteError(err, path + '/' + reelKey), false, true);
+          showToast('Could not save reel link.', 'err');
+        }).then(function () {
+          if (triggerBtn) { triggerBtn.disabled = false; triggerBtn.textContent = origTxt; }
+        });
+      }
+
+      function saveSinglePackageReel(pkgId, inputEl, label, triggerBtn) {
+        if (!state.authenticated || !state.db) {
+          showToast('Please sign in with Firebase Admin email & password first.', 'err');
+          return;
+        }
+        var fb = $('pkgReelsFeedback');
+        var res = normalizeAndValidateReelUrl(inputEl.value, true);
+        if (!res.ok) {
+          setFieldInvalid(inputEl, true);
+          inputEl.focus();
+          showScopedNote(fb, label + ': ' + res.error, false, true);
+          return;
+        }
+        setFieldInvalid(inputEl, false);
+        inputEl.value = res.value;
+
+        var origTxt = triggerBtn ? triggerBtn.textContent : 'Save';
+        if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.textContent = '…'; }
+
+        var targetPath = SITE_SETTINGS_PATH + '/packageReels/' + pkgId;
+        var op = res.value === ''
+          ? state.db.ref(targetPath).remove()
+          : state.db.ref(targetPath).set(res.value);
+
+        op.then(function () {
+          return state.db.ref(SITE_SETTINGS_PATH).update({ updatedAt: new Date().toISOString() }).catch(function () {});
+        }).then(function () {
+          delete ratesDirtyFields['pkgReel:' + pkgId];
+          clearRateDirtyForPrefix('pkgReel:', 'pkgReelsDirtyBadge');
+          var msg = res.value === ''
+            ? 'Cleared "' + label + '" reel link — venue default Instagram fallback restored.'
+            : 'Saved "' + label + '" reel link successfully!';
+          showScopedNote(fb, msg, true, false);
+          showToast(label + ' reel link updated.', 'ok');
+        }).catch(function (err) {
+          showScopedNote(fb, formatFirebaseWriteError(err, targetPath), false, true);
+          showToast('Could not save package reel link.', 'err');
+        }).then(function () {
+          if (triggerBtn) { triggerBtn.disabled = false; triggerBtn.textContent = origTxt; }
+        });
+      }
+
+      function renderPackageReelsList(respectDirty) {
         var container = $('packageReelsList');
         if (!container) return;
+        if (respectDirty && container.contains(document.activeElement)) return;
+        var hasDirty = respectDirty && Object.keys(ratesDirtyFields).some(function (k) { return k.indexOf('pkgReel:') === 0; });
+        if (hasDirty) return;
+
         container.innerHTML = '';
         var saved = (state.siteSettings && state.siteSettings.packageReels) || {};
         getAllPackagesForReels().forEach(function (item) {
@@ -5242,6 +6082,9 @@
           code.textContent = item.id;
           lbl.appendChild(code);
 
+          var wrap = document.createElement('div');
+          wrap.className = 'url-input-row';
+
           var inp = document.createElement('input');
           inp.type = 'url';
           inp.id = 'pkgReel_' + item.id;
@@ -5249,47 +6092,190 @@
           inp.setAttribute('data-pkg-reel-label', item.branch + ' — ' + item.name);
           inp.placeholder = DEFAULT_VENUE_REELS[item.branch] || DEFAULT_VENUE_REELS.Kurla;
           inp.value = typeof saved[item.id] === 'string' ? saved[item.id] : '';
+          inp.addEventListener('input', function () {
+            setFieldInvalid(inp, false);
+            markRateFieldDirty('pkgReel:' + item.id, 'pkgReels');
+          });
 
+          var saveOneBtn = document.createElement('button');
+          saveOneBtn.type = 'button';
+          saveOneBtn.className = 'btn btn--outline btn--xs';
+          saveOneBtn.textContent = 'Save';
+          saveOneBtn.addEventListener('click', function () {
+            saveSinglePackageReel(item.id, inp, item.branch + ' — ' + item.name, saveOneBtn);
+          });
+
+          wrap.appendChild(inp);
+          wrap.appendChild(saveOneBtn);
           row.appendChild(lbl);
-          row.appendChild(inp);
+          row.appendChild(wrap);
           container.appendChild(row);
         });
       }
 
-      function isValidHttpUrl(url) {
-        try {
-          var parsed = new URL(url);
-          return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-        } catch (e) {
-          return false;
+      function renderRatesManager(respectDirty) {
+        var pkgMap = buildMergedPriceMap(DEFAULT_PACKAGE_PRICES, state.siteSettings.packagePrices);
+        var addonMap = buildMergedPriceMap(DEFAULT_ADDON_PRICES, state.siteSettings.addonPrices);
+        renderPriceList($('packageRatesList'), pkgMap, 'packagePrices', respectDirty);
+        renderPriceList($('addonRatesList'), addonMap, 'addonPrices', respectDirty);
+
+        var reels = state.siteSettings.instagramReels || DEFAULT_REELS;
+        var catPairs = [
+          ['kurla_couples', 'reelUrlKurlaCouples', DEFAULT_REELS.kurla_couples],
+          ['kurla_family', 'reelUrlKurlaFamily', DEFAULT_REELS.kurla_family],
+          ['vashi_couples', 'reelUrlVashiCouples', DEFAULT_REELS.vashi_couples],
+          ['vashi_family', 'reelUrlVashiFamily', DEFAULT_REELS.vashi_family],
+          ['vashi_heaven', 'reelUrlVashiHeaven', DEFAULT_REELS.vashi_heaven],
+          ['vashi_premium_dinner', 'reelUrlVashiPremiumDinner', '']
+        ];
+        catPairs.forEach(function (pair) {
+          var key = pair[0], id = pair[1], fallback = pair[2];
+          var el = $(id);
+          if (!el) return;
+          if (respectDirty && (document.activeElement === el || ratesDirtyFields['catReel:' + key])) return;
+          el.value = reels[key] || fallback;
+        });
+
+        var rzpEl = $('razorpayKeyId');
+        if (rzpEl && !(respectDirty && (document.activeElement === rzpEl || ratesDirtyFields['sys:rzp']))) {
+          rzpEl.value = (state.siteSettings && state.siteSettings.razorpayKeyId) || DEFAULT_RAZORPAY_KEY_ID;
         }
+        var gsEl = $('googleSheetWebhookUrl');
+        if (gsEl && !(respectDirty && (document.activeElement === gsEl || ratesDirtyFields['sys:gs']))) {
+          gsEl.value = getActiveGoogleSheetWebhookUrl();
+        }
+
+        renderPackageReelsList(respectDirty);
       }
+
+      // Wire dirty listeners for category reel inputs + per-row Save buttons
+      document.querySelectorAll('[data-cat-reel-key]').forEach(function (el) {
+        el.addEventListener('input', function () {
+          setFieldInvalid(el, false);
+          markRateFieldDirty('catReel:' + el.getAttribute('data-cat-reel-key'), 'catReels');
+        });
+      });
+      document.querySelectorAll('[data-save-cat-reel]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          saveSingleCategoryReel(
+            btn.getAttribute('data-save-cat-reel'),
+            btn.getAttribute('data-input-id'),
+            btn.getAttribute('data-reel-label'),
+            btn
+          );
+        });
+      });
+      $('razorpayKeyId').addEventListener('input', function () {
+        setFieldInvalid(this, false);
+        ratesDirtyFields['sys:rzp'] = true;
+      });
+      $('googleSheetWebhookUrl').addEventListener('input', function () {
+        setFieldInvalid(this, false);
+        ratesDirtyFields['sys:gs'] = true;
+      });
+      $('ratesForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+      });
+
+      $('saveCategoryReelsBtn').addEventListener('click', function () {
+        if (!state.authenticated || !state.db) {
+          showToast('Please sign in with Firebase Admin email & password first.', 'err');
+          return;
+        }
+        var fb = $('reelsFeedback');
+        var specs = [
+          ['kurla_couples', 'reelUrlKurlaCouples', 'Kurla Couples', true],
+          ['kurla_family', 'reelUrlKurlaFamily', 'Kurla Family', true],
+          ['vashi_couples', 'reelUrlVashiCouples', 'Vashi Couples', true],
+          ['vashi_family', 'reelUrlVashiFamily', 'Vashi Family', true],
+          ['vashi_heaven', 'reelUrlVashiHeaven', 'Vashi Heaven', true],
+          ['vashi_premium_dinner', 'reelUrlVashiPremiumDinner', 'Vashi Premium Dinner', false]
+        ];
+        var updates = {};
+        for (var i = 0; i < specs.length; i++) {
+          var key = specs[i][0], id = specs[i][1], label = specs[i][2], req = specs[i][3];
+          var el = $(id);
+          var res = normalizeAndValidateReelUrl(el.value, false);
+          if (!res.ok) {
+            setFieldInvalid(el, true); el.focus();
+            return showScopedNote(fb, label + ': ' + res.error, false, true);
+          }
+          if (req && !res.value) {
+            setFieldInvalid(el, true); el.focus();
+            return showScopedNote(fb, label + ': Reel URL is required.', false, true);
+          }
+          setFieldInvalid(el, false);
+          el.value = res.value;
+          updates[key] = res.value === '' ? null : res.value;
+        }
+
+        var btn = this;
+        btn.disabled = true; btn.textContent = 'Saving…';
+        var path = SITE_SETTINGS_PATH + '/instagramReels';
+        state.db.ref(path).update(updates).then(function () {
+          return state.db.ref(SITE_SETTINGS_PATH).update({ updatedAt: new Date().toISOString() }).catch(function () {});
+        }).then(function () {
+          clearRateDirtyForPrefix('catReel:', 'catReelsDirtyBadge');
+          showScopedNote(fb, 'All category Instagram reel links saved to Firebase!', true, false);
+          showToast('Category reel links updated.', 'ok');
+        }).catch(function (err) {
+          showScopedNote(fb, formatFirebaseWriteError(err, path), false, true);
+          showToast('Failed to save category reel links.', 'err');
+        }).then(function () {
+          btn.disabled = false; btn.textContent = '💾 Save Category Reels';
+        });
+      });
+
+      $('savePackageReelsBtn').addEventListener('click', function () {
+        if (!state.authenticated || !state.db) {
+          showToast('Please sign in with Firebase Admin email & password first.', 'err');
+          return;
+        }
+        var fb = $('pkgReelsFeedback');
+        var inputs = document.querySelectorAll('#packageReelsList [data-pkg-reel-id]');
+        var updates = {};
+        for (var j = 0; j < inputs.length; j++) {
+          var pInp = inputs[j];
+          var pId = pInp.getAttribute('data-pkg-reel-id');
+          var pLbl = pInp.getAttribute('data-pkg-reel-label');
+          var res = normalizeAndValidateReelUrl(pInp.value, true);
+          if (!res.ok) {
+            setFieldInvalid(pInp, true); pInp.focus();
+            return showScopedNote(fb, pLbl + ': ' + res.error, false, true);
+          }
+          setFieldInvalid(pInp, false);
+          pInp.value = res.value;
+          updates[pId] = res.value === '' ? null : res.value;
+        }
+
+        var btn = this;
+        btn.disabled = true; btn.textContent = 'Saving…';
+        var path = SITE_SETTINGS_PATH + '/packageReels';
+        state.db.ref(path).update(updates).then(function () {
+          return state.db.ref(SITE_SETTINGS_PATH).update({ updatedAt: new Date().toISOString() }).catch(function () {});
+        }).then(function () {
+          clearRateDirtyForPrefix('pkgReel:', 'pkgReelsDirtyBadge');
+          showScopedNote(fb, 'All package-wise setup reel links saved to Firebase!', true, false);
+          showToast('Package reel links updated.', 'ok');
+        }).catch(function (err) {
+          showScopedNote(fb, formatFirebaseWriteError(err, path), false, true);
+          showToast('Failed to save package reel links.', 'err');
+        }).then(function () {
+          btn.disabled = false; btn.textContent = '💾 Save All Package Reels';
+        });
+      });
 
       function getActiveRazorpayKeyId() {
         var key = (state.siteSettings && state.siteSettings.razorpayKeyId) ? String(state.siteSettings.razorpayKeyId).trim() : '';
         return /^rzp_(test|live)_[A-Za-z0-9]+$/.test(key) ? key : DEFAULT_RAZORPAY_KEY_ID;
       }
 
-      function isValidInstagramUrl(url) {
-        try {
-          var parsed = new URL(url);
-          return parsed.protocol === 'https:' && /instagram\.com$/i.test(parsed.hostname.replace(/^www\./i, ''));
-        } catch (e) {
-          return false;
-        }
-      }
-
       $('saveRatesBtn').addEventListener('click', function () {
         if (!state.authenticated || !state.db) {
-          showToast('Authorization required to save settings.', 'err');
+          showToast('Please sign in with Firebase Admin email & password first.', 'err');
           return;
         }
         var fb = $('ratesFeedback');
-        function showRatesErr(msg) {
-          fb.className = 'modal-note is-err';
-          fb.textContent = msg;
-          fb.hidden = false;
-        }
 
         var pkgUpdates = {};
         var addonUpdates = {};
@@ -5301,28 +6287,38 @@
           var rawVal = inp.value.trim();
           var num = Number(rawVal);
           if (rawVal === '' || isNaN(num) || num < 0 || !isFinite(num)) {
-            inp.focus();
-            return showRatesErr('Invalid price for "' + inp.getAttribute('data-rate-label') + '". Prices must be 0 or greater.');
+            setFieldInvalid(inp, true); inp.focus();
+            return showScopedNote(fb, 'Invalid price for "' + inp.getAttribute('data-rate-label') + '". Prices must be 0 or greater.', false, true);
           }
+          setFieldInvalid(inp, false);
           if (group === 'packagePrices') pkgUpdates[key] = Math.round(num);
           else addonUpdates[key] = Math.round(num);
         }
 
-        var kurlaCouplesUrl = $('reelUrlKurlaCouples').value.trim();
-        var kurlaFamilyUrl = $('reelUrlKurlaFamily').value.trim();
-        var vashiCouplesUrl = $('reelUrlVashiCouples').value.trim();
-        var vashiFamilyUrl = $('reelUrlVashiFamily').value.trim();
-        var vashiHeavenUrl = $('reelUrlVashiHeaven').value.trim();
-        var vashiPremiumDinnerUrl = $('reelUrlVashiPremiumDinner').value.trim();
-
-        if (!isValidInstagramUrl(kurlaCouplesUrl)) return showRatesErr('Please enter a valid https://www.instagram.com/... URL for Kurla Couples.');
-        if (!isValidInstagramUrl(kurlaFamilyUrl)) return showRatesErr('Please enter a valid https://www.instagram.com/... URL for Kurla Family.');
-        if (!isValidInstagramUrl(vashiCouplesUrl)) return showRatesErr('Please enter a valid https://www.instagram.com/... URL for Vashi Couples.');
-        if (!isValidInstagramUrl(vashiFamilyUrl)) return showRatesErr('Please enter a valid https://www.instagram.com/... URL for Vashi Family.');
-        if (!isValidInstagramUrl(vashiHeavenUrl)) return showRatesErr('Please enter a valid https://www.instagram.com/... URL for Vashi Heaven.');
-        if (vashiPremiumDinnerUrl !== '' && !isValidInstagramUrl(vashiPremiumDinnerUrl)) {
-          $('reelUrlVashiPremiumDinner').focus();
-          return showRatesErr('Please enter a valid https://www.instagram.com/... URL for Vashi Premium Dinner, or leave blank.');
+        var catSpecs = [
+          ['kurla_couples', 'reelUrlKurlaCouples', 'Kurla Couples', true],
+          ['kurla_family', 'reelUrlKurlaFamily', 'Kurla Family', true],
+          ['vashi_couples', 'reelUrlVashiCouples', 'Vashi Couples', true],
+          ['vashi_family', 'reelUrlVashiFamily', 'Vashi Family', true],
+          ['vashi_heaven', 'reelUrlVashiHeaven', 'Vashi Heaven', true],
+          ['vashi_premium_dinner', 'reelUrlVashiPremiumDinner', 'Vashi Premium Dinner', false]
+        ];
+        var catUpdates = {};
+        for (var c = 0; c < catSpecs.length; c++) {
+          var ck = catSpecs[c][0], cid = catSpecs[c][1], clbl = catSpecs[c][2], creq = catSpecs[c][3];
+          var cel = $(cid);
+          var cres = normalizeAndValidateReelUrl(cel.value, false);
+          if (!cres.ok) {
+            setFieldInvalid(cel, true); cel.focus();
+            return showScopedNote(fb, clbl + ' Reel: ' + cres.error, false, true);
+          }
+          if (creq && !cres.value) {
+            setFieldInvalid(cel, true); cel.focus();
+            return showScopedNote(fb, clbl + ' Reel URL is required.', false, true);
+          }
+          setFieldInvalid(cel, false);
+          cel.value = cres.value;
+          catUpdates[ck] = cres.value === '' ? null : cres.value;
         }
 
         var pkgReelUpdates = {};
@@ -5331,61 +6327,66 @@
           var pInp = pkgReelInputs[j];
           var pId = pInp.getAttribute('data-pkg-reel-id');
           var pLbl = pInp.getAttribute('data-pkg-reel-label');
-          var pUrl = pInp.value.trim();
-          if (pUrl === '') {
-            pkgReelUpdates[pId] = null;
-          } else if (!isValidHttpUrl(pUrl)) {
-            pInp.focus();
-            return showRatesErr('Invalid Reel URL for "' + pLbl + '". Enter a valid https://... URL or leave blank for fallback.');
-          } else {
-            pkgReelUpdates[pId] = pUrl;
+          var pres = normalizeAndValidateReelUrl(pInp.value, true);
+          if (!pres.ok) {
+            setFieldInvalid(pInp, true); pInp.focus();
+            return showScopedNote(fb, 'Package Reel "' + pLbl + '": ' + pres.error, false, true);
           }
+          setFieldInvalid(pInp, false);
+          pInp.value = pres.value;
+          pkgReelUpdates[pId] = pres.value === '' ? null : pres.value;
         }
 
-        var rzpKeyId = $('razorpayKeyId').value.trim();
+        var rzpEl = $('razorpayKeyId');
+        var rzpKeyId = rzpEl.value.trim();
         if (!/^rzp_(test|live)_[A-Za-z0-9]+$/.test(rzpKeyId)) {
-          $('razorpayKeyId').focus();
-          return showRatesErr('Please enter a valid Razorpay public Key ID (starting with rzp_test_ or rzp_live_).');
+          setFieldInvalid(rzpEl, true); rzpEl.focus();
+          return showScopedNote(fb, 'Please enter a valid Razorpay public Key ID (starting with rzp_test_ or rzp_live_).', false, true);
         }
+        setFieldInvalid(rzpEl, false);
 
-        var gsWebhookUrl = $('googleSheetWebhookUrl').value.trim();
+        var gsEl = $('googleSheetWebhookUrl');
+        var gsWebhookUrl = gsEl.value.trim();
         if (gsWebhookUrl !== '' && !isValidGoogleScriptWebhookUrl(gsWebhookUrl)) {
-          $('googleSheetWebhookUrl').focus();
-          return showRatesErr('Please enter a valid HTTPS Google Apps Script URL (https://script.google.com/...), or leave blank for the default webhook.');
+          setFieldInvalid(gsEl, true); gsEl.focus();
+          return showScopedNote(fb, 'Please enter a valid HTTPS Google Apps Script URL (https://script.google.com/...), or leave blank for the default webhook.', false, true);
         }
+        setFieldInvalid(gsEl, false);
 
         var btn = $('saveRatesBtn');
         btn.disabled = true;
         btn.textContent = 'Saving…';
 
-        var multiPathUpdate = {};
+        var scopedUpdates = {};
         Object.keys(pkgUpdates).forEach(function (k) {
-          multiPathUpdate[SITE_SETTINGS_PATH + '/packagePrices/' + k] = pkgUpdates[k];
+          scopedUpdates['packagePrices/' + k] = pkgUpdates[k];
         });
         Object.keys(addonUpdates).forEach(function (k) {
-          multiPathUpdate[SITE_SETTINGS_PATH + '/addonPrices/' + k] = addonUpdates[k];
+          scopedUpdates['addonPrices/' + k] = addonUpdates[k];
         });
         Object.keys(pkgReelUpdates).forEach(function (k) {
-          multiPathUpdate[SITE_SETTINGS_PATH + '/packageReels/' + k] = pkgReelUpdates[k];
+          scopedUpdates['packageReels/' + k] = pkgReelUpdates[k];
         });
-        multiPathUpdate[SITE_SETTINGS_PATH + '/instagramReels/kurla_couples'] = kurlaCouplesUrl;
-        multiPathUpdate[SITE_SETTINGS_PATH + '/instagramReels/kurla_family'] = kurlaFamilyUrl;
-        multiPathUpdate[SITE_SETTINGS_PATH + '/instagramReels/vashi_couples'] = vashiCouplesUrl;
-        multiPathUpdate[SITE_SETTINGS_PATH + '/instagramReels/vashi_family'] = vashiFamilyUrl;
-        multiPathUpdate[SITE_SETTINGS_PATH + '/instagramReels/vashi_heaven'] = vashiHeavenUrl;
-        multiPathUpdate[SITE_SETTINGS_PATH + '/instagramReels/vashi_premium_dinner'] = vashiPremiumDinnerUrl === '' ? null : vashiPremiumDinnerUrl;
-        multiPathUpdate[SITE_SETTINGS_PATH + '/razorpayKeyId'] = rzpKeyId;
-        multiPathUpdate[SITE_SETTINGS_PATH + '/googleSheetWebhookUrl'] = gsWebhookUrl === '' ? null : gsWebhookUrl;
-        multiPathUpdate[SITE_SETTINGS_PATH + '/updatedAt'] = new Date().toISOString();
+        Object.keys(catUpdates).forEach(function (k) {
+          scopedUpdates['instagramReels/' + k] = catUpdates[k];
+        });
+        scopedUpdates['razorpayKeyId'] = rzpKeyId;
+        scopedUpdates['googleSheetWebhookUrl'] = gsWebhookUrl === '' ? null : gsWebhookUrl;
+        scopedUpdates['updatedAt'] = new Date().toISOString();
 
-        state.db.ref().update(multiPathUpdate).then(function () {
+        // Scoped directly to site_settings (avoids root-level Firebase Security Rules rejections)
+        state.db.ref(SITE_SETTINGS_PATH).update(scopedUpdates).then(function () {
           state.siteSettings.googleSheetWebhookUrl = gsWebhookUrl === '' ? DEFAULT_GOOGLE_SHEET_WEBHOOK_URL : gsWebhookUrl;
-          fb.className = 'modal-note is-ok';
-          fb.textContent = 'Saved! Package prices, add-on prices, package-wise Reel links, and Razorpay Key ID are now live in site_settings.';
-          fb.hidden = false;
-          showToast('Rates & Package Reel links saved to Firebase.', 'ok');
+          ratesDirtyFields = Object.create(null);
+          $('catReelsDirtyBadge').hidden = true;
+          $('pkgReelsDirtyBadge').hidden = true;
+          $('reelsFeedback').hidden = true;
+          $('pkgReelsFeedback').hidden = true;
+          showScopedNote(fb, 'Saved! All package prices, add-on prices, reel links, webhook URL, and Razorpay Key ID are live in site_settings.', true, false);
+          showToast('All rates & reel links saved to Firebase.', 'ok');
         }).catch(function (err) {
-          showRatesErr('Failed to save settings: ' + (err && err.message ? err.message : 'Database permission error'));
+          showScopedNote(fb, formatFirebaseWriteError(err, SITE_SETTINGS_PATH), false, true);
+          showToast('Failed to save settings.', 'err');
         }).then(function () {
           btn.disabled = false;
           btn.textContent = '💾 Save All Rates & Links';
@@ -5822,611 +6823,6 @@
       }
 
       /* =====================================================================
-         19B. PRELOADED VASHI BOOKINGS (21-31 DEC 2026) & SHEET SYNC
-         ===================================================================== */
-      var PRELOADED_VASHI_DEC21_31 = [
-        {
-          bookingId: 'BEV-DEC21-Z1',
-          bookingDate: '2026-12-21',
-          startHour: 16,
-          durationHours: 1,
-          roomType: 'family',
-          packageId: 'vashi_zone_1',
-          packageName: 'Zone 1 (1 Hr)',
-          packagePrice: 1200,
-          totalPersons: 4,
-          selectedAddons: [],
-          addonsTotal: 0,
-          totalBookingValue: 1200,
-          venueAdvance: 750,
-          venuePaymentMode: 'online',
-          venuePaymentStatus: 'completed',
-          whatsappNumber: '9619538991',
-          customerName: 'Family Booking (Dec 21)',
-          notes: 'Staff: Rutuja · Total ₹1,200 (₹1,400 nahi), Bal ₹450 Online Paid. Agar ₹1,200 remaining tha toh Total ₹1,950 kar dena.'
-        },
-        {
-          bookingId: 'BEV-DEC21-H1',
-          bookingDate: '2026-12-21',
-          startHour: 18,
-          durationHours: 1,
-          roomType: 'heaven_couple',
-          packageId: 'vashi_heaven_1',
-          packageName: 'HEAVEN 1 (1 Hr)',
-          packagePrice: 1500,
-          totalPersons: 2,
-          selectedAddons: [],
-          addonsTotal: 0,
-          totalBookingValue: 1500,
-          venueAdvance: 750,
-          venuePaymentMode: 'online',
-          venuePaymentStatus: 'completed',
-          whatsappNumber: '7021287259',
-          customerName: 'Couple Booking (Dec 21)',
-          notes: 'Staff: Rutuja · Bal ₹750 Online Paid.'
-        },
-        {
-          bookingId: 'BEV-DEC25-H1',
-          bookingDate: '2026-12-25',
-          startHour: 16,
-          durationHours: 1,
-          roomType: 'heaven_couple',
-          packageId: 'vashi_heaven_1',
-          packageName: 'HEAVEN 1 (1 Hr)',
-          packagePrice: 1500,
-          totalPersons: 2,
-          selectedAddons: [],
-          addonsTotal: 0,
-          totalBookingValue: 1500,
-          venueAdvance: 750,
-          venuePaymentMode: 'pending',
-          venuePaymentStatus: 'pending',
-          whatsappNumber: '7738174005',
-          customerName: 'Guest (Dec 25 - H1)',
-          notes: 'Staff: Rutuja · Name/final price WA se confirm karein.'
-        },
-        {
-          bookingId: 'BEV-DEC25-H2',
-          bookingDate: '2026-12-25',
-          startHour: 20,
-          durationHours: 2,
-          roomType: 'heaven_couple',
-          packageId: 'vashi_heaven_2',
-          packageName: 'HEAVEN 2 (2 Hrs)',
-          packagePrice: 2500,
-          totalPersons: 2,
-          selectedAddons: [],
-          addonsTotal: 0,
-          totalBookingValue: 2500,
-          venueAdvance: 750,
-          venuePaymentMode: 'pending',
-          venuePaymentStatus: 'pending',
-          whatsappNumber: '8452904665',
-          customerName: 'Guest (Dec 25 - H2)',
-          notes: 'Staff: Rutuja · Name/final price WA se confirm karein.'
-        },
-        {
-          bookingId: 'BEV-DEC26-H2',
-          bookingDate: '2026-12-26',
-          startHour: 16,
-          durationHours: 2,
-          roomType: 'heaven_couple',
-          packageId: 'vashi_heaven_2',
-          packageName: 'HEAVEN 2 (2 Hrs)',
-          packagePrice: 2500,
-          totalPersons: 2,
-          selectedAddons: [],
-          addonsTotal: 0,
-          totalBookingValue: 2500,
-          venueAdvance: 750,
-          venuePaymentMode: 'pending',
-          venuePaymentStatus: 'pending',
-          whatsappNumber: '8976850114',
-          customerName: 'Guest (Dec 26 - H2)',
-          notes: 'Staff: Rutuja · Name/final price WA se confirm karein.'
-        },
-        {
-          bookingId: 'BEV-DEC27-BS',
-          bookingDate: '2026-12-27',
-          startHour: 13,
-          durationHours: 3,
-          roomType: 'mega_party',
-          packageId: 'vashi_mega_20',
-          packageName: 'Mega Party 20 Guests (3 Hrs)',
-          packagePrice: 14999,
-          totalPersons: 20,
-          selectedAddons: [{ id: 'food_thali_biryani', name: 'Thali + Biryani (Verify Rate)', price: 0 }],
-          addonsTotal: 0,
-          totalBookingValue: 14999,
-          venueAdvance: 750,
-          venuePaymentMode: 'pending',
-          venuePaymentStatus: 'pending',
-          whatsappNumber: '8356066127',
-          customerName: 'Baby Shower (20 Pax)',
-          notes: 'Staff: Rutuja · Room aur Thali+Biryani rate WA se verify karein.'
-        },
-        {
-          bookingId: 'BEV-DEC28-Z2',
-          bookingDate: '2026-12-28',
-          startHour: 19,
-          durationHours: 2,
-          roomType: 'family',
-          packageId: 'vashi_zone_2',
-          packageName: 'Zone 2 (2 Hrs)',
-          packagePrice: 2999,
-          totalPersons: 5,
-          selectedAddons: [],
-          addonsTotal: 0,
-          totalBookingValue: 2999,
-          venueAdvance: 750,
-          venuePaymentMode: 'pending',
-          venuePaymentStatus: 'pending',
-          whatsappNumber: '8356019471',
-          customerName: 'Guest (Dec 28 - Z2)',
-          notes: 'Staff: Rutuja · Name/final price WA se confirm karein.'
-        },
-        {
-          bookingId: 'BEV-DEC29-H1',
-          bookingDate: '2026-12-29',
-          startHour: 12,
-          durationHours: 1,
-          roomType: 'heaven_couple',
-          packageId: 'vashi_heaven_1',
-          packageName: 'HEAVEN 1 (1 Hr)',
-          packagePrice: 1500,
-          totalPersons: 2,
-          selectedAddons: [
-            { id: 'hanging_photos', name: 'Hanging Photos', price: 300 },
-            { id: 'bento_cake', name: 'Bento Cake (Verify Rate)', price: 0 }
-          ],
-          addonsTotal: 300,
-          totalBookingValue: 1800,
-          venueAdvance: 750,
-          venuePaymentMode: 'pending',
-          venuePaymentStatus: 'pending',
-          whatsappNumber: '9082852262',
-          customerName: 'Guest (Dec 29 - H1)',
-          notes: 'Staff: Rutuja · Hanging Photos ₹300 included; Bento Cake price WA se add karein.'
-        },
-        {
-          bookingId: 'BEV-DEC31-H2',
-          bookingDate: '2026-12-31',
-          startHour: 12,
-          durationHours: 2,
-          roomType: 'heaven_couple',
-          packageId: 'vashi_heaven_2',
-          packageName: 'HEAVEN 2 (2 Hrs)',
-          packagePrice: 2500,
-          totalPersons: 2,
-          selectedAddons: [
-            { id: 'iphone_shoot', name: 'iPhone Shoot', price: 400 },
-            { id: 'fog_entry', name: 'Fog / Smoke Entry', price: 500 },
-            { id: 'custom_cake', name: 'Customised Cake (Verify Rate)', price: 0 }
-          ],
-          addonsTotal: 900,
-          totalBookingValue: 3400,
-          venueAdvance: 750,
-          venuePaymentMode: 'pending',
-          venuePaymentStatus: 'pending',
-          whatsappNumber: '9833684781',
-          customerName: 'Guest (Dec 31 - H2)',
-          notes: 'Staff: Rutuja · Shoot ₹400 + Smoke ₹500 included; Customised Cake price WA se add karein.'
-        }
-      ];
-
-      var decImportDrafts = {};
-      var isDecImporting = false;
-      var isDecSheetSyncing = false;
-
-      function findExistingPreloadedMatch(item) {
-        for (var i = 0; i < state.bookings.length; i++) {
-          var b = state.bookings[i];
-          if (b.bookingId === item.bookingId) return b;
-          if (b.branch === 'Vashi' &&
-              b.bookingStatus !== 'cancelled' &&
-              b.bookingDate === item.bookingDate &&
-              Number(b.startHour) === Number(item.startHour) &&
-              normalizePhone10(b.whatsappNumber) === item.whatsappNumber) {
-            return b;
-          }
-        }
-        return null;
-      }
-
-      function getDecItemStatus(item, roomOverride) {
-        var existing = findExistingPreloadedMatch(item);
-        if (existing) return { status: 'done', booking: existing };
-        var rm = roomOverride || item.roomType;
-        var recClash = hasBookingRecordConflict('Vashi', rm, item.bookingDate, item.startHour, item.durationHours, item.bookingId);
-        if (recClash) return { status: 'conflict', conflictId: recClash.bookingId || 'BOOKED' };
-        for (var h = 0; h < item.durationHours; h++) {
-          var lk = getSlotLock('Vashi', rm, item.bookingDate, item.startHour + h);
-          if (lk && isActiveSlotLock(lk, Date.now()) && lk.bookingId !== item.bookingId) {
-            return { status: 'conflict', conflictId: lk.bookingId || 'LOCKED' };
-          }
-        }
-        return { status: 'ready' };
-      }
-
-      function updateDecImportBtnBadge() {
-        var btn = $('openDecImportBtn');
-        if (!btn) return;
-        if (!state.bookingsLoaded) {
-          btn.textContent = '📥 Vashi 21–31 Dec (9 Bookings)';
-          return;
-        }
-        var pendingCnt = 0;
-        PRELOADED_VASHI_DEC21_31.forEach(function (it) {
-          if (!findExistingPreloadedMatch(it)) pendingCnt += 1;
-        });
-        btn.textContent = pendingCnt > 0
-          ? '📥 Vashi 21–31 Dec (' + pendingCnt + ' pending)'
-          : '📤 Vashi 21–31 Dec (All Added • Sheet)';
-      }
-
-      function syncSingleBookingToSheet(b) {
-        if (!b || b.isOfflineBlock) return;
-        var cleanPayload = Object.assign({ action: 'create' }, b);
-        delete cleanPayload._key;
-        delete cleanPayload.legacyRoomType;
-        syncToSheet(cleanPayload);
-        var payMode = b.venuePaymentStatus === 'completed'
-          ? (b.venuePaymentMode === 'cash' ? 'Cash' : 'Online')
-          : 'Pending';
-        if (b.bookingStatus === 'cancelled' || b.venuePaymentStatus === 'completed') {
-          setTimeout(function () {
-            syncToSheet({
-              action: 'updateStatus',
-              bookingId: b.bookingId,
-              bookingStatus: b.bookingStatus === 'cancelled' ? 'Cancelled' : 'Confirmed',
-              paymentMode: payMode
-            });
-          }, 450);
-        }
-        showToast('Google Sheet update bhej diya (' + b.bookingId + '). Sheet refresh karke check kar lo.', 'ok');
-      }
-
-      function renderDecImportSummary() {
-        var box = $('decImportSummary');
-        if (!box) return;
-        var selCnt = 0, totVal = 0, totAdv = 0, paidOnline = 0, pendBal = 0;
-        PRELOADED_VASHI_DEC21_31.forEach(function (it) {
-          var d = decImportDrafts[it.bookingId];
-          var st = getDecItemStatus(it, d ? d.roomType : it.roomType);
-          if (!d || st.status === 'done' || !d.checked) return;
-          var t = Math.max(0, Math.round(Number(d.totalBookingValue) || 0));
-          var a = Math.max(0, Math.round(Number(d.venueAdvance) || 0));
-          var b = Math.max(0, t - a);
-          selCnt += 1;
-          totVal += t;
-          totAdv += a;
-          if (d.venuePaymentMode === 'online' || d.venuePaymentMode === 'cash') paidOnline += b;
-          else pendBal += b;
-        });
-        box.innerHTML =
-          '<div>Selected<strong>' + selCnt + ' / 9</strong></div>' +
-          '<div>Total Value<strong>' + formatMoney(totVal) + '</strong></div>' +
-          '<div>Advance (₹750 ea)<strong>' + formatMoney(totAdv) + '</strong></div>' +
-          '<div>Balance Paid<strong>' + formatMoney(paidOnline) + '</strong></div>' +
-          '<div>Balance Pending<strong>' + formatMoney(pendBal) + '</strong></div>';
-      }
-
-      function renderDecImportModalList() {
-        var listEl = $('decImportList');
-        if (!listEl) return;
-        listEl.innerHTML = '';
-
-        PRELOADED_VASHI_DEC21_31.forEach(function (it) {
-          if (!decImportDrafts[it.bookingId]) {
-            var stInit = getDecItemStatus(it, it.roomType);
-            decImportDrafts[it.bookingId] = {
-              checked: stInit.status === 'ready',
-              customerName: it.customerName,
-              roomType: it.roomType,
-              totalBookingValue: it.totalBookingValue,
-              venueAdvance: it.venueAdvance,
-              venuePaymentMode: it.venuePaymentMode
-            };
-          }
-          var d = decImportDrafts[it.bookingId];
-          var st = getDecItemStatus(it, d.roomType);
-          var isDone = st.status === 'done';
-
-          var card = document.createElement('div');
-          card.className = 'import-card' + (isDone ? ' is-done' : st.status === 'conflict' ? ' is-conflict' : '');
-
-          var top = document.createElement('div');
-          top.className = 'import-card-top';
-
-          var title = document.createElement('label');
-          title.className = 'import-card-title';
-          var cb = document.createElement('input');
-          cb.type = 'checkbox';
-          cb.checked = !isDone && d.checked;
-          cb.disabled = isDone || isDecImporting;
-          cb.addEventListener('change', function () {
-            d.checked = cb.checked;
-            renderDecImportSummary();
-          });
-          title.appendChild(cb);
-          var spanT = document.createElement('span');
-          spanT.textContent = formatPrettyDate(it.bookingDate) + ' • ' + formatRange12(it.startHour, it.durationHours) + ' • +91 ' + it.whatsappNumber;
-          title.appendChild(spanT);
-
-          var badge = document.createElement('span');
-          if (isDone) {
-            badge.className = 'pill pill--ok';
-            badge.textContent = '✓ Already Added (' + st.booking.bookingId + ')';
-          } else if (st.status === 'conflict') {
-            badge.className = 'pill pill--cancel';
-            badge.textContent = '⚠️ Slot Occupied (' + st.conflictId + ')';
-          } else {
-            badge.className = 'pill pill--kurla';
-            badge.textContent = 'Ready';
-          }
-          top.appendChild(title);
-          top.appendChild(badge);
-          card.appendChild(top);
-
-          var grid = document.createElement('div');
-          grid.className = 'import-card-grid';
-
-          function makeField(lblTxt, control) {
-            var f = document.createElement('div');
-            f.className = 'field';
-            var l = document.createElement('label');
-            l.textContent = lblTxt;
-            f.appendChild(l);
-            f.appendChild(control);
-            return f;
-          }
-
-          var nameInp = document.createElement('input');
-          nameInp.type = 'text';
-          nameInp.value = d.customerName;
-          nameInp.disabled = isDone || isDecImporting;
-          nameInp.addEventListener('input', function () { d.customerName = nameInp.value; });
-
-          var roomSel = document.createElement('select');
-          getAvailableRoomsForBranch('Vashi').forEach(function (rm) {
-            var opt = document.createElement('option');
-            opt.value = rm;
-            opt.textContent = getRoomLabel(rm);
-            roomSel.appendChild(opt);
-          });
-          roomSel.value = d.roomType;
-          roomSel.disabled = isDone || isDecImporting;
-          roomSel.addEventListener('change', function () {
-            d.roomType = roomSel.value;
-            renderDecImportModalList();
-          });
-
-          var totInp = document.createElement('input');
-          totInp.type = 'number';
-          totInp.min = '0';
-          totInp.value = String(d.totalBookingValue);
-          totInp.disabled = isDone || isDecImporting;
-
-          var advInp = document.createElement('input');
-          advInp.type = 'number';
-          advInp.min = '0';
-          advInp.value = String(d.venueAdvance);
-          advInp.disabled = isDone || isDecImporting;
-
-          var paySel = document.createElement('select');
-          [
-            ['pending', 'Pending'],
-            ['online', 'Online Paid'],
-            ['cash', 'Cash Paid']
-          ].forEach(function (pair) {
-            var o = document.createElement('option');
-            o.value = pair[0];
-            o.textContent = pair[1];
-            paySel.appendChild(o);
-          });
-          paySel.value = d.venuePaymentMode;
-          paySel.disabled = isDone || isDecImporting;
-          paySel.addEventListener('change', function () {
-            d.venuePaymentMode = paySel.value;
-            renderDecImportSummary();
-          });
-
-          var balNote = document.createElement('div');
-          balNote.className = 'import-warn';
-          function refreshBalNote() {
-            var t = Math.max(0, Math.round(Number(d.totalBookingValue) || 0));
-            var a = Math.max(0, Math.round(Number(d.venueAdvance) || 0));
-            balNote.textContent = 'Balance: ' + formatMoney(Math.max(0, t - a)) + (it.notes ? '  |  ' + it.notes : '');
-          }
-          totInp.addEventListener('input', function () {
-            d.totalBookingValue = Number(totInp.value) || 0;
-            refreshBalNote();
-            renderDecImportSummary();
-          });
-          advInp.addEventListener('input', function () {
-            d.venueAdvance = Number(advInp.value) || 0;
-            refreshBalNote();
-            renderDecImportSummary();
-          });
-
-          grid.appendChild(makeField('Customer Name', nameInp));
-          grid.appendChild(makeField('Room', roomSel));
-          grid.appendChild(makeField('Total (₹)', totInp));
-          grid.appendChild(makeField('Advance (₹)', advInp));
-          grid.appendChild(makeField('Remaining Paid?', paySel));
-          card.appendChild(grid);
-
-          refreshBalNote();
-          card.appendChild(balNote);
-          listEl.appendChild(card);
-        });
-
-        renderDecImportSummary();
-      }
-
-      function openDecImportModal() {
-        if (!state.bookingsLoaded || !state.slotLocksLoaded) {
-          showToast('Firebase data load ho raha hai, 2 second baad click karo.', 'err');
-          return;
-        }
-        $('decImportNote').hidden = true;
-        renderDecImportModalList();
-        $('decImportModal').hidden = false;
-      }
-
-      function buildDecBookingRecord(item, d) {
-        var tot = Math.max(0, Math.round(Number(d.totalBookingValue) || 0));
-        var adv = Math.max(0, Math.round(Number(d.venueAdvance) || 0));
-        var bal = Math.max(0, tot - adv);
-        var payMode = (d.venuePaymentMode === 'online' || d.venuePaymentMode === 'cash') ? d.venuePaymentMode : 'pending';
-        var payStatus = payMode === 'pending' ? 'pending' : 'completed';
-        var rm = normalizeRoomType(d.roomType) || item.roomType;
-        var pkgName = item.packageName;
-        var pkgId = item.packageId;
-        if (rm !== item.roomType && rm === 'family' && item.bookingId === 'BEV-DEC27-BS') {
-          pkgId = 'vashi_zone_3';
-          pkgName = 'Zone 3 / Baby Shower (3 Hrs)';
-        }
-        return {
-          bookingId: item.bookingId,
-          branch: 'Vashi',
-          roomType: rm,
-          roomLabel: getRoomLabel(rm),
-          customerName: (String(d.customerName || '').trim() || item.customerName),
-          contactNumber: item.whatsappNumber,
-          whatsappNumber: item.whatsappNumber,
-          celebrationType: 'WhatsApp',
-          bookingDate: item.bookingDate,
-          date: item.bookingDate,
-          startHour: item.startHour,
-          startTime: formatHour12(item.startHour),
-          endTime: formatHour12(item.startHour + item.durationHours),
-          slot: formatRange12(item.startHour, item.durationHours),
-          durationHours: item.durationHours,
-          packageId: pkgId,
-          packageName: pkgName,
-          packagePrice: item.packagePrice,
-          totalPersons: item.totalPersons,
-          extraGuests: 0,
-          extraGuestCharge: 0,
-          selectedAddons: item.selectedAddons || [],
-          addonsTotal: item.addonsTotal || 0,
-          totalBookingValue: tot,
-          manualTotalOverride: tot !== (item.packagePrice + (item.addonsTotal || 0)),
-          venueAdvance: adv,
-          onlinePaymentAmount: 0,
-          balanceAtVenue: bal,
-          venuePaymentMode: payMode,
-          venuePaymentStatus: payStatus,
-          venuePaidAt: payStatus === 'completed' ? Date.now() : null,
-          bookingStatus: 'confirmed',
-          status: 'confirmed',
-          bookingSource: 'WhatsApp',
-          source: 'WhatsApp',
-          notes: item.notes || '',
-          createdAt: new Date().toISOString()
-        };
-      }
-
-      $('openDecImportBtn').addEventListener('click', openDecImportModal);
-      $('decImportCloseBtn').addEventListener('click', function () {
-        if (!isDecImporting && !isDecSheetSyncing) $('decImportModal').hidden = true;
-      });
-      $('decImportXBtn').addEventListener('click', function () {
-        if (!isDecImporting && !isDecSheetSyncing) $('decImportModal').hidden = true;
-      });
-
-      $('decImportSaveBtn').addEventListener('click', async function () {
-        if (!state.authenticated || !state.db || isDecImporting) return;
-        var noteEl = $('decImportNote');
-        var saveBtn = $('decImportSaveBtn');
-        var autoSheet = $('decImportAutoSheet').checked;
-
-        var queue = PRELOADED_VASHI_DEC21_31.filter(function (it) {
-          var d = decImportDrafts[it.bookingId];
-          return d && d.checked && !findExistingPreloadedMatch(it);
-        });
-        if (!queue.length) {
-          noteEl.className = 'modal-note is-err';
-          noteEl.textContent = 'Koi nayi booking selected nahi hai (ya sab pehle se Firebase mein add ho chuki hain).';
-          noteEl.hidden = false;
-          return;
-        }
-
-        isDecImporting = true;
-        saveBtn.disabled = true;
-        $('decImportSheetBtn').disabled = true;
-        noteEl.className = 'modal-note';
-        noteEl.hidden = false;
-
-        var okList = [];
-        var skipList = [];
-        for (var i = 0; i < queue.length; i++) {
-          var item = queue[i];
-          var d = decImportDrafts[item.bookingId];
-          var rec = buildDecBookingRecord(item, d);
-          noteEl.textContent = 'Firebase mein save ho raha hai (' + (i + 1) + '/' + queue.length + '): ' + rec.bookingId + '…';
-          try {
-            await commitAtomicBooking(rec);
-            okList.push(rec);
-          } catch (err) {
-            skipList.push(rec.bookingId + ' (' + (err && err.message ? err.message : 'Conflict') + ')');
-          }
-        }
-
-        if (autoSheet && okList.length) {
-          okList.forEach(function (rec, idx) {
-            setTimeout(function () { syncSingleBookingToSheet(rec); }, idx * 900);
-          });
-        }
-
-        isDecImporting = false;
-        saveBtn.disabled = false;
-        $('decImportSheetBtn').disabled = false;
-        noteEl.className = skipList.length ? 'modal-note is-err' : 'modal-note is-ok';
-        noteEl.textContent = okList.length + ' booking(s) Firebase mein save & slot-lock ho gayi!' +
-          (autoSheet && okList.length ? ' Sheet sync start ho gaya.' : ' Ab jab chaaho "Update on Sheet" daba dena.') +
-          (skipList.length ? ' Skipped: ' + skipList.join(', ') : '') +
-          ' (25–31 Dec dekhne ke liye upar "This Month" ya "Upcoming" filter select karna.)';
-        renderDecImportModalList();
-        updateDecImportBtnBadge();
-        showToast(okList.length + ' Vashi bookings saved to Firebase.', 'ok');
-      });
-
-      $('decImportSheetBtn').addEventListener('click', function () {
-        if (!state.authenticated || !state.bookingsLoaded || isDecSheetSyncing) return;
-        var saved = [];
-        PRELOADED_VASHI_DEC21_31.forEach(function (it) {
-          var found = findExistingPreloadedMatch(it);
-          if (found) saved.push(found);
-        });
-        var noteEl = $('decImportNote');
-        if (!saved.length) {
-          noteEl.className = 'modal-note is-err';
-          noteEl.textContent = 'Pehle "Save Selected to Firebase" dabao, fir "Update on Sheet" se Google Sheet par bhejo.';
-          noteEl.hidden = false;
-          return;
-        }
-        isDecSheetSyncing = true;
-        $('decImportSheetBtn').disabled = true;
-        noteEl.className = 'modal-note';
-        noteEl.hidden = false;
-        noteEl.textContent = saved.length + ' booking(s) Google Sheet par bheji ja rahi hain…';
-
-        saved.forEach(function (b, idx) {
-          setTimeout(function () {
-            syncSingleBookingToSheet(b);
-            if (idx === saved.length - 1) {
-              isDecSheetSyncing = false;
-              $('decImportSheetBtn').disabled = false;
-              noteEl.className = 'modal-note is-ok';
-              noteEl.textContent = saved.length + ' booking(s) Google Sheet webhook par dispatch ho gayi. (no-cors mode ki wajah se ek baar Google Sheet refresh karke confirm kar lena.)';
-            }
-          }, idx * 900);
-        });
-      });
-
-      /* =====================================================================
          20. BOOTSTRAP
          ===================================================================== */
       initCrests();
@@ -6435,8 +6831,7 @@
       syncSlotRoomButtons();
       state.slotDate = getKolkataTodayISO();
       $('slotDateInput').value = state.slotDate;
-      state.authenticated = getStoredSession();
-      applyAuthUI();
+      startAuthListener();
     })();
   </script>
 </body>
