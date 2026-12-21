@@ -1039,6 +1039,41 @@
       border-color: var(--gold);
       background: rgba(212, 175, 55, 0.09);
     }
+    .addon-check.is-included {
+      border-color: rgba(52, 211, 153, 0.58);
+      background: rgba(52, 211, 153, 0.11);
+      cursor: default;
+    }
+    .addon-check.is-included:hover {
+      border-color: rgba(52, 211, 153, 0.75);
+    }
+    .addon-check.is-included input[type="checkbox"] {
+      accent-color: #34D399;
+      cursor: default;
+    }
+    .addon-check.is-included .addon-check-name {
+      color: #D1FAE5;
+      font-weight: 600;
+    }
+    .addon-check.is-included .addon-check-price {
+      color: var(--ok);
+      font-size: 0.74rem;
+    }
+    .addon-chip--included {
+      background: var(--ok-bg);
+      border-color: rgba(52, 211, 153, 0.48);
+      color: var(--ok);
+    }
+    .pill--addon-incl {
+      background: var(--ok-bg);
+      border-color: rgba(52, 211, 153, 0.42);
+      color: #A7F3D0;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      white-space: normal;
+      text-align: left;
+    }
     .addon-check-left {
       display: flex;
       align-items: center;
@@ -1420,12 +1455,56 @@
       .custom-addon-row button { grid-column: 1 / -1; }
     }
 
+    /* ---------- Modal Layering & Bill Preview ---------- */
+    #confirmModal { z-index: 85; }
+    #billPreviewModal { z-index: 90; }
+    .bill-img-stage {
+      background: #08080C;
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      text-align: center;
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+    .bill-img-stage img {
+      max-width: 100%;
+      width: auto;
+      max-height: 58vh;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      display: block;
+      margin: 0 auto;
+    }
+    .bill-hint-bar {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--border-gold);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .bill-hint-bar strong { color: var(--gold-light); }
+    .btn--bill {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--border-gold-strong);
+      color: var(--gold-light);
+    }
+    .btn--bill:not(:disabled):hover {
+      background: rgba(212, 175, 55, 0.24);
+      border-color: var(--gold);
+    }
+
     /* ---------- Toast ---------- */
     .toast-host {
       position: fixed;
       right: 16px;
       bottom: 16px;
-      z-index: 80;
+      z-index: 110;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -2137,7 +2216,8 @@
           </div>
 
           <div class="field field--full">
-            <label>Optional Add-Ons (Live Prices)</label>
+            <label>Package Included Items &amp; Optional Add-Ons (Live Prices)</label>
+            <div class="subline" style="margin:-2px 0 6px;">Green items are already included FREE (₹0) in the selected package. Tick extra items only if requested.</div>
             <div class="addons-grid" id="qbAddonsGrid"></div>
             <div class="addon-summary-box" id="qbAddonsSelectedSummary">Selected Add-Ons: <strong>None</strong></div>
           </div>
@@ -2163,8 +2243,9 @@
 
         <div class="modal-actions">
           <button type="button" class="btn btn--outline" data-close-modal="quickBookModal">Close</button>
-          <a id="qbWhatsappBtn" class="btn btn--wa" href="#" target="_blank" rel="noopener noreferrer" hidden>📲 Send WhatsApp Confirmation</a>
-          <button type="submit" class="btn btn--gold" id="qbSubmitBtn">Confirm &amp; Lock Slots</button>
+          <button type="button" class="btn btn--bill" id="qbSaveBillBtn">🖼️ Save as Bill (PNG)</button>
+          <a id="qbWhatsappBtn" class="btn btn--wa" href="#" target="_blank" rel="noopener noreferrer" hidden>📲 Send Text Bill</a>
+          <button type="button" class="btn btn--gold" id="qbSubmitBtn">✓ Confirm &amp; Book Slot</button>
         </div>
       </form>
     </div>
@@ -2277,8 +2358,9 @@
 
         <div class="modal-actions">
           <button type="button" class="btn btn--outline" id="etCloseBtn">Close</button>
-          <a id="etWhatsappBtn" class="btn btn--wa" href="#" target="_blank" rel="noopener noreferrer" hidden>📲 Send Updated Bill &amp; Time on WhatsApp</a>
-          <button type="submit" class="btn btn--gold" id="etSaveBtn">Save &amp; Update Slots</button>
+          <button type="button" class="btn btn--bill" id="etBillBtn">🖼️ Save / Share Bill (PNG)</button>
+          <a id="etWhatsappBtn" class="btn btn--wa" href="#" target="_blank" rel="noopener noreferrer" hidden>📲 Send Updated Text Bill</a>
+          <button type="submit" class="btn btn--gold" id="etSaveBtn">Save &amp; Update Booking</button>
         </div>
       </form>
     </div>
@@ -2302,6 +2384,34 @@
       <div class="modal-actions">
         <button type="button" class="btn btn--outline" data-close-modal="replacePhotoModal" id="rpCancelBtn">Cancel</button>
         <button type="button" class="btn btn--gold" id="rpConfirmBtn">Compress &amp; Replace</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BILL / ESTIMATE IMAGE PREVIEW & SHARE ==================== -->
+  <div class="modal-backdrop" id="billPreviewModal" hidden role="dialog" aria-modal="true" aria-labelledby="bpTitle">
+    <div class="modal" style="width:min(540px, 100%)">
+      <div class="modal-head">
+        <div>
+          <h3 id="bpTitle">🖼️ BLINK EVENTS Bill / Estimate</h3>
+          <div class="panel-sub" id="bpSubtitle">High-resolution PNG with official logo crest ready to save or share on WhatsApp.</div>
+        </div>
+        <button type="button" class="modal-close" id="bpCloseXBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="bill-img-stage" id="bpStage">
+        <div class="spinner" id="bpSpinner"></div>
+        <div class="subline" id="bpLoadingText">Generating BLINK EVENTS bill image…</div>
+        <img id="bpPreviewImg" alt="BLINK EVENTS Bill Preview" hidden>
+      </div>
+
+      <div class="bill-hint-bar" id="bpHintBar" hidden></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn--outline" id="bpCloseBtn">Close</button>
+        <a id="bpTextWaBtn" class="btn btn--wa" href="#" target="_blank" rel="noopener noreferrer" hidden>📲 Text Bill</a>
+        <button type="button" class="btn btn--bill" id="bpSavePngBtn" disabled>📥 Save to Gallery (PNG)</button>
+        <button type="button" class="btn btn--gold" id="bpShareImgBtn" disabled>📤 Share as Bill</button>
       </div>
     </div>
   </div>
@@ -2441,12 +2551,18 @@
       var BRANCH_CONTACT_CONFIG = {
         Kurla: {
           branch: 'Kurla',
+          title: 'Kurla East Branch, Mumbai',
+          address: 'Shop 45, 49, Mass Metropolis, Eastern Express Hwy, Near Kurla Signal, Kurla East, Mumbai - 400071',
+          instagram: '@blinkevents_kurla',
           phone: '+91 91379 13083',
           whatsapp: '919137913083',
           tel: 'tel:+919137913083'
         },
         Vashi: {
           branch: 'Vashi',
+          title: 'Vashi Sector 10A Branch, Navi Mumbai',
+          address: 'Elite CHS, Plot No. 85, Juhu Nagar, Sector 10A, Vashi, Navi Mumbai - 400703',
+          instagram: '@blinkevent_vashi',
           phone: '+91 98338 65567',
           whatsapp: '919833865567',
           tel: 'tel:+919833865567'
@@ -2462,35 +2578,35 @@
       var PACKAGE_MASTER_DATA = {
         Kurla: {
           couples: [
-            { id: 'paradise_1', name: 'Paradise 1', duration: 1, price: 1500, baseGuests: 2, extraGuest: 300 },
-            { id: 'paradise_2', name: 'Paradise 2', duration: 2, price: 2500, baseGuests: 2, extraGuest: 300 },
-            { id: 'paradise_3', name: 'Paradise 3', duration: 3, price: 4000, baseGuests: 2, extraGuest: 300 }
+            { id: 'paradise_1', name: 'Paradise 1', duration: 1, price: 1500, baseGuests: 2, extraGuest: 300, includedAddons: [] },
+            { id: 'paradise_2', name: 'Paradise 2', duration: 2, price: 2500, baseGuests: 2, extraGuest: 300, includedAddons: ['half_kg_cake'] },
+            { id: 'paradise_3', name: 'Paradise 3', duration: 3, price: 4000, baseGuests: 2, extraGuest: 300, includedAddons: ['fog_entry', 'hanging_photos', 'half_kg_cake', 'candle_decor', 'projector_screen', 'letter_light_name', 'flower_bouquet'] }
           ],
           family: [
-            { id: 'silver', name: 'Silver Package', duration: 1, price: 1499, baseGuests: 4, extraGuest: 199 },
-            { id: 'golden', name: 'Golden Package', duration: 2, price: 2999, baseGuests: 6, extraGuest: 250 },
-            { id: 'diamond', name: 'Diamond Package', duration: 3, price: 4500, baseGuests: 8, extraGuest: 299 }
+            { id: 'silver', name: 'Silver Package', duration: 1, price: 1499, baseGuests: 4, extraGuest: 199, includedAddons: ['letter_light_name', 'projector_screen'] },
+            { id: 'golden', name: 'Golden Package', duration: 2, price: 2999, baseGuests: 6, extraGuest: 250, includedAddons: ['letter_light_name', 'projector_screen', 'telephone_booth', 'half_kg_cake'] },
+            { id: 'diamond', name: 'Diamond Package', duration: 3, price: 4500, baseGuests: 8, extraGuest: 299, includedAddons: ['letter_light_name', 'projector_screen', 'flower_bouquet', 'fog_entry', 'bubble_entry', 'telephone_booth', 'hanging_photos', 'half_kg_cake'] }
           ]
         },
         Vashi: {
           couples: [
-            { id: 'vashi_small_heart', name: 'Small Heart', duration: 2, price: 2999, baseGuests: 2, extraGuest: 299 },
-            { id: 'vashi_big_heart', name: 'Big Heart', duration: 3, price: 4999, baseGuests: 2, extraGuest: 299 }
+            { id: 'vashi_small_heart', name: 'Small Heart', duration: 2, price: 2999, baseGuests: 2, extraGuest: 299, includedAddons: ['candle_decor', 'rose_decor', 'half_kg_cake'] },
+            { id: 'vashi_big_heart', name: 'Big Heart', duration: 3, price: 4999, baseGuests: 2, extraGuest: 299, includedAddons: ['candle_decor', 'rose_decor', 'hanging_photos', 'fog_entry', 'bubble_entry', 'letter_light_name', 'iphone_shoot', 'half_kg_cake', 'flower_bouquet'] }
           ],
           family: [
-            { id: 'vashi_zone_1', name: 'Zone 1', duration: 1, price: 1799, baseGuests: 4, extraGuest: 299 },
-            { id: 'vashi_zone_2', name: 'Zone 2', duration: 2, price: 2999, baseGuests: 5, extraGuest: 299 },
-            { id: 'vashi_zone_3', name: 'Zone 3', duration: 3, price: 5999, baseGuests: 8, extraGuest: 299 }
+            { id: 'vashi_zone_1', name: 'Zone 1', duration: 1, price: 1799, baseGuests: 4, extraGuest: 299, includedAddons: [] },
+            { id: 'vashi_zone_2', name: 'Zone 2', duration: 2, price: 2999, baseGuests: 5, extraGuest: 299, includedAddons: ['letter_light_name', 'half_kg_cake'] },
+            { id: 'vashi_zone_3', name: 'Zone 3', duration: 3, price: 5999, baseGuests: 8, extraGuest: 299, includedAddons: ['projector_screen', 'letter_light_name', 'letter_light_digit', 'fog_entry', 'bubble_entry', 'hanging_photos', 'flower_bouquet', 'half_kg_cake'] }
           ],
           heaven_couple: [
-            { id: 'vashi_heaven_1', name: 'HEAVEN 1', duration: 1, price: 1500, baseGuests: 2, extraGuest: 299 },
-            { id: 'vashi_heaven_2', name: 'HEAVEN 2', duration: 2, price: 2500, baseGuests: 2, extraGuest: 299 },
-            { id: 'vashi_heaven_3', name: 'HEAVEN 3', duration: 3, price: 4000, baseGuests: 2, extraGuest: 299 }
+            { id: 'vashi_heaven_1', name: 'HEAVEN 1', duration: 1, price: 1500, baseGuests: 2, extraGuest: 299, includedAddons: ['projector_screen'] },
+            { id: 'vashi_heaven_2', name: 'HEAVEN 2', duration: 2, price: 2500, baseGuests: 2, extraGuest: 299, includedAddons: ['projector_screen', 'letter_light_name', 'half_kg_cake'] },
+            { id: 'vashi_heaven_3', name: 'HEAVEN 3', duration: 3, price: 4000, baseGuests: 2, extraGuest: 299, includedAddons: ['projector_screen', 'letter_light_name', 'candle_decor', 'fog_entry', 'hanging_photos', 'flower_bouquet', 'half_kg_cake'] }
           ],
           mega_party: [
-            { id: 'vashi_mega_20', name: 'Mega Party 20 Guests', duration: 3, price: 14999, baseGuests: 20, extraGuest: 300 },
-            { id: 'vashi_mega_30', name: 'Mega Party 30 Guests', duration: 3, price: 19999, baseGuests: 30, extraGuest: 300 },
-            { id: 'vashi_mega_50', name: 'Mega Party 50 Guests', duration: 3, price: 24999, baseGuests: 50, extraGuest: 300 }
+            { id: 'vashi_mega_20', name: 'Mega Party 20 Guests', duration: 3, price: 14999, baseGuests: 20, extraGuest: 300, includedAddons: ['projector_screen', 'letter_light_name', 'letter_light_digit', 'bubble_entry', 'fog_entry', 'hanging_photos', 'half_kg_cake'] },
+            { id: 'vashi_mega_30', name: 'Mega Party 30 Guests', duration: 3, price: 19999, baseGuests: 30, extraGuest: 300, includedAddons: ['projector_screen', 'letter_light_name', 'letter_light_digit', 'bubble_entry', 'fog_entry', 'hanging_photos', 'half_kg_cake'] },
+            { id: 'vashi_mega_50', name: 'Mega Party 50 Guests', duration: 3, price: 24999, baseGuests: 50, extraGuest: 300, includedAddons: ['projector_screen', 'letter_light_name', 'letter_light_digit', 'bubble_entry', 'fog_entry', 'hanging_photos', 'half_kg_cake'] }
           ],
           dinner_luxury: [
             {
@@ -2503,6 +2619,7 @@
               baseGuests: 2,
               extraGuest: 299,
               extraHour: 1000,
+              includedAddons: ['fog_entry', 'bubble_entry', 'projector_screen', 'hanging_photos', 'half_kg_cake', 'flower_bouquet', 'letter_light_name', 'letter_light_digit', 'iphone_shoot', 'candle_decor', 'rose_decor'],
               features: [
                 'Red Balloon Decor', 'Candle Light Setup', 'Rose Decor',
                 'Hanging Photos Decor (24 Pics)', 'Smoke Entry', 'Bubble Entry',
@@ -2524,6 +2641,7 @@
               extraGuest: 299,
               extraHour: 1000,
               badge: 'ROYAL OFFER',
+              includedAddons: ['fog_entry', 'bubble_entry', 'projector_screen', 'hanging_photos', 'half_kg_cake', 'flower_bouquet', 'letter_light_name', 'letter_light_digit', 'iphone_shoot', 'candle_decor', 'rose_decor'],
               features: [
                 'Room Proposal Decoration (Red Theme)', 'Fully Air Conditioned Setup',
                 'Movie Screen Setup', 'Letter Light Name', 'Letter Light Digit',
@@ -2565,7 +2683,7 @@
         { id: 'fog_entry', label: 'Fog / Smoke Entry', price: 500 },
         { id: 'bubble_entry', label: 'Bubble Entry', price: 300 },
         { id: 'projector_screen', label: 'Projector / Screen', price: 500 },
-        { id: 'telephone_booth', label: 'Telephone Booth', price: 500 },
+        { id: 'telephone_booth', label: 'Telephone Booth', price: 500, branches: ['Kurla'] },
         { id: 'hanging_photos', label: 'Hanging Photos', price: 300 },
         { id: 'half_kg_cake', label: 'Half Kg Cake', price: 450 },
         { id: 'flower_bouquet', label: 'Flower Bouquet', price: 400 },
@@ -2577,8 +2695,99 @@
         { id: 'rose_decor', label: 'Rose Decor', price: 1000 }
       ];
 
+      var ADDON_ID_ALIASES = {
+        fog_smoke: 'fog_entry',
+        screen_setup: 'projector_screen',
+        hanging_photo: 'hanging_photos',
+        cake_half_kg: 'half_kg_cake',
+        letter_name: 'letter_light_name',
+        letter_digit: 'letter_light_digit'
+      };
+
+      var ADDON_NAME_ALIASES = {
+        'fog / smoke entry': 'fog_entry',
+        'smoke entry': 'fog_entry',
+        'bubble entry': 'bubble_entry',
+        'projector / screen': 'projector_screen',
+        'movie screen': 'projector_screen',
+        'telephone booth': 'telephone_booth',
+        'hanging photos': 'hanging_photos',
+        'half kg cake': 'half_kg_cake',
+        'flower bouquet': 'flower_bouquet',
+        'letter light name': 'letter_light_name',
+        'letter light digit': 'letter_light_digit',
+        'iphone shoot': 'iphone_shoot',
+        'reel edit': 'reel_edit',
+        'reel edit (per reel)': 'reel_edit',
+        'candle decor': 'candle_decor',
+        'candle decorations': 'candle_decor',
+        'rose decor': 'rose_decor',
+        'rose decorations': 'rose_decor'
+      };
+
+      function canonicalizeAddonId(id) {
+        var s = String(id || '').trim();
+        return ADDON_ID_ALIASES[s] || s;
+      }
+
+      function isAddonAllowedForBranch(addon, branch) {
+        if (!addon) return false;
+        if (!Array.isArray(addon.branches) || !addon.branches.length) return true;
+        return addon.branches.indexOf(branch || 'Kurla') !== -1;
+      }
+
+      function findPackageMeta(branch, pkgId, pkgNameFallback) {
+        var targetId = String(pkgId || '').trim();
+        var branchesToCheck = branch && PACKAGE_MASTER_DATA[branch]
+          ? [branch].concat(BRANCHES.filter(function (b) { return b !== branch; }))
+          : BRANCHES.slice();
+
+        if (targetId) {
+          for (var bi = 0; bi < branchesToCheck.length; bi++) {
+            var bRooms = PACKAGE_MASTER_DATA[branchesToCheck[bi]] || {};
+            var rKeys = Object.keys(bRooms);
+            for (var ri = 0; ri < rKeys.length; ri++) {
+              var pList = bRooms[rKeys[ri]] || [];
+              for (var pi = 0; pi < pList.length; pi++) {
+                if (pList[pi].id === targetId) return pList[pi];
+              }
+            }
+          }
+        }
+        var nm = String(pkgNameFallback || '').toLowerCase().trim();
+        if (nm) {
+          var bData = (branch && PACKAGE_MASTER_DATA[branch]) || {};
+          var keys = Object.keys(bData);
+          for (var k = 0; k < keys.length; k++) {
+            var list = bData[keys[k]] || [];
+            for (var j = 0; j < list.length; j++) {
+              var candName = list[j].name.toLowerCase();
+              if (nm === candName || nm.indexOf(candName + ' (') === 0 || nm.indexOf(candName) === 0) {
+                return list[j];
+              }
+            }
+          }
+        }
+        return null;
+      }
+
+      function getPackageIncludedAddonIds(pkg) {
+        if (!pkg || !Array.isArray(pkg.includedAddons)) return [];
+        return pkg.includedAddons.map(canonicalizeAddonId);
+      }
+
+      function getIncludedAddonObjects(pkg) {
+        var ids = getPackageIncludedAddonIds(pkg);
+        var out = [];
+        ids.forEach(function (cid) {
+          var master = ADDON_MASTER_LIST.filter(function (a) { return a.id === cid; })[0];
+          if (master) out.push({ id: master.id, name: master.label, price: 0, included: true });
+        });
+        return out;
+      }
+
       var DEFAULT_ADDON_PRICES = ADDON_MASTER_LIST.reduce(function (acc, item) {
-        acc[item.id] = { label: item.label, price: item.price };
+        acc[item.id] = { label: item.id === 'telephone_booth' ? 'Telephone Booth (Kurla Only)' : item.label, price: item.price };
         return acc;
       }, {});
 
@@ -3141,8 +3350,9 @@
           if (typeof item === 'string') {
             var nameStr = item.trim();
             if (!nameStr) return;
+            var aliasId = ADDON_NAME_ALIASES[nameStr.toLowerCase()] || canonicalizeAddonId(nameStr);
             var match = ADDON_MASTER_LIST.filter(function (a) {
-              return a.label.toLowerCase() === nameStr.toLowerCase() || a.id === nameStr;
+              return a.id === aliasId || a.label.toLowerCase() === nameStr.toLowerCase();
             })[0];
             list.push({
               id: match ? match.id : ('addon_' + idx + '_' + nameStr.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 20)),
@@ -3152,13 +3362,17 @@
             return;
           }
           if (typeof item === 'object') {
-            var label = String(item.name || item.label || item.id || '').trim();
+            var rawId = canonicalizeAddonId(item.id || '');
+            var label = String(item.name || item.label || rawId || '').trim();
             if (!label) return;
+            var matchObj = ADDON_MASTER_LIST.filter(function (a) {
+              return (rawId && a.id === rawId) || a.id === (ADDON_NAME_ALIASES[label.toLowerCase()] || '');
+            })[0];
             var p = Number(item.price);
             if (!isFinite(p) || p < 0) p = 0;
             list.push({
-              id: String(item.id || ('custom_' + idx + '_' + label.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 20))),
-              name: label,
+              id: matchObj ? matchObj.id : String(rawId || ('custom_' + idx + '_' + label.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 20))),
+              name: matchObj ? matchObj.label : label,
               price: Math.round(p)
             });
           }
@@ -3598,10 +3812,25 @@
           c4.val.appendChild(gsEl);
 
           if (!b.isOfflineBlock) {
-            if (b.selectedAddons && b.selectedAddons.length) {
+            var rowPkg = findPackageMeta(b.branch, b.packageId, b.packageName);
+            var rowInclObjs = getIncludedAddonObjects(rowPkg);
+            var rowInclIds = rowInclObjs.map(function (x) { return x.id; });
+            var rowExtraAddons = (b.selectedAddons || []).filter(function (ad) {
+              return !(rowInclIds.indexOf(canonicalizeAddonId(ad.id)) !== -1 && Math.round(Number(ad.price) || 0) === 0);
+            });
+            if (rowInclObjs.length) {
+              var incWrap = document.createElement('div');
+              incWrap.className = 'addons-pills';
+              var incPill = document.createElement('span');
+              incPill.className = 'pill pill--addon-incl';
+              incPill.textContent = '✓ Incl (₹0): ' + rowInclObjs.map(function (x) { return x.name; }).join(', ');
+              incWrap.appendChild(incPill);
+              c4.val.appendChild(incWrap);
+            }
+            if (rowExtraAddons.length) {
               var addWrap = document.createElement('div');
               addWrap.className = 'addons-pills';
-              b.selectedAddons.forEach(function (ad) {
+              rowExtraAddons.forEach(function (ad) {
                 var aPill = document.createElement('span');
                 aPill.className = 'pill pill--addon';
                 aPill.textContent = '✨ ' + ad.name + ' (' + formatMoney(ad.price) + ')';
@@ -3610,12 +3839,12 @@
               c4.val.appendChild(addWrap);
               var adTotEl = document.createElement('div');
               adTotEl.className = 'subline';
-              adTotEl.textContent = 'Add-Ons Total: ' + formatMoney(sumAddonsPrice(b.selectedAddons) || b.addonsTotal);
+              adTotEl.textContent = 'Extra Add-Ons: ' + formatMoney(sumAddonsPrice(rowExtraAddons));
               c4.val.appendChild(adTotEl);
             } else {
               var noAdEl = document.createElement('div');
               noAdEl.className = 'subline';
-              noAdEl.textContent = 'Add-Ons: None';
+              noAdEl.textContent = 'Extra Add-Ons: None';
               c4.val.appendChild(noAdEl);
             }
           }
@@ -3728,13 +3957,24 @@
           var actions = document.createElement('div');
           actions.className = 'row-actions';
 
+          if (!b.isOfflineBlock) {
+            var billBtn = document.createElement('button');
+            billBtn.type = 'button';
+            billBtn.className = 'btn btn--bill btn--sm';
+            billBtn.textContent = '🖼️ Share Bill';
+            billBtn.addEventListener('click', function () {
+              openBillPreviewModal(b, false);
+            });
+            actions.appendChild(billBtn);
+          }
+
           if (!b.isOfflineBlock && b.whatsappNumber) {
             var waBtn = document.createElement('a');
             waBtn.className = 'btn btn--wa btn--sm';
             waBtn.href = buildWhatsAppUrl(b);
             waBtn.target = '_blank';
             waBtn.rel = 'noopener noreferrer';
-            waBtn.textContent = '📲 WhatsApp';
+            waBtn.textContent = '📲 Text Bill';
             actions.appendChild(waBtn);
           }
 
@@ -4363,29 +4603,44 @@
 
       function renderQuickBookAddons() {
         var grid = $('qbAddonsGrid');
-        var prevChecked = {};
+        var branch = $('qbBranch').value || 'Kurla';
+        var pkg = getSelectedQuickBookPackage();
+        var includedIds = getPackageIncludedAddonIds(pkg);
+
+        var prevExtraChecked = {};
         grid.querySelectorAll('input[type="checkbox"]:checked').forEach(function (cb) {
-          prevChecked[cb.value] = true;
+          if (cb.getAttribute('data-included') !== '1' && !cb.disabled) {
+            prevExtraChecked[cb.value] = true;
+          }
         });
         grid.innerHTML = '';
 
         ADDON_MASTER_LIST.forEach(function (addon) {
+          if (!isAddonAllowedForBranch(addon, branch)) return;
+
+          var isIncluded = includedIds.indexOf(addon.id) !== -1;
+          var isChecked = isIncluded || Boolean(prevExtraChecked[addon.id]);
           var livePrice = getLiveAddonPrice(addon);
+
           var lbl = document.createElement('label');
-          lbl.className = 'addon-check' + (prevChecked[addon.id] ? ' is-checked' : '');
+          lbl.className = 'addon-check' + (isIncluded ? ' is-included' : (isChecked ? ' is-checked' : ''));
 
           var left = document.createElement('span');
           left.className = 'addon-check-left';
           var cb = document.createElement('input');
           cb.type = 'checkbox';
           cb.value = addon.id;
-          cb.checked = Boolean(prevChecked[addon.id]);
+          cb.checked = isChecked;
+          cb.disabled = isIncluded;
+          cb.setAttribute('data-included', isIncluded ? '1' : '0');
           cb.setAttribute('data-addon-label', addon.label);
-          cb.setAttribute('data-addon-price', String(livePrice));
-          cb.addEventListener('change', function () {
-            lbl.classList.toggle('is-checked', cb.checked);
-            recalculateQuickBookPricing();
-          });
+          cb.setAttribute('data-addon-price', String(isIncluded ? 0 : livePrice));
+          if (!isIncluded) {
+            cb.addEventListener('change', function () {
+              lbl.classList.toggle('is-checked', cb.checked);
+              recalculateQuickBookPricing();
+            });
+          }
 
           var nameSpan = document.createElement('span');
           nameSpan.className = 'addon-check-name';
@@ -4396,7 +4651,7 @@
 
           var priceSpan = document.createElement('span');
           priceSpan.className = 'addon-check-price';
-          priceSpan.textContent = formatMoney(livePrice);
+          priceSpan.textContent = isIncluded ? 'Included ✓ (₹0)' : formatMoney(livePrice);
 
           lbl.appendChild(left);
           lbl.appendChild(priceSpan);
@@ -4407,6 +4662,7 @@
       function getSelectedQuickBookAddons() {
         var selected = [];
         $('qbAddonsGrid').querySelectorAll('input[type="checkbox"]:checked').forEach(function (cb) {
+          if (cb.disabled || cb.getAttribute('data-included') === '1') return;
           selected.push({
             id: cb.value,
             name: cb.getAttribute('data-addon-label') || cb.value,
@@ -4425,7 +4681,9 @@
         if (resetPersonsToBase || Number($('qbPersons').value) < pkg.baseGuests) {
           $('qbPersons').value = String(pkg.baseGuests);
         }
-        $('qbPackageHint').textContent = 'Base: ' + pkg.baseGuests + ' guests included • Extra guest: ' + formatMoney(pkg.extraGuest) + '/person';
+        var inclCount = getIncludedAddonObjects(pkg).length;
+        $('qbPackageHint').textContent = 'Base: ' + pkg.baseGuests + ' guests included • Extra guest: ' + formatMoney(pkg.extraGuest) + '/person' + (inclCount ? (' • ' + inclCount + ' add-on(s) FREE inside package') : '');
+        renderQuickBookAddons();
         recalculateQuickBookPricing();
       }
 
@@ -4454,17 +4712,36 @@
         $('qbOverrideBadge').hidden = !state.qbManualTotalOverride;
         $('qbRestoreAutoBtn').hidden = !state.qbManualTotalOverride;
 
+        var includedObjs = getIncludedAddonObjects(pkg);
         var qbSummaryBox = $('qbAddonsSelectedSummary');
         if (qbSummaryBox) {
           qbSummaryBox.innerHTML = '';
+          if (includedObjs.length) {
+            var incRow = document.createElement('div');
+            incRow.style.marginBottom = '6px';
+            var incLbl = document.createElement('span');
+            incLbl.textContent = 'Included in Package (₹0): ';
+            incRow.appendChild(incLbl);
+            var incChips = document.createElement('div');
+            incChips.className = 'addon-summary-chips';
+            includedObjs.forEach(function (a) {
+              var ich = document.createElement('span');
+              ich.className = 'addon-chip addon-chip--included';
+              ich.textContent = '✓ ' + a.name + ' (₹0)';
+              incChips.appendChild(ich);
+            });
+            incRow.appendChild(incChips);
+            qbSummaryBox.appendChild(incRow);
+          }
+          var exRow = document.createElement('div');
           var qbLbl = document.createElement('span');
           qbLbl.textContent = selectedAddons.length
-            ? ('Selected Add-Ons (' + selectedAddons.length + '): ')
-            : 'Selected Add-Ons: ';
-          qbSummaryBox.appendChild(qbLbl);
+            ? ('Extra Paid Add-Ons (' + selectedAddons.length + '): ')
+            : 'Extra Paid Add-Ons: ';
+          exRow.appendChild(qbLbl);
           var qbTot = document.createElement('strong');
           qbTot.textContent = selectedAddons.length ? formatMoney(addonsTotal) : 'None';
-          qbSummaryBox.appendChild(qbTot);
+          exRow.appendChild(qbTot);
           if (selectedAddons.length) {
             var qbChips = document.createElement('div');
             qbChips.className = 'addon-summary-chips';
@@ -4474,8 +4751,9 @@
               ch.textContent = a.name + ' (' + formatMoney(a.price) + ')';
               qbChips.appendChild(ch);
             });
-            qbSummaryBox.appendChild(qbChips);
+            exRow.appendChild(qbChips);
           }
+          qbSummaryBox.appendChild(exRow);
         }
 
         var parts = ['Package: ' + formatMoney(packagePrice)];
@@ -4489,6 +4767,7 @@
           packagePrice: packagePrice,
           extraGuests: extraGuests,
           extraGuestCharges: extraGuestCharges,
+          includedAddons: includedObjs,
           selectedAddons: selectedAddons,
           addonsTotal: addonsTotal,
           autoTotal: autoTotal,
@@ -4501,12 +4780,13 @@
       function refreshQuickBookLivePrices() {
         var prevPkgId = $('qbPackageSelect').value;
         populateQuickBookPackages(prevPkgId);
-        renderQuickBookAddons();
-        recalculateQuickBookPricing();
       }
+
+      var lastQuickBookedRecord = null;
 
       function openQuickBookModal(prefillBranch, prefillDate, prefillHour, prefillRoom) {
         $('quickBookForm').reset();
+        lastQuickBookedRecord = null;
         state.qbManualTotalOverride = false;
         $('qbBranch').value = prefillBranch || state.slotBranch || 'Kurla';
         syncQuickBookRoomOptions(normalizeRoomType(prefillRoom) || normalizeRoomType(state.slotRoom) || 'couples');
@@ -4517,9 +4797,10 @@
         $('qbAdvance').value = '750';
         $('qbNote').hidden = true;
         $('qbWhatsappBtn').hidden = true;
+        $('qbSaveBillBtn').textContent = '🖼️ Save as Bill (PNG)';
         $('qbSubmitBtn').disabled = false;
+        $('qbSubmitBtn').textContent = '✓ Confirm & Book Slot';
 
-        renderQuickBookAddons();
         populateQuickBookPackages(null);
         $('quickBookModal').hidden = false;
       }
@@ -4551,8 +4832,79 @@
         openQuickBookModal(state.branchFilter === 'Vashi' ? 'Vashi' : 'Kurla', state.slotDate || getKolkataTodayISO(), 18);
       });
 
+      // Prevent accidental booking on mobile keyboard "Done / Enter" press
+      $('quickBookForm').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && e.target && e.target.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+        }
+      });
       $('quickBookForm').addEventListener('submit', function (e) {
         e.preventDefault();
+      });
+
+      function buildQuickBookEstimateObject() {
+        var branch = $('qbBranch').value || 'Kurla';
+        var roomType = $('qbRoom').value || 'couples';
+        var date = $('qbDate').value || '';
+        var startHour = Number($('qbStartHour').value);
+        var duration = Number($('qbDuration').value) || 1;
+        var rawName = $('qbName').value.trim().replace(/\s+/g, ' ');
+        var rawPhone = $('qbWhatsapp').value.trim();
+        var cleanPhone = normalizePhone10(rawPhone);
+        var persons = Math.max(1, Number($('qbPersons').value) || 2);
+        var calc = recalculateQuickBookPricing();
+        var finalTotal = Math.max(0, Math.round(Number($('qbTotal').value) || calc.autoTotal));
+        var adv = Math.max(0, Math.round(Number($('qbAdvance').value) || 0));
+        var bal = Math.max(0, finalTotal - adv);
+
+        return {
+          bookingId: '',
+          isEstimate: true,
+          branch: branch,
+          roomType: roomType,
+          roomLabel: getRoomLabel(roomType),
+          customerName: rawName, // blank stays blank — never shown as fake placeholder
+          contactNumber: cleanPhone || rawPhone,
+          whatsappNumber: cleanPhone,
+          bookingDate: date,
+          startHour: isFinite(startHour) ? startHour : 18,
+          startTime: isFinite(startHour) ? formatHour12(startHour) : '',
+          endTime: isFinite(startHour) ? formatHour12(startHour + duration) : '',
+          slot: isFinite(startHour) ? formatRange12(startHour, duration) : '',
+          durationHours: duration,
+          packageId: calc.pkg ? calc.pkg.id : '',
+          packageName: calc.pkg ? (calc.pkg.name + ' (' + duration + ' Hr' + (duration > 1 ? 's' : '') + ')') : 'Celebration Package',
+          packagePrice: calc.packagePrice,
+          totalPersons: persons,
+          extraGuests: calc.extraGuests,
+          extraGuestCharge: calc.extraGuestCharges,
+          includedAddons: calc.includedAddons || [],
+          selectedAddons: calc.selectedAddons || [],
+          addonsTotal: calc.addonsTotal,
+          totalBookingValue: finalTotal,
+          manualTotalOverride: state.qbManualTotalOverride,
+          venueAdvance: adv,
+          onlinePaymentAmount: 0,
+          balanceAtVenue: bal,
+          venuePaymentMode: 'pending',
+          venuePaymentStatus: 'pending',
+          bookingStatus: 'estimate',
+          source: $('qbBookingSource').value || 'Walk-In'
+        };
+      }
+
+      // Save as Bill (PNG) — ZERO booking, ZERO slot lock! Safe for fare inquiries.
+      $('qbSaveBillBtn').addEventListener('click', function () {
+        if (lastQuickBookedRecord) {
+          openBillPreviewModal(lastQuickBookedRecord, false);
+          return;
+        }
+        var estimate = buildQuickBookEstimateObject();
+        openBillPreviewModal(estimate, true);
+      });
+
+      // Explicit Confirm & Book Slot button — opens confirmation step first!
+      $('qbSubmitBtn').addEventListener('click', function () {
         if (state.submittingBooking || !state.db) return;
 
         var noteEl = $('qbNote');
@@ -4590,77 +4942,90 @@
         if (isNaN(startHour) || startHour < 9 || startHour > 23) return showFormErr('Start hour must be between 09:00 AM and 11:00 PM.');
         if ([1, 2, 3].indexOf(duration) === -1) return showFormErr('Duration must be 1, 2, or 3 hours.');
         if (startHour + duration > 24) return showFormErr('Selected duration exceeds 12:00 AM closing time. Choose an earlier start hour or shorter duration.');
-        if (name.length < 2) return showFormErr('Please enter the customer name.');
-        if (!whatsapp) return showFormErr('Please enter a valid 10-digit Indian WhatsApp number.');
+        if (name.length < 2) return showFormErr('Please enter the customer name (ya sirf fare batane ke liye "Save as Bill" dabao).');
+        if (!whatsapp) return showFormErr('Please enter a valid 10-digit Indian WhatsApp number (ya sirf fare batane ke liye "Save as Bill" dabao).');
         if (isNaN(persons) || persons < calc.pkg.baseGuests) return showFormErr('Total persons must be at least ' + calc.pkg.baseGuests + ' for ' + calc.pkg.name + '.');
         if (totalRaw === '' || isNaN(total) || total < 0 || !isFinite(total)) return showFormErr('Please enter a valid total amount.');
         if (advanceRaw === '' || isNaN(advance) || advance < 0 || !isFinite(advance)) return showFormErr('Please enter a valid advance amount.');
 
         var venueAdvanceCredit = Math.round(advance);
         var balanceAtVenue = Math.max(0, Math.round(total) - venueAdvanceCredit);
-        var bookingId = generateBookingId(branch);
-        var record = {
-          bookingId: bookingId,
-          branch: branch,
-          roomType: roomType,
-          roomLabel: getRoomLabel(roomType),
-          customerName: name,
-          contactNumber: whatsapp,
-          whatsappNumber: whatsapp,
-          celebrationType: bookingSource,
-          bookingDate: date,
-          date: date,
-          startHour: startHour,
-          startTime: formatHour12(startHour),
-          endTime: formatHour12(startHour + duration),
-          slot: formatRange12(startHour, duration),
-          durationHours: duration,
-          packageId: calc.pkg.id,
-          packageName: calc.pkg.name + ' (' + duration + ' Hr' + (duration > 1 ? 's' : '') + ')',
-          packagePrice: calc.packagePrice,
-          totalPersons: persons,
-          extraGuests: calc.extraGuests,
-          extraGuestCharge: calc.extraGuestCharges,
-          selectedAddons: calc.selectedAddons,
-          addonsTotal: calc.addonsTotal,
-          totalBookingValue: Math.round(total),
-          manualTotalOverride: state.qbManualTotalOverride,
-          venueAdvance: venueAdvanceCredit,
-          onlinePaymentAmount: 0,
-          balanceAtVenue: balanceAtVenue,
-          venuePaymentMode: 'pending',
-          venuePaymentStatus: 'pending',
-          bookingStatus: 'confirmed',
-          status: 'confirmed',
-          bookingSource: bookingSource,
-          source: bookingSource,
-          createdAt: new Date().toISOString()
-        };
+        var slotLabel = formatRange12(startHour, duration);
+        var summaryMsg = 'Book ' + name + ' (+91 ' + whatsapp + ') at ' + branch + ' (' + getRoomLabel(roomType) + ') on ' + formatPrettyDate(date) + ', ' + slotLabel + '?\n' +
+          'Total: ' + formatMoney(total) + ' • Advance: ' + formatMoney(venueAdvanceCredit) + ' • Balance at Venue: ' + formatMoney(balanceAtVenue) + '.\n' +
+          'Confirm karne ke baad hi slot Firebase par lock hoga.';
 
-        state.submittingBooking = true;
-        $('qbSubmitBtn').disabled = true;
-        $('qbSubmitBtn').textContent = 'Locking Slots…';
-        noteEl.className = 'modal-note';
-        noteEl.textContent = 'Checking slot availability and committing to Firebase…';
-        noteEl.hidden = false;
+        openConfirmModal('Confirm Booking & Lock Slot?', summaryMsg, '✓ Confirm & Lock Slot', function () {
+          if (state.submittingBooking || !state.db) return;
+          $('confirmModal').hidden = true;
 
-        commitAtomicBooking(record).then(function () {
-          syncToSheet(Object.assign({ action: 'create' }, record));
-          noteEl.className = 'modal-note is-ok';
-          noteEl.textContent = 'Confirmed! Booking ID: ' + bookingId + ' (' + bookingSource + '). All ' + duration + ' hour(s) are now locked on the customer website.';
-          var waBtn = $('qbWhatsappBtn');
-          waBtn.href = buildWhatsAppUrl(record);
-          waBtn.hidden = false;
-          showToast('Booking ' + bookingId + ' confirmed for ' + name + '.', 'ok');
-        }).catch(function (err) {
-          var msg = err && err.code === 'SLOT_CONFLICT'
-            ? 'Booking Conflict! One or more selected hours are already booked or temporarily held. Please choose another available time.'
-            : 'Failed to save booking: ' + (err && err.message ? err.message : 'Database error');
-          showFormErr(msg);
-          $('qbSubmitBtn').disabled = false;
-        }).then(function () {
-          state.submittingBooking = false;
-          $('qbSubmitBtn').textContent = 'Confirm & Lock Slots';
+          var bookingId = generateBookingId(branch);
+          var record = {
+            bookingId: bookingId,
+            branch: branch,
+            roomType: roomType,
+            roomLabel: getRoomLabel(roomType),
+            customerName: name,
+            contactNumber: whatsapp,
+            whatsappNumber: whatsapp,
+            celebrationType: bookingSource,
+            bookingDate: date,
+            date: date,
+            startHour: startHour,
+            startTime: formatHour12(startHour),
+            endTime: formatHour12(startHour + duration),
+            slot: slotLabel,
+            durationHours: duration,
+            packageId: calc.pkg.id,
+            packageName: calc.pkg.name + ' (' + duration + ' Hr' + (duration > 1 ? 's' : '') + ')',
+            packagePrice: calc.packagePrice,
+            totalPersons: persons,
+            extraGuests: calc.extraGuests,
+            extraGuestCharge: calc.extraGuestCharges,
+            selectedAddons: calc.selectedAddons,
+            addonsTotal: calc.addonsTotal,
+            totalBookingValue: Math.round(total),
+            manualTotalOverride: state.qbManualTotalOverride,
+            venueAdvance: venueAdvanceCredit,
+            onlinePaymentAmount: 0,
+            balanceAtVenue: balanceAtVenue,
+            venuePaymentMode: 'pending',
+            venuePaymentStatus: 'pending',
+            bookingStatus: 'confirmed',
+            status: 'confirmed',
+            bookingSource: bookingSource,
+            source: bookingSource,
+            createdAt: new Date().toISOString()
+          };
+
+          state.submittingBooking = true;
+          $('qbSubmitBtn').disabled = true;
+          $('qbSubmitBtn').textContent = 'Locking Slots…';
+          noteEl.className = 'modal-note';
+          noteEl.textContent = 'Checking slot availability and committing to Firebase…';
+          noteEl.hidden = false;
+
+          commitAtomicBooking(record).then(function () {
+            lastQuickBookedRecord = record;
+            syncToSheet(Object.assign({ action: 'create' }, record));
+            noteEl.className = 'modal-note is-ok';
+            noteEl.textContent = 'Confirmed! Booking ID: ' + bookingId + ' (' + bookingSource + '). All ' + duration + ' hour(s) are now locked on the customer website.';
+            var waBtn = $('qbWhatsappBtn');
+            waBtn.href = buildWhatsAppUrl(record);
+            waBtn.hidden = false;
+            $('qbSaveBillBtn').textContent = '🖼️ Share Confirmed Bill (PNG)';
+            $('qbSubmitBtn').textContent = 'Booked ✓';
+            showToast('Booking ' + bookingId + ' confirmed for ' + name + '.', 'ok');
+          }).catch(function (err) {
+            var msg = err && err.code === 'SLOT_CONFLICT'
+              ? 'Booking Conflict! One or more selected hours are already booked or temporarily held. Please choose another available time.'
+              : 'Failed to save booking: ' + (err && err.message ? err.message : 'Database error');
+            showFormErr(msg);
+            $('qbSubmitBtn').disabled = false;
+            $('qbSubmitBtn').textContent = '✓ Confirm & Book Slot';
+          }).then(function () {
+            state.submittingBooking = false;
+          });
         });
       });
 
@@ -4791,13 +5156,24 @@
           cBtn.addEventListener('click', function () { modal.hidden = true; });
           actions.appendChild(cBtn);
 
+          if (linkedBooking && !linkedBooking.isOfflineBlock) {
+            var slotBillBtn = document.createElement('button');
+            slotBillBtn.type = 'button';
+            slotBillBtn.className = 'btn btn--bill';
+            slotBillBtn.textContent = '🖼️ Share Bill (PNG)';
+            slotBillBtn.addEventListener('click', function () {
+              openBillPreviewModal(linkedBooking, false);
+            });
+            actions.appendChild(slotBillBtn);
+          }
+
           if (linkedBooking && !linkedBooking.isOfflineBlock && linkedBooking.whatsappNumber) {
             var wa = document.createElement('a');
             wa.className = 'btn btn--wa';
             wa.href = buildWhatsAppUrl(linkedBooking);
             wa.target = '_blank';
             wa.rel = 'noopener noreferrer';
-            wa.textContent = '📲 Send WhatsApp';
+            wa.textContent = '📲 Text Bill';
             actions.appendChild(wa);
           }
 
@@ -5062,6 +5438,16 @@
         roomSel.value = target;
       }
 
+      function getEditPackageMeta() {
+        if (!currentEditSnapshot) return null;
+        if (currentEditSnapshot.pkg) return currentEditSnapshot.pkg;
+        return findPackageMeta(
+          currentEditSnapshot.branch,
+          currentEditSnapshot.packageId,
+          currentEditSnapshot.raw && currentEditSnapshot.raw.packageName
+        );
+      }
+
       function getEditOrigAddonsTotal(origSnap) {
         var listSum = sumAddonsPrice(origSnap.selectedAddons);
         if (origSnap.selectedAddons && origSnap.selectedAddons.length) return listSum;
@@ -5148,51 +5534,65 @@
         if (!grid || !currentEditSnapshot) return;
         grid.innerHTML = '';
 
+        var activeBranch = $('etBranch').value || currentEditSnapshot.branch || 'Kurla';
+        var editPkg = getEditPackageMeta();
+        var includedIds = getPackageIncludedAddonIds(editPkg);
+
         var masterIds = Object.create(null);
         var origAddonPriceMap = Object.create(null);
         (currentEditSnapshot.selectedAddons || []).forEach(function (a) {
-          origAddonPriceMap[a.id] = Math.max(0, Math.round(Number(a.price) || 0));
+          origAddonPriceMap[canonicalizeAddonId(a.id)] = Math.max(0, Math.round(Number(a.price) || 0));
         });
 
         ADDON_MASTER_LIST.forEach(function (addon) {
-          masterIds[addon.id] = true;
+          var isAllowed = isAddonAllowedForBranch(addon, activeBranch);
+          var isIncluded = includedIds.indexOf(addon.id) !== -1;
+
+          // Hide branch-restricted add-on (e.g. Telephone Booth on Vashi) unless already saved on legacy booking
           var draftIdx = findAddonInDraft(addon.id);
-          var isChecked = draftIdx !== -1;
-          var itemPrice = isChecked
-            ? currentEditAddonsDraft[draftIdx].price
-            : (origAddonPriceMap[addon.id] !== undefined ? origAddonPriceMap[addon.id] : getLiveAddonPrice(addon));
+          if (!isAllowed && !isIncluded && draftIdx === -1) return;
+
+          masterIds[addon.id] = true;
+          var isChecked = isIncluded || draftIdx !== -1;
+          var itemPrice = isIncluded
+            ? 0
+            : (draftIdx !== -1
+              ? currentEditAddonsDraft[draftIdx].price
+              : (origAddonPriceMap[addon.id] !== undefined ? origAddonPriceMap[addon.id] : getLiveAddonPrice(addon)));
 
           var lbl = document.createElement('label');
-          lbl.className = 'addon-check' + (isChecked ? ' is-checked' : '');
+          lbl.className = 'addon-check' + (isIncluded ? ' is-included' : (isChecked ? ' is-checked' : ''));
 
           var left = document.createElement('span');
           left.className = 'addon-check-left';
           var cb = document.createElement('input');
           cb.type = 'checkbox';
           cb.checked = isChecked;
-          cb.disabled = isSavingEdit;
-          cb.addEventListener('change', function () {
-            markEditDirty();
-            var idx = findAddonInDraft(addon.id);
-            if (cb.checked && idx === -1) {
-              currentEditAddonsDraft.push({ id: addon.id, name: addon.label, price: itemPrice });
-            } else if (!cb.checked && idx !== -1) {
-              currentEditAddonsDraft.splice(idx, 1);
-            }
-            lbl.classList.toggle('is-checked', cb.checked);
-            evaluateEditModalState();
-          });
+          cb.disabled = isIncluded || isSavingEdit;
+          if (!isIncluded) {
+            cb.addEventListener('change', function () {
+              markEditDirty();
+              var idx = findAddonInDraft(addon.id);
+              if (cb.checked && idx === -1) {
+                currentEditAddonsDraft.push({ id: addon.id, name: addon.label, price: itemPrice });
+              } else if (!cb.checked && idx !== -1) {
+                currentEditAddonsDraft.splice(idx, 1);
+              }
+              lbl.classList.toggle('is-checked', cb.checked);
+              evaluateEditModalState();
+            });
+          }
 
           var nameSpan = document.createElement('span');
           nameSpan.className = 'addon-check-name';
-          nameSpan.textContent = addon.label;
+          nameSpan.textContent = addon.label + (!isAllowed ? ' (Legacy)' : '');
 
           left.appendChild(cb);
           left.appendChild(nameSpan);
 
           var priceSpan = document.createElement('span');
           priceSpan.className = 'addon-check-price';
-          priceSpan.textContent = formatMoney(itemPrice);
+          priceSpan.textContent = isIncluded ? 'Included ✓ (₹0)' : formatMoney(itemPrice);
 
           lbl.appendChild(left);
           lbl.appendChild(priceSpan);
@@ -5242,15 +5642,37 @@
         var box = $('etAddonsSelectedSummary');
         if (!box) return;
         box.innerHTML = '';
+
+        var editPkg = getEditPackageMeta();
+        var inclObjs = getIncludedAddonObjects(editPkg);
+        if (inclObjs.length) {
+          var incRow = document.createElement('div');
+          incRow.style.marginBottom = '6px';
+          var incLbl = document.createElement('span');
+          incLbl.textContent = 'Included in Package (₹0): ';
+          incRow.appendChild(incLbl);
+          var incChips = document.createElement('div');
+          incChips.className = 'addon-summary-chips';
+          inclObjs.forEach(function (a) {
+            var ich = document.createElement('span');
+            ich.className = 'addon-chip addon-chip--included';
+            ich.textContent = '✓ ' + a.name + ' (₹0)';
+            incChips.appendChild(ich);
+          });
+          incRow.appendChild(incChips);
+          box.appendChild(incRow);
+        }
+
+        var exRow = document.createElement('div');
         var total = sumAddonsPrice(currentEditAddonsDraft);
         var lbl = document.createElement('span');
         lbl.textContent = currentEditAddonsDraft.length
-          ? ('Selected Add-Ons (' + currentEditAddonsDraft.length + '): ')
-          : 'Selected Add-Ons: ';
-        box.appendChild(lbl);
+          ? ('Extra Paid Add-Ons (' + currentEditAddonsDraft.length + '): ')
+          : 'Extra Paid Add-Ons: ';
+        exRow.appendChild(lbl);
         var tot = document.createElement('strong');
         tot.textContent = currentEditAddonsDraft.length ? formatMoney(total) : 'None';
-        box.appendChild(tot);
+        exRow.appendChild(tot);
 
         if (currentEditAddonsDraft.length) {
           var chips = document.createElement('div');
@@ -5275,8 +5697,9 @@
             ch.appendChild(del);
             chips.appendChild(ch);
           });
-          box.appendChild(chips);
+          exRow.appendChild(chips);
         }
+        box.appendChild(exRow);
       }
 
       function setEditFormDisabled(disabled) {
@@ -5405,6 +5828,8 @@
         }
 
         var origAddons = normalizeAddonsList(booking.selectedAddons);
+        var editPkg = findPackageMeta(booking.branch, booking.packageId, booking.packageName);
+        var inclIds = getPackageIncludedAddonIds(editPkg);
         activeEditingBookingId = booking.bookingId;
         editSavedSinceLastChange = false;
         currentEditSnapshot = {
@@ -5413,6 +5838,8 @@
           branch: booking.branch,
           roomType: normalizeRoomType(booking.roomType),
           legacyRoomType: booking.legacyRoomType || '',
+          packageId: booking.packageId || (editPkg ? editPkg.id : ''),
+          pkg: editPkg,
           bookingDate: booking.bookingDate,
           startHour: booking.startHour,
           durationHours: booking.durationHours,
@@ -5423,7 +5850,10 @@
           updatedAt: booking.updatedAt || '',
           raw: Object.assign({}, booking)
         };
-        currentEditAddonsDraft = origAddons.map(function (a) { return Object.assign({}, a); });
+        // Keep draft strictly to extra (non-included) add-ons so included items are never double-charged
+        currentEditAddonsDraft = origAddons
+          .filter(function (a) { return inclIds.indexOf(canonicalizeAddonId(a.id)) === -1; })
+          .map(function (a) { return Object.assign({}, a); });
 
         renderEditCurrentSummary(booking);
         $('etBranch').value = booking.branch;
@@ -5461,6 +5891,7 @@
       $('etBranch').addEventListener('change', function () {
         markEditDirty();
         syncEditRoomOptions(null);
+        renderEditAddonsEditor();
         evaluateEditModalState();
       });
 
@@ -5497,6 +5928,38 @@
 
       $('etCloseBtn').addEventListener('click', closeEditTimeModal);
       $('etHeaderCloseBtn').addEventListener('click', closeEditTimeModal);
+
+      $('etBillBtn').addEventListener('click', function () {
+        if (!currentEditSnapshot) return;
+        var br = $('etBranch').value || currentEditSnapshot.branch;
+        var rm = $('etRoom').value || currentEditSnapshot.roomType;
+        var dt = $('etDate').value || currentEditSnapshot.bookingDate;
+        var sh = Number($('etStartHour').value);
+        var dur = Number($('etDuration').value) || currentEditSnapshot.durationHours;
+        var exRaw = $('etExtraCharge').value.trim();
+        var exRate = exRaw === '' ? 0 : Number(exRaw);
+        var bill = calculateRevisedBill(currentEditSnapshot, dur, exRate, currentEditAddonsDraft);
+        var previewObj = Object.assign({}, currentEditSnapshot.raw, {
+          branch: br,
+          roomType: rm,
+          roomLabel: getRoomLabel(rm),
+          bookingDate: dt,
+          startHour: sh,
+          startTime: formatHour12(sh),
+          endTime: formatHour12(sh + dur),
+          slot: formatRange12(sh, dur),
+          durationHours: dur,
+          packageId: currentEditSnapshot.packageId,
+          includedAddons: getIncludedAddonObjects(getEditPackageMeta()),
+          selectedAddons: bill.selectedAddons,
+          addonsTotal: bill.newAddonsTotal,
+          additionalHoursCharge: (Number(currentEditSnapshot.raw && currentEditSnapshot.raw.additionalHoursCharge) || 0) + bill.extraAmount,
+          totalBookingValue: bill.updatedTotal,
+          venueAdvance: currentEditSnapshot.venueAdvance,
+          balanceAtVenue: bill.updatedBalance
+        });
+        openBillPreviewModal(previewObj, false);
+      });
 
       function syncRateChipSelection(valStr) {
         var normalized = valStr === '' ? '0' : String(valStr);
@@ -5765,6 +6228,8 @@
               branch: updatedBooking.branch,
               roomType: normalizeRoomType(updatedBooking.roomType),
               legacyRoomType: '',
+              packageId: currentEditSnapshot.packageId,
+              pkg: currentEditSnapshot.pkg,
               bookingDate: updatedBooking.bookingDate,
               startHour: updatedBooking.startHour,
               durationHours: updatedBooking.durationHours,
@@ -6821,6 +7286,691 @@
           });
         });
       }
+
+      /* =====================================================================
+         19B. BLINK EVENTS LOGO BILL / ESTIMATE PNG GENERATOR & SHARE ENGINE
+         ===================================================================== */
+      var activeBillState = {
+        blob: null,
+        dataUrl: '',
+        fileName: 'BLINK-EVENTS-Bill.png',
+        record: null,
+        isEstimate: false
+      };
+
+      function sanitizeFileSlug(str) {
+        return String(str || '').trim().replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
+      }
+
+      function drawRoundedRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function drawVectorCrestOnBill(ctx, cx, cy, r) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = '#060608';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#D4AF37';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, r - 5, 0, Math.PI * 2);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = '#F5D98B';
+        ctx.stroke();
+
+        ctx.fillStyle = '#E89BAE';
+        ctx.beginPath();
+        ctx.ellipse(cx - r * 0.54, cy - r * 0.50, Math.max(5, r * 0.16), Math.max(3, r * 0.08), -0.7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(cx + r * 0.54, cy + r * 0.50, Math.max(5, r * 0.16), Math.max(3, r * 0.08), -0.7, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#F5D98B';
+        ctx.font = '700 ' + Math.round(r * 0.56) + 'px Georgia, serif';
+        ctx.fillText('Be', cx, cy + Math.round(r * 0.1));
+
+        ctx.fillStyle = '#E89BAE';
+        ctx.font = 'italic 600 ' + Math.round(r * 0.22) + 'px Georgia, serif';
+        ctx.fillText('Blink Events', cx, cy + Math.round(r * 0.42));
+        ctx.restore();
+      }
+
+      function loadBillLogoImage() {
+        return new Promise(function (resolve) {
+          if (window.location.protocol === 'about:' || window.location.protocol === 'file:') {
+            resolve(null);
+            return;
+          }
+          var img = new Image();
+          var done = false;
+          var t = setTimeout(function () {
+            if (!done) { done = true; resolve(null); }
+          }, 1500);
+          img.onload = function () {
+            if (done) return;
+            done = true;
+            clearTimeout(t);
+            resolve(img.naturalWidth > 0 ? img : null);
+          };
+          img.onerror = function () {
+            if (done) return;
+            done = true;
+            clearTimeout(t);
+            resolve(null);
+          };
+          img.src = 'logo.png';
+        });
+      }
+
+      function wrapBillTextLines(ctx, text, maxWidth) {
+        var words = String(text || '').split(/\s+/).filter(Boolean);
+        if (!words.length) return [];
+        var lines = [];
+        var cur = '';
+        for (var i = 0; i < words.length; i++) {
+          var test = cur ? (cur + ' ' + words[i]) : words[i];
+          if (ctx.measureText(test).width > maxWidth && cur) {
+            lines.push(cur);
+            cur = words[i];
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      }
+
+      function buildBillEstimateTextMessage(b, isEstimate) {
+        var cfg = getBranchContact(b.branch);
+        var pkgMeta = findPackageMeta(b.branch, b.packageId, b.packageName);
+        var inclObjs = (Array.isArray(b.includedAddons) && b.includedAddons.length)
+          ? b.includedAddons
+          : getIncludedAddonObjects(pkgMeta);
+        var inclIds = inclObjs.map(function (x) { return canonicalizeAddonId(x.id); });
+        var extraAddons = normalizeAddonsList(b.selectedAddons).filter(function (ad) {
+          return !(inclIds.indexOf(canonicalizeAddonId(ad.id)) !== -1 && Math.round(Number(ad.price) || 0) === 0);
+        });
+        var total = Math.max(0, Math.round(Number(b.totalBookingValue) || 0));
+        var adv = Math.max(0, Math.round(Number(b.venueAdvance) || 0));
+        var bal = Math.max(0, Number(b.balanceAtVenue !== undefined ? b.balanceAtVenue : (total - adv)));
+        var heading = isEstimate ? '✨ *BLINK EVENTS — PRICE ESTIMATE* ✨' : '✨ *BLINK EVENTS — BOOKING BILL* ✨';
+        var lines = [heading, ''];
+        if (!isEstimate && b.bookingId) lines.push('🆔 *Booking ID:* ' + b.bookingId);
+        if (b.customerName) lines.push('👤 *Guest:* ' + b.customerName);
+        lines.push('📍 *Branch:* ' + cfg.branch + (b.roomLabel ? ' (' + b.roomLabel + ')' : ''));
+        if (b.bookingDate) lines.push('📅 *Date:* ' + formatPrettyDate(b.bookingDate));
+        if (b.slot) lines.push('⏰ *Time:* ' + b.slot + (b.durationHours ? ' (' + b.durationHours + ' Hr' + (b.durationHours > 1 ? 's' : '') + ')' : ''));
+        lines.push('🎁 *Package:* ' + (b.packageName || 'Celebration Package'));
+        if (b.totalPersons) lines.push('👥 *Guests:* ' + b.totalPersons);
+        if (inclObjs.length) lines.push('✅ *Included (₹0):* ' + inclObjs.map(function (x) { return x.name; }).join(', '));
+        if (extraAddons.length) lines.push('✨ *Extra Add-Ons:* ' + formatAddonsSummaryText(extraAddons));
+        lines.push('');
+        lines.push('💰 *Total Bill:* ' + formatMoney(total));
+        lines.push((isEstimate ? '💳 *Booking Advance:* ' : '✅ *Advance Paid:* ') + formatMoney(adv));
+        lines.push('🏦 *Balance at Venue:* ' + (b.venuePaymentStatus === 'completed' ? 'PAID (' + String(b.venuePaymentMode || 'ONLINE').toUpperCase() + ')' : formatMoney(bal)));
+        lines.push('');
+        lines.push('📞 ' + cfg.phone + ' • ' + cfg.instagram);
+        lines.push('🌐 theblinkevent.in');
+        return lines.join('\n');
+      }
+
+      function buildBillDataModel(b, isEstimate) {
+        var cfg = getBranchContact(b.branch);
+        var pkgMeta = findPackageMeta(b.branch, b.packageId, b.packageName);
+        var inclObjs = (Array.isArray(b.includedAddons) && b.includedAddons.length)
+          ? b.includedAddons
+          : getIncludedAddonObjects(pkgMeta);
+        var inclIds = inclObjs.map(function (x) { return canonicalizeAddonId(x.id); });
+        var extraAddons = normalizeAddonsList(b.selectedAddons).filter(function (ad) {
+          return !(inclIds.indexOf(canonicalizeAddonId(ad.id)) !== -1 && Math.round(Number(ad.price) || 0) === 0);
+        });
+
+        var totalVal = Math.max(0, Math.round(Number(b.totalBookingValue) || 0));
+        var adv = Math.max(0, Math.round(Number(b.venueAdvance) || 0));
+        var bal = Math.max(0, Math.round(Number(b.balanceAtVenue !== undefined ? b.balanceAtVenue : (totalVal - adv))));
+        var pkgPrice = Math.max(0, Math.round(Number(b.packagePrice) || 0));
+        var extraGuestCharge = Math.max(0, Math.round(Number(b.extraGuestCharge) || 0));
+        var extCharge = Math.max(0, Math.round(Number(b.additionalHoursCharge) || 0));
+        var extraAddonsSum = sumAddonsPrice(extraAddons);
+
+        var itemizedLines = [];
+        if (pkgPrice > 0) {
+          itemizedLines.push({ label: (b.packageName || 'Celebration Package'), value: formatMoney(pkgPrice), color: '#FFFFFF' });
+        }
+        if (extraGuestCharge > 0) {
+          itemizedLines.push({ label: 'Extra Guests (' + (Number(b.extraGuests) || '+') + ')', value: formatMoney(extraGuestCharge), color: '#FFFFFF' });
+        }
+        if (extCharge > 0) {
+          itemizedLines.push({ label: 'Extra Time / Extension', value: formatMoney(extCharge), color: '#FFFFFF' });
+        }
+        extraAddons.forEach(function (a) {
+          itemizedLines.push({ label: '+ ' + a.name, value: formatMoney(a.price), color: '#F5D98B' });
+        });
+        var knownSum = pkgPrice + extraGuestCharge + extCharge + extraAddonsSum;
+        if (pkgPrice > 0 && knownSum !== totalVal) {
+          var diff = totalVal - knownSum;
+          itemizedLines.push({
+            label: diff < 0 ? 'Discount / Offer Adjusted' : 'Additional Charges / Adjustment',
+            value: (diff < 0 ? '- ' : '+ ') + formatMoney(Math.abs(diff)),
+            color: diff < 0 ? '#34D399' : '#FBBF24'
+          });
+        }
+
+        // Info rows (smart omission when optional name/phone/id are blank!)
+        var infoRows = [];
+        if (!isEstimate && b.bookingId) infoRows.push(['Booking ID', b.bookingId]);
+        if (b.customerName && String(b.customerName).trim()) infoRows.push(['Guest Name', String(b.customerName).trim()]);
+        var phClean = normalizePhone10(b.whatsappNumber || b.contactNumber);
+        if (phClean) infoRows.push(['Phone / WA', '+91 ' + phClean]);
+        else if (b.contactNumber && String(b.contactNumber).trim()) infoRows.push(['Phone / WA', String(b.contactNumber).trim()]);
+        infoRows.push(['Branch', cfg.branch + (b.roomLabel ? ' • ' + b.roomLabel : '')]);
+        if (b.bookingDate) infoRows.push(['Date', formatPrettyDate(b.bookingDate)]);
+        if (b.slot) infoRows.push(['Program Time', b.slot + (b.durationHours ? ' (' + b.durationHours + ' Hr' + (b.durationHours > 1 ? 's' : '') + ')' : '')]);
+        if (b.totalPersons) infoRows.push(['Total Guests', String(b.totalPersons)]);
+
+        var isCancelled = b.bookingStatus === 'cancelled';
+        var isPaid = !isEstimate && !isCancelled && (b.venuePaymentStatus === 'completed' || bal === 0);
+        var badgeText = isEstimate ? 'PRICE ESTIMATE' : (isCancelled ? 'CANCELLED' : (isPaid ? 'FULLY PAID' : 'CONFIRMED BILL'));
+        var badgeBg = isEstimate ? '#E89BAE' : (isCancelled ? '#F87171' : (isPaid ? '#34D399' : '#D4AF37'));
+
+        return {
+          cfg: cfg,
+          isEstimate: isEstimate,
+          badgeText: badgeText,
+          badgeBg: badgeBg,
+          infoRows: infoRows,
+          inclObjs: inclObjs,
+          itemizedLines: itemizedLines,
+          totalVal: totalVal,
+          adv: adv,
+          bal: bal,
+          isPaid: isPaid,
+          payModeLabel: b.venuePaymentStatus === 'completed'
+            ? String(b.venuePaymentMode || 'ONLINE').toUpperCase()
+            : '',
+          onlinePaidAmount: Number(b.onlinePaymentAmount) || 0,
+          source: b.source || ''
+        };
+      }
+
+      function renderBillToCanvas(model, logoImg) {
+        var W = 1080;
+        var padX = 56;
+        var innerW = W - (padX * 2);
+        var measureCanvas = document.createElement('canvas');
+        var mCtx = measureCanvas.getContext('2d');
+
+        mCtx.font = '500 22px system-ui, Arial, sans-serif';
+        var inclText = model.inclObjs.length
+          ? model.inclObjs.map(function (x) { return '✓ ' + x.name; }).join('   •   ')
+          : '';
+        var inclLines = inclText ? wrapBillTextLines(mCtx, inclText, innerW - 90) : [];
+
+        mCtx.font = '500 21px system-ui, Arial, sans-serif';
+        var addrLines = wrapBillTextLines(mCtx, 'Venue: ' + model.cfg.address, innerW - 40);
+
+        var infoH = 44 + (model.infoRows.length * 46) + 20;
+        var itemsH = 66 + Math.max(1, model.itemizedLines.length) * 44 + (inclLines.length ? (48 + inclLines.length * 30) : 0) + 24;
+        var payH = 228 + (model.source === 'Online' && model.onlinePaidAmount > model.adv ? 26 : 0);
+        var footerH = 62 + addrLines.length * 29 + 76;
+        var H = 64 + 168 + 26 + infoH + 22 + itemsH + 22 + payH + 24 + footerH + 46;
+
+        var cv = document.createElement('canvas');
+        cv.width = W;
+        cv.height = H;
+        var ctx = cv.getContext('2d');
+
+        // Background
+        var bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#07070A');
+        bg.addColorStop(0.55, '#121218');
+        bg.addColorStop(1, '#09090D');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Soft gold & rose glows
+        var g1 = ctx.createRadialGradient(180, 120, 20, 180, 120, 420);
+        g1.addColorStop(0, 'rgba(212, 175, 55, 0.14)');
+        g1.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, W, 500);
+
+        // Outer luxury card
+        drawRoundedRectPath(ctx, 32, 32, W - 64, H - 64, 34);
+        ctx.fillStyle = '#0F0F14';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#D4AF37';
+        ctx.stroke();
+
+        // Inner thin hairline border
+        drawRoundedRectPath(ctx, 44, 44, W - 88, H - 88, 26);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(245, 217, 139, 0.28)';
+        ctx.stroke();
+
+        var y = 78;
+        // Logo Crest
+        if (logoImg) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(padX + 54, y + 54, 52, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(logoImg, padX + 2, y + 2, 104, 104);
+          ctx.restore();
+          ctx.beginPath();
+          ctx.arc(padX + 54, y + 54, 52, 0, Math.PI * 2);
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#D4AF37';
+          ctx.stroke();
+        } else {
+          drawVectorCrestOnBill(ctx, padX + 54, y + 54, 52);
+        }
+
+        // Brand title & subtitle
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#F5D98B';
+        ctx.font = 'bold 46px Georgia, serif';
+        ctx.fillText('BLINK EVENTS', padX + 126, y + 50);
+
+        ctx.fillStyle = '#E89BAE';
+        ctx.font = '600 22px system-ui, Arial, sans-serif';
+        ctx.fillText(model.cfg.title, padX + 126, y + 84);
+
+        ctx.fillStyle = '#9CA3AF';
+        ctx.font = '500 19px system-ui, Arial, sans-serif';
+        ctx.fillText(model.isEstimate ? 'Quotation / Fair Summary (Not Booked Yet)' : 'Official Booking Invoice & Receipt', padX + 126, y + 114);
+
+        // Status pill top-right
+        ctx.font = 'bold 20px system-ui, Arial, sans-serif';
+        var bw = Math.max(198, Math.ceil(ctx.measureText(model.badgeText).width) + 46);
+        var bx = W - padX - bw;
+        drawRoundedRectPath(ctx, bx, y + 24, bw, 52, 26);
+        ctx.fillStyle = model.badgeBg;
+        ctx.fill();
+        ctx.fillStyle = '#09090D';
+        ctx.textAlign = 'center';
+        ctx.fillText(model.badgeText, bx + bw / 2, y + 57);
+        ctx.textAlign = 'left';
+
+        y += 148;
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padX, y);
+        ctx.lineTo(W - padX, y);
+        ctx.stroke();
+
+        // Info card (Smart rows — omits empty name/phone cleanly!)
+        y += 26;
+        drawRoundedRectPath(ctx, padX, y, innerW, infoH, 22);
+        ctx.fillStyle = '#15151C';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.25)';
+        ctx.stroke();
+
+        var ry = y + 50;
+        model.infoRows.forEach(function (pair) {
+          ctx.fillStyle = '#A6A196';
+          ctx.font = '600 22px system-ui, Arial, sans-serif';
+          ctx.fillText(pair[0], padX + 30, ry);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 24px system-ui, Arial, sans-serif';
+          var valStr = String(pair[1] || '');
+          var maxW = innerW - 280;
+          while (valStr.length > 4 && ctx.measureText(valStr).width > maxW) {
+            valStr = valStr.slice(0, -2) + '…';
+          }
+          ctx.textAlign = 'right';
+          ctx.fillText(valStr, W - padX - 30, ry);
+          ctx.textAlign = 'left';
+          ry += 46;
+        });
+
+        y += infoH + 22;
+
+        // Itemized Breakdown card (Package + Included ₹0 + Extra Paid Add-Ons)
+        drawRoundedRectPath(ctx, padX, y, innerW, itemsH, 22);
+        ctx.fillStyle = '#15151C';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.25)';
+        ctx.stroke();
+
+        var iy = y + 46;
+        ctx.fillStyle = '#D4AF37';
+        ctx.font = 'bold 21px system-ui, Arial, sans-serif';
+        ctx.fillText('PACKAGE & ADD-ONS BREAKDOWN', padX + 30, iy);
+        iy += 38;
+
+        if (!model.itemizedLines.length) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '500 23px system-ui, Arial, sans-serif';
+          ctx.fillText('Total Package Amount', padX + 30, iy);
+          ctx.textAlign = 'right';
+          ctx.fillText(formatMoney(model.totalVal), W - padX - 30, iy);
+          ctx.textAlign = 'left';
+          iy += 44;
+        } else {
+          model.itemizedLines.forEach(function (ln) {
+            ctx.fillStyle = '#E5E7EB';
+            ctx.font = '500 23px system-ui, Arial, sans-serif';
+            var lblTxt = ln.label;
+            var maxLblW = innerW - 220;
+            while (lblTxt.length > 4 && ctx.measureText(lblTxt).width > maxLblW) {
+              lblTxt = lblTxt.slice(0, -2) + '…';
+            }
+            ctx.fillText(lblTxt, padX + 30, iy);
+
+            ctx.fillStyle = ln.color || '#FFFFFF';
+            ctx.font = 'bold 24px system-ui, Arial, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText(ln.value, W - padX - 30, iy);
+            ctx.textAlign = 'left';
+            iy += 44;
+          });
+        }
+
+        if (inclLines.length) {
+          iy += 8;
+          drawRoundedRectPath(ctx, padX + 22, iy - 22, innerW - 44, 34 + inclLines.length * 30, 14);
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.10)';
+          ctx.fill();
+          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+          ctx.stroke();
+
+          ctx.fillStyle = '#34D399';
+          ctx.font = 'bold 19px system-ui, Arial, sans-serif';
+          ctx.fillText('INCLUDED FREE IN PACKAGE (₹0)', padX + 38, iy + 6);
+          iy += 36;
+          ctx.fillStyle = '#D1FAE5';
+          ctx.font = '500 21px system-ui, Arial, sans-serif';
+          inclLines.forEach(function (lineStr) {
+            ctx.fillText(lineStr, padX + 38, iy);
+            iy += 30;
+          });
+        }
+
+        y += itemsH + 22;
+
+        // Payment Summary card
+        drawRoundedRectPath(ctx, padX, y, innerW, payH, 24);
+        ctx.fillStyle = '#1B1814';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.65)';
+        ctx.stroke();
+
+        var py = y + 48;
+        ctx.fillStyle = '#F5D98B';
+        ctx.font = 'bold 21px system-ui, Arial, sans-serif';
+        ctx.fillText('PAYMENT SUMMARY', padX + 30, py);
+        py += 44;
+
+        ctx.fillStyle = '#E5E7EB';
+        ctx.font = '500 25px system-ui, Arial, sans-serif';
+        ctx.fillText('Total Bill Amount', padX + 30, py);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 29px system-ui, Arial, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(formatMoney(model.totalVal), W - padX - 30, py);
+        ctx.textAlign = 'left';
+        py += 44;
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '500 24px system-ui, Arial, sans-serif';
+        ctx.fillText(model.isEstimate ? 'Booking Advance (to Lock Slot)' : 'Advance Paid / Credited', padX + 30, py);
+        ctx.fillStyle = '#34D399';
+        ctx.font = 'bold 27px system-ui, Arial, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText((model.isEstimate ? '' : '- ') + formatMoney(model.adv), W - padX - 30, py);
+        ctx.textAlign = 'left';
+
+        if (model.source === 'Online' && model.onlinePaidAmount > model.adv) {
+          py += 26;
+          ctx.fillStyle = '#9CA3AF';
+          ctx.font = '500 18px system-ui, Arial, sans-serif';
+          ctx.fillText('(Online Razorpay paid ' + formatMoney(model.onlinePaidAmount) + ' incl. gateway fee)', padX + 30, py);
+        }
+
+        py += 26;
+        ctx.strokeStyle = 'rgba(245, 217, 139, 0.32)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padX + 30, py);
+        ctx.lineTo(W - padX - 30, py);
+        ctx.stroke();
+
+        py += 48;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 28px system-ui, Arial, sans-serif';
+        ctx.fillText(model.isPaid ? 'Venue Payment Status' : 'Balance Payable at Venue', padX + 30, py);
+        ctx.textAlign = 'right';
+        if (model.isPaid) {
+          ctx.fillStyle = '#34D399';
+          ctx.font = 'bold 34px system-ui, Arial, sans-serif';
+          ctx.fillText('PAID' + (model.payModeLabel ? ' (' + model.payModeLabel + ')' : ''), W - padX - 30, py);
+        } else {
+          ctx.fillStyle = '#F5D98B';
+          ctx.font = 'bold 38px system-ui, Arial, sans-serif';
+          ctx.fillText(formatMoney(model.bal), W - padX - 30, py);
+        }
+        ctx.textAlign = 'left';
+
+        y += payH + 28;
+
+        // Footer
+        ctx.fillStyle = '#9CA3AF';
+        ctx.font = '500 20px system-ui, Arial, sans-serif';
+        ctx.textAlign = 'center';
+        addrLines.forEach(function (al) {
+          ctx.fillText(al, W / 2, y);
+          y += 29;
+        });
+        y += 8;
+        ctx.fillStyle = '#D1FAE5';
+        ctx.font = '500 19px system-ui, Arial, sans-serif';
+        ctx.fillText(
+          model.isEstimate
+            ? 'Estimate only — slot not booked until advance is paid  •  Veg-only food'
+            : 'Valid Govt ID required at check-in  •  Veg-only food  •  Advance non-refundable',
+          W / 2, y
+        );
+        y += 38;
+        ctx.fillStyle = '#F5D98B';
+        ctx.font = 'bold 22px system-ui, Arial, sans-serif';
+        ctx.fillText(model.cfg.phone + '   •   ' + model.cfg.instagram + '   •   theblinkevent.in', W / 2, y);
+        ctx.textAlign = 'left';
+
+        return cv;
+      }
+
+      function canvasToPngResult(canvas) {
+        return new Promise(function (resolve, reject) {
+          try {
+            var dataUrl = canvas.toDataURL('image/png');
+            if (typeof canvas.toBlob === 'function') {
+              canvas.toBlob(function (blob) {
+                resolve({ blob: blob, dataUrl: dataUrl });
+              }, 'image/png');
+            } else {
+              resolve({ blob: null, dataUrl: dataUrl });
+            }
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function openBillPreviewModal(bookingObj, isEstimate) {
+        if (!bookingObj) return;
+        activeBillState = { blob: null, dataUrl: '', fileName: 'BLINK-EVENTS-Bill.png', record: bookingObj, isEstimate: Boolean(isEstimate) };
+
+        $('bpTitle').textContent = isEstimate ? '🖼️ Price Estimate (Not Booked)' : '🖼️ Official Booking Bill (PNG)';
+        $('bpSubtitle').textContent = isEstimate
+          ? 'Fare jaanne ke liye customer ko bhejo — slot lock nahi hua hai.'
+          : ('Booking ' + (bookingObj.bookingId || '') + ' • Logo & full timings included.');
+        $('bpSpinner').hidden = false;
+        $('bpLoadingText').hidden = false;
+        $('bpLoadingText').textContent = 'Generating BLINK EVENTS bill image…';
+        $('bpPreviewImg').hidden = true;
+        $('bpHintBar').hidden = true;
+        $('bpSavePngBtn').disabled = true;
+        $('bpShareImgBtn').disabled = true;
+
+        var waBtn = $('bpTextWaBtn');
+        var phClean = normalizePhone10(bookingObj.whatsappNumber || bookingObj.contactNumber);
+        var txtMsg = buildBillEstimateTextMessage(bookingObj, Boolean(isEstimate));
+        var cfg = getBranchContact(bookingObj.branch);
+        if (phClean) {
+          waBtn.href = 'https://wa.me/91' + phClean + '?text=' + encodeURIComponent(txtMsg);
+          waBtn.hidden = false;
+        } else if (isEstimate) {
+          waBtn.href = 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent(txtMsg);
+          waBtn.hidden = true; // hide if no customer phone entered on estimate
+        } else {
+          waBtn.hidden = true;
+        }
+
+        $('billPreviewModal').hidden = false;
+
+        var model = buildBillDataModel(bookingObj, Boolean(isEstimate));
+        var nameSlug = sanitizeFileSlug(bookingObj.customerName);
+        var dateSlug = sanitizeFileSlug(bookingObj.bookingDate || getKolkataTodayISO());
+        var prefix = isEstimate ? 'BLINK-EVENTS-Estimate' : 'BLINK-EVENTS-Bill';
+        activeBillState.fileName = [prefix, nameSlug, dateSlug].filter(Boolean).join('-') + '.png';
+
+        loadBillLogoImage().then(function (logoImg) {
+          var cv = renderBillToCanvas(model, logoImg);
+          return canvasToPngResult(cv).catch(function () {
+            // Tainted canvas fallback (e.g. file:// logo load) -> redraw with crisp vector crest!
+            var fallbackCv = renderBillToCanvas(model, null);
+            return canvasToPngResult(fallbackCv);
+          });
+        }).then(function (res) {
+          activeBillState.blob = res.blob;
+          activeBillState.dataUrl = res.dataUrl;
+          $('bpPreviewImg').src = res.dataUrl;
+          $('bpPreviewImg').hidden = false;
+          $('bpSpinner').hidden = true;
+          $('bpLoadingText').hidden = true;
+          $('bpSavePngBtn').disabled = false;
+          $('bpShareImgBtn').disabled = false;
+
+          var hint = $('bpHintBar');
+          hint.innerHTML = phClean
+            ? '<strong>Share tip:</strong> Mobile par WhatsApp Share direct khulega. Laptop par image copy hokar <strong>+91 ' + phClean + '</strong> ki chat khulegi — bas <strong>Ctrl+V + Enter</strong> daba dena!'
+            : '<strong>Tip:</strong> Customer number nahi dala gaya hai isliye chat auto-open nahi hogi — <strong>Save to Gallery</strong> ya <strong>Share</strong> karke manually bhej do.';
+          hint.hidden = false;
+        }).catch(function (err) {
+          $('bpSpinner').hidden = true;
+          $('bpLoadingText').textContent = 'Bill image generate nahi ho paayi: ' + (err && err.message ? err.message : 'Canvas error');
+        });
+      }
+
+      function triggerDownloadActiveBill() {
+        if (!activeBillState.dataUrl) return;
+        var a = document.createElement('a');
+        a.href = activeBillState.dataUrl;
+        a.download = activeBillState.fileName;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () {
+          if (a.parentNode) a.parentNode.removeChild(a);
+        }, 500);
+        showToast('Saved ' + activeBillState.fileName, 'ok');
+      }
+
+      async function shareActiveBillImage() {
+        if (!activeBillState.dataUrl) return;
+        var blob = activeBillState.blob;
+        var fileName = activeBillState.fileName;
+        var rec = activeBillState.record || {};
+        var phone = normalizePhone10(rec.whatsappNumber || rec.contactNumber);
+        var caption = activeBillState.isEstimate
+          ? 'BLINK EVENTS — Price Estimate' + (rec.slot ? ' (' + rec.slot + ')' : '')
+          : 'BLINK EVENTS — Booking Bill (' + (rec.bookingId || '') + ')';
+
+        // 1) Mobile Web Share API (attaches PNG image directly to WhatsApp!)
+        var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (isMobile && blob && typeof File !== 'undefined' && navigator.canShare) {
+          try {
+            var file = new File([blob], fileName, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: fileName, text: caption });
+              return;
+            }
+          } catch (shareErr) {
+            if (shareErr && shareErr.name === 'AbortError') return;
+          }
+        }
+
+        // 2) Desktop: copy PNG to Clipboard + open exact wa.me/91... chat
+        var copied = false;
+        if (blob && navigator.clipboard && typeof window.ClipboardItem !== 'undefined') {
+          try {
+            await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': blob })]);
+            copied = true;
+          } catch (clipErr) {
+            copied = false;
+          }
+        }
+
+        if (!copied) {
+          triggerDownloadActiveBill();
+        }
+
+        if (phone) {
+          window.open('https://wa.me/91' + phone, '_blank', 'noopener,noreferrer');
+          showToast(
+            copied
+              ? 'Bill image copy ho gayi! Khuli WhatsApp chat mein Ctrl+V + Enter maaro.'
+              : 'Bill PNG save ho gayi! Khuli WhatsApp chat mein attach karke bhej do.',
+            'ok'
+          );
+        } else {
+          showToast(
+            copied
+              ? 'Bill image clipboard mein copy ho gayi!'
+              : 'Bill PNG gallery/downloads mein save ho gayi!',
+            'ok'
+          );
+        }
+      }
+
+      function closeBillPreviewModal() {
+        $('billPreviewModal').hidden = true;
+      }
+
+      $('bpCloseXBtn').addEventListener('click', closeBillPreviewModal);
+      $('bpCloseBtn').addEventListener('click', closeBillPreviewModal);
+      $('bpSavePngBtn').addEventListener('click', triggerDownloadActiveBill);
+      $('bpShareImgBtn').addEventListener('click', shareActiveBillImage);
+
+      // Update Quick Book modal to re-render when rates update
+      // (already calls refreshQuickBookLivePrices -> populateQuickBookPackages -> applySelectedPackageBehavior -> renderQuickBookAddons!)
 
       /* =====================================================================
          20. BOOTSTRAP

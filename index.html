@@ -2999,7 +2999,7 @@
         { id: 'fog_smoke',       name: 'Fog / Smoke Entry',     price: 500 },
         { id: 'bubble_entry',    name: 'Bubble Entry',          price: 300 },
         { id: 'screen_setup',    name: 'Projector / Screen',    price: 500 },
-        { id: 'telephone_booth', name: 'Telephone Booth',       price: 500 },
+        { id: 'telephone_booth', name: 'Telephone Booth',       price: 500, branches: ['Kurla'] },
         { id: 'hanging_photo',   name: 'Hanging Photos',        price: 300 },
         { id: 'cake_half_kg',    name: 'Half Kg Cake',          price: 450 },
         { id: 'flower_bouquet',  name: 'Flower Bouquet',        price: 400 },
@@ -3010,6 +3010,12 @@
         { id: 'candle_decor',    name: 'Candle Decorations',    price: 500 },
         { id: 'rose_decor',      name: 'Rose Decorations',      price: 1000 }
       ];
+
+      function isAddonAllowedForBranch(addon, branchId) {
+        if (!addon) return false;
+        if (!Array.isArray(addon.branches) || !addon.branches.length) return true;
+        return addon.branches.indexOf(branchId || (typeof state !== 'undefined' ? state.branch : 'Kurla')) !== -1;
+      }
 
       var PACKAGES = {
         paradise_1: {
@@ -3910,6 +3916,11 @@
         if (state.branch !== branchId) {
           state.branch = branchId;
           state.selectedStartHour = null;
+          ADDONS.forEach(function (addon) {
+            if (!isAddonAllowedForBranch(addon, branchId) && state.selectedAddons[addon.id]) {
+              delete state.selectedAddons[addon.id];
+            }
+          });
           renderBranchUI();
           populatePackageDropdown();
           selectPackage(BRANCHES[branchId].packages[0], true);
@@ -4514,6 +4525,10 @@
         var grid = document.getElementById('addonsGrid');
         grid.innerHTML = '';
         ADDONS.forEach(function (addon) {
+          if (!isAddonAllowedForBranch(addon, state.branch)) {
+            if (state.selectedAddons[addon.id]) delete state.selectedAddons[addon.id];
+            return;
+          }
           var isIncluded = pkg.includedAddons.indexOf(addon.id) !== -1;
           var isChecked = isIncluded || !!state.selectedAddons[addon.id];
           if (isIncluded && state.selectedAddons[addon.id]) {
@@ -4884,6 +4899,7 @@
         var selectedAddonObjs = [];
         var addonsTotal = 0;
         ADDONS.forEach(function (a) {
+          if (!isAddonAllowedForBranch(a, state.branch)) return;
           if (pkg.includedAddons.indexOf(a.id) !== -1) return;
           if (state.selectedAddons[a.id]) {
             if (!isValidPositivePrice(a.price)) return;
