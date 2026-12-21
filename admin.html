@@ -138,53 +138,36 @@
       color: var(--text-muted);
       font-size: 0.88rem;
     }
-    .auth-group {
+    .pin-group {
       text-align: left;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    .auth-group label {
+    .pin-group label {
       display: block;
       font-size: 0.78rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--gold-light);
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
-    .auth-input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .auth-input {
+    .pin-input {
       width: 100%;
-      min-height: 48px;
-      padding: 11px 14px;
+      min-height: 50px;
+      padding: 12px 16px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-gold);
       background: var(--bg-input);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 1.15rem;
+      letter-spacing: 0.35em;
+      text-align: center;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .auth-input--pw {
-      padding-right: 64px;
-    }
-    .auth-input:focus {
+    .pin-input:focus {
       outline: none;
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
-    }
-    .pw-toggle-btn {
-      position: absolute;
-      right: 10px;
-      background: transparent;
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
-      border-radius: 7px;
-      padding: 4px 8px;
-      font-size: 0.72rem;
-      font-weight: 600;
     }
     .login-error {
       min-height: 20px;
@@ -1258,6 +1241,96 @@
       border-color: var(--gold);
     }
 
+    /* ---------- Dec 21-31 Batch Import & Sheet Sync ---------- */
+    .import-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--border-gold);
+      font-size: 0.78rem;
+    }
+    .import-summary-strip strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.96rem;
+    }
+    .import-list {
+      display: grid;
+      gap: 10px;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .import-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+    .import-card.is-done { opacity: 0.65; border-color: rgba(52, 211, 153, 0.45); }
+    .import-card.is-conflict { border-color: rgba(248, 113, 113, 0.55); }
+    .import-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .import-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+    .import-card-title input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--gold);
+      margin: 0;
+      flex-shrink: 0;
+    }
+    .import-card-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1.1fr 0.8fr 0.8fr 1fr;
+      gap: 8px;
+    }
+    .import-card-grid .field label { font-size: 0.66rem; }
+    .import-card-grid .field input,
+    .import-card-grid .field select { min-height: 36px; padding: 6px 8px; font-size: 0.8rem; }
+    .import-warn {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      color: var(--warn);
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    .import-opt-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .import-opt-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--gold);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 720px) {
+      .import-card-grid { grid-template-columns: 1fr 1fr; }
+    }
+
     /* ---------- Toast ---------- */
     .toast-host {
       position: fixed;
@@ -1430,29 +1503,23 @@
     </svg>
   </template>
 
-  <!-- ==================== FIREBASE EMAIL/PASSWORD LOGIN SCREEN ==================== -->
+  <!-- ==================== PIN LOGIN SCREEN ==================== -->
   <section class="login-screen" id="loginScreen" aria-label="Administrator Login">
     <div class="login-card">
       <div class="crest-box crest-box--lg" data-crest="login"></div>
       <div class="login-brand">BLINK EVENTS</div>
       <div class="login-sub">Kurla &bull; Vashi &bull; Admin Portal</div>
-      <p class="login-desc">Sign in with your Firebase Admin Email ID and Password to manage bookings, slots, payments, and site settings.</p>
+      <p class="login-desc">Enter your administrative PIN to access multi-branch bookings, slot locks, payment tracking, and site settings.</p>
 
       <form id="loginForm" novalidate>
-        <div class="auth-group">
-          <label for="emailInput">Admin Email ID</label>
-          <input id="emailInput" class="auth-input" type="email" placeholder="Enter your Firebase admin email" autocomplete="username" required>
-        </div>
-        <div class="auth-group">
-          <label for="passwordInput">Password</label>
-          <div class="auth-input-wrap">
-            <input id="passwordInput" class="auth-input auth-input--pw" type="password" placeholder="Enter your password" autocomplete="current-password" required>
-            <button type="button" class="pw-toggle-btn" id="togglePwBtn" aria-label="Show or hide password">Show</button>
-          </div>
+        <div class="pin-group">
+          <label for="pinInput">Admin Access PIN</label>
+          <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="current-password" required>
         </div>
         <div class="login-error" id="loginError" role="alert"></div>
-        <button type="submit" class="btn btn--gold btn--full" id="loginSubmitBtn">Sign In to Admin Portal</button>
+        <button type="submit" class="btn btn--gold btn--full">Unlock Admin Portal</button>
       </form>
+
     </div>
   </section>
 
@@ -1487,6 +1554,7 @@
         </div>
         <div class="action-bar-btns">
           <button type="button" class="btn btn--gold" id="openQuickBookBtn">➕ Add WhatsApp / Walk-In Booking</button>
+          <button type="button" class="btn btn--outline" id="openDecImportBtn">📥 Vashi 21–31 Dec (9 Bookings)</button>
         </div>
       </div>
 
@@ -2079,6 +2147,35 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: VASHI 21-31 DEC BATCH IMPORT & SHEET SYNC ==================== -->
+  <div class="modal-backdrop" id="decImportModal" hidden role="dialog" aria-modal="true" aria-labelledby="decImportTitle">
+    <div class="modal" style="width:min(880px, 100%)">
+      <div class="modal-head">
+        <div>
+          <h3 id="decImportTitle">📥 Vashi Bookings (21–31 Dec 2026)</h3>
+          <div class="panel-sub">9 bookings (21 Dec Big Heart extra entry hatayi gayi hai). Sabka advance ₹750 hai; 21 Dec balance Online Paid hai.</div>
+        </div>
+        <button type="button" class="modal-close" id="decImportXBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="import-summary-strip" id="decImportSummary"></div>
+      <div class="import-list" id="decImportList"></div>
+
+      <label class="import-opt-row">
+        <input type="checkbox" id="decImportAutoSheet">
+        <span>Firebase save hone ke turant baad Google Sheet par bhi auto-update bhejo (warna baad mein neeche <strong>Update on Sheet</strong> dabana)</span>
+      </label>
+
+      <div class="modal-note" id="decImportNote" hidden></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn--outline" id="decImportCloseBtn">Close</button>
+        <button type="button" class="btn btn--wa" id="decImportSheetBtn">📤 Update on Sheet</button>
+        <button type="button" class="btn btn--gold" id="decImportSaveBtn">☁️ Save Selected to Firebase</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: CONFIRMATION DIALOG ==================== -->
   <div class="modal-backdrop" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="cmTitle">
     <div class="modal" style="width:min(460px, 100%)">
@@ -2096,9 +2193,8 @@
 
   <div class="toast-host" id="toastHost" aria-live="polite"></div>
 
-  <!-- Firebase v8 SDK (App, Auth & Realtime Database) -->
+  <!-- Firebase v8 SDK (App & Realtime Database) -->
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
   <script>
@@ -2108,10 +2204,12 @@
       /* =====================================================================
          1. CONFIGURATION (FIREBASE & BUSINESS CONSTANTS)
          ===================================================================== */
+      var DEMO_ADMIN_PIN = '1234';
+      var SESSION_STORAGE_KEY = 'blink_events_admin_session_v1';
       var BOOKINGS_PATH = 'aryx_demo_bookings';
       var SLOT_LOCKS_PATH = 'slot_locks';
       var SITE_SETTINGS_PATH = 'site_settings';
-      var DEFAULT_GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyGyUa_s3K8T1UJtCVBeL5ILTHauSSKbXACi-AIbcdcPF4qqZ0BxJ1FzU1zkZPWvIr_/exec';
+      var DEFAULT_GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbze_83CIQwWF4syE7uBX5lwDozvD9nR8eCATVZ3-uY_0zY2l2hv5817WTCZM9QS4JXA/exec';
       var recentSheetDispatches = {};
 
       function isValidGoogleScriptWebhookUrl(url) {
@@ -2137,22 +2235,17 @@
           var url = getActiveGoogleSheetWebhookUrl();
           if (!isValidGoogleScriptWebhookUrl(url)) return;
 
-          var forceSync = Boolean(payload._forceSync);
-          var cleanPayload = Object.assign({}, payload);
-          delete cleanPayload._forceSync;
-          var dedupeKey = cleanPayload.action + '|' + (cleanPayload.bookingId || '') + '|' + JSON.stringify(cleanPayload);
+          var dedupeKey = payload.action + '|' + (payload.bookingId || '') + '|' + JSON.stringify(payload);
           var now = Date.now();
-          if (!forceSync) {
-            if (cleanPayload.action === 'create' && recentSheetDispatches[dedupeKey]) return;
-            if (recentSheetDispatches[dedupeKey] && (now - recentSheetDispatches[dedupeKey] < 2000)) return;
-          }
+          if (payload.action === 'create' && recentSheetDispatches[dedupeKey]) return;
+          if (recentSheetDispatches[dedupeKey] && (now - recentSheetDispatches[dedupeKey] < 2000)) return;
           recentSheetDispatches[dedupeKey] = now;
 
           fetch(url, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(cleanPayload)
+            body: JSON.stringify(payload)
           }).catch(function (err) {
             if (typeof console !== 'undefined' && console.warn) {
               console.warn('Google Sheets sync dispatch error (non-blocking):', err);
@@ -2632,91 +2725,56 @@
       }
 
       /* =====================================================================
-         5. FIREBASE EMAIL & PASSWORD LOGIN GATE (NO HARDCODED CREDENTIALS)
+         5. PIN LOGIN & SESSION GATE
          ===================================================================== */
-      var firebaseAppReady = false;
-      function ensureFirebaseApp() {
-        if (firebaseAppReady) return true;
+      function getStoredSession() {
         try {
-          if (!window.firebase) throw new Error('Firebase SDK did not load.');
-          if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-          firebaseAppReady = true;
-          return true;
-        } catch (err) {
-          $('loginError').textContent = 'Unable to initialize Firebase. Please check internet connectivity.';
+          return sessionStorage.getItem(SESSION_STORAGE_KEY) === '1';
+        } catch (e) {
           return false;
         }
       }
 
-      function applyAuthUI(user) {
-        state.authenticated = Boolean(user);
+      function setStoredSession(active) {
+        try {
+          if (active) sessionStorage.setItem(SESSION_STORAGE_KEY, '1');
+          else sessionStorage.removeItem(SESSION_STORAGE_KEY);
+        } catch (e) {
+          /* Ignore storage restrictions */
+        }
+      }
+
+      function applyAuthUI() {
         $('loginScreen').hidden = state.authenticated;
         $('dashboardApp').hidden = !state.authenticated;
         if (state.authenticated) {
-          $('sessionPill').textContent = (user && user.email) ? user.email : 'Admin';
-          initFirebaseDatabaseListeners();
+          initFirebaseIfNeeded();
           startLifecycleRefreshTimer();
           renderAll();
         } else {
-          $('sessionPill').textContent = 'Signed Out';
           stopLifecycleRefreshTimer();
         }
       }
 
-      $('togglePwBtn').addEventListener('click', function () {
-        var pwEl = $('passwordInput');
-        var isHidden = pwEl.type === 'password';
-        pwEl.type = isHidden ? 'text' : 'password';
-        this.textContent = isHidden ? 'Hide' : 'Show';
-      });
-
       $('loginForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        if (!ensureFirebaseApp()) return;
-
-        var email = $('emailInput').value.trim();
-        var password = $('passwordInput').value;
-        var errEl = $('loginError');
-        var btn = $('loginSubmitBtn');
-
-        if (!email || !password) {
-          errEl.textContent = 'Please enter both your Firebase Admin Email ID and Password.';
-          return;
+        var pin = $('pinInput').value.trim();
+        if (pin === DEMO_ADMIN_PIN) {
+          $('loginError').textContent = '';
+          $('pinInput').value = '';
+          state.authenticated = true;
+          setStoredSession(true);
+          applyAuthUI();
+        } else {
+          $('loginError').textContent = 'Invalid PIN. Please check your credentials and try again.';
+          $('pinInput').focus();
         }
-
-        errEl.textContent = '';
-        btn.disabled = true;
-        btn.textContent = 'Signing In…';
-
-        firebase.auth().signInWithEmailAndPassword(email, password)
-          .then(function () {
-            $('passwordInput').value = '';
-          })
-          .catch(function (err) {
-            var code = err && err.code ? err.code : '';
-            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
-              errEl.textContent = 'Invalid Email ID or Password. Please verify with your Firebase Authentication user.';
-            } else if (code === 'auth/invalid-email') {
-              errEl.textContent = 'Please enter a valid email address.';
-            } else if (code === 'auth/too-many-requests') {
-              errEl.textContent = 'Too many failed attempts. Please wait a moment and try again.';
-            } else if (code === 'auth/operation-not-allowed') {
-              errEl.textContent = 'Email/Password sign-in is disabled in Firebase Console. Enable it under Authentication > Sign-in method.';
-            } else {
-              errEl.textContent = (err && err.message) ? err.message : 'Sign-in failed. Please try again.';
-            }
-          })
-          .then(function () {
-            btn.disabled = false;
-            btn.textContent = 'Sign In to Admin Portal';
-          });
       });
 
       $('logoutBtn').addEventListener('click', function () {
-        if (!ensureFirebaseApp()) return;
-        firebase.auth().signOut().catch(function () {
-          applyAuthUI(null);
-        });
+        state.authenticated = false;
+        setStoredSession(false);
+        applyAuthUI();
       });
 
       /* =====================================================================
@@ -2729,11 +2787,12 @@
       }
 
       var firebaseStarted = false;
-      function initFirebaseDatabaseListeners() {
+      function initFirebaseIfNeeded() {
         if (firebaseStarted) return;
         firebaseStarted = true;
         try {
-          if (!ensureFirebaseApp()) throw new Error('Firebase SDK did not load.');
+          if (!window.firebase) throw new Error('Firebase SDK did not load.');
+          if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
           state.db = firebase.database();
         } catch (err) {
           state.bookingsError = 'Unable to initialize Firebase. Check internet connectivity.';
@@ -2803,9 +2862,6 @@
               : DEFAULT_GOOGLE_SHEET_WEBHOOK_URL,
             gallery: (val.gallery && typeof val.gallery === 'object') ? val.gallery : {}
           };
-          if (state.authenticated && state.db && (!val.googleSheetWebhookUrl || val.googleSheetWebhookUrl.indexOf('AKfycbze_83CI') !== -1 || val.googleSheetWebhookUrl.indexOf('AKfycbzHQZoX') !== -1)) {
-            state.db.ref(SITE_SETTINGS_PATH + '/googleSheetWebhookUrl').set(DEFAULT_GOOGLE_SHEET_WEBHOOK_URL).catch(function () {});
-          }
           renderRatesManager();
           renderGalleryManager();
           if (!$('quickBookModal').hidden) {
@@ -2897,8 +2953,6 @@
           totalBookingValue: totalVal,
           venueAdvance: venueAdvance,
           onlinePaymentAmount: onlinePaid,
-          razorpayPaymentId: raw.razorpayPaymentId || raw.paymentId || '',
-          razorpayOrderId: raw.razorpayOrderId || '',
           balanceAtVenue: balanceAtVenue,
           venuePaymentMode: vMode,
           venuePaymentStatus: vStatus,
@@ -2908,6 +2962,7 @@
           source: source,
           bookingSource: bookingSource,
           isOfflineBlock: isOfflineBlock,
+          notes: typeof raw.notes === 'string' ? raw.notes : '',
           createdAt: raw.createdAt || '',
           updatedAt: raw.updatedAt || ''
         };
@@ -3236,6 +3291,12 @@
           gsEl.textContent = (b.totalPersons ? b.totalPersons + ' Guests' : 'Standard') + (b.celebrationType ? ' • ' + b.celebrationType : '');
           c4.val.appendChild(pkEl);
           c4.val.appendChild(gsEl);
+          if (b.notes) {
+            var ntEl = document.createElement('div');
+            ntEl.className = 'subline';
+            ntEl.textContent = '📝 ' + b.notes;
+            c4.val.appendChild(ntEl);
+          }
 
           /* Col 5: Financial Breakdown & One-Tap Venue Payment Controls */
           var c5 = makeTd('Financial Breakdown');
@@ -3349,19 +3410,6 @@
             actions.appendChild(waBtn);
           }
 
-          if (!b.isOfflineBlock) {
-            var sheetBtn = document.createElement('button');
-            sheetBtn.type = 'button';
-            sheetBtn.className = 'btn btn--outline btn--sm';
-            sheetBtn.textContent = '📤 Sheet';
-            sheetBtn.title = 'Send this booking record to Google Sheet';
-            sheetBtn.addEventListener('click', function () {
-              syncToSheet(Object.assign({ action: 'create', _forceSync: true }, b));
-              showToast('Booking ' + b.bookingId + ' sent to Google Sheet!', 'ok');
-            });
-            actions.appendChild(sheetBtn);
-          }
-
           if (isBookingEligibleForEdit(b)) {
             var editBtn = document.createElement('button');
             editBtn.type = 'button';
@@ -3392,6 +3440,16 @@
           deleteBtn.addEventListener('click', function () {
             promptPermanentDeleteBooking(b);
           });
+          if (!b.isOfflineBlock) {
+            var sheetRowBtn = document.createElement('button');
+            sheetRowBtn.type = 'button';
+            sheetRowBtn.className = 'btn btn--outline btn--sm';
+            sheetRowBtn.textContent = '📤 Sheet';
+            sheetRowBtn.addEventListener('click', function () {
+              syncSingleBookingToSheet(b);
+            });
+            actions.appendChild(sheetRowBtn);
+          }
           actions.appendChild(deleteBtn);
 
           c7.val.appendChild(actions);
@@ -4613,6 +4671,7 @@
         renderBookingsTable();
         renderRatesManager();
         renderGalleryManager();
+        updateDecImportBtnBadge();
       }
 
       /* =====================================================================
@@ -5763,6 +5822,611 @@
       }
 
       /* =====================================================================
+         19B. PRELOADED VASHI BOOKINGS (21-31 DEC 2026) & SHEET SYNC
+         ===================================================================== */
+      var PRELOADED_VASHI_DEC21_31 = [
+        {
+          bookingId: 'BEV-DEC21-Z1',
+          bookingDate: '2026-12-21',
+          startHour: 16,
+          durationHours: 1,
+          roomType: 'family',
+          packageId: 'vashi_zone_1',
+          packageName: 'Zone 1 (1 Hr)',
+          packagePrice: 1200,
+          totalPersons: 4,
+          selectedAddons: [],
+          addonsTotal: 0,
+          totalBookingValue: 1200,
+          venueAdvance: 750,
+          venuePaymentMode: 'online',
+          venuePaymentStatus: 'completed',
+          whatsappNumber: '9619538991',
+          customerName: 'Family Booking (Dec 21)',
+          notes: 'Staff: Rutuja · Total ₹1,200 (₹1,400 nahi), Bal ₹450 Online Paid. Agar ₹1,200 remaining tha toh Total ₹1,950 kar dena.'
+        },
+        {
+          bookingId: 'BEV-DEC21-H1',
+          bookingDate: '2026-12-21',
+          startHour: 18,
+          durationHours: 1,
+          roomType: 'heaven_couple',
+          packageId: 'vashi_heaven_1',
+          packageName: 'HEAVEN 1 (1 Hr)',
+          packagePrice: 1500,
+          totalPersons: 2,
+          selectedAddons: [],
+          addonsTotal: 0,
+          totalBookingValue: 1500,
+          venueAdvance: 750,
+          venuePaymentMode: 'online',
+          venuePaymentStatus: 'completed',
+          whatsappNumber: '7021287259',
+          customerName: 'Couple Booking (Dec 21)',
+          notes: 'Staff: Rutuja · Bal ₹750 Online Paid.'
+        },
+        {
+          bookingId: 'BEV-DEC25-H1',
+          bookingDate: '2026-12-25',
+          startHour: 16,
+          durationHours: 1,
+          roomType: 'heaven_couple',
+          packageId: 'vashi_heaven_1',
+          packageName: 'HEAVEN 1 (1 Hr)',
+          packagePrice: 1500,
+          totalPersons: 2,
+          selectedAddons: [],
+          addonsTotal: 0,
+          totalBookingValue: 1500,
+          venueAdvance: 750,
+          venuePaymentMode: 'pending',
+          venuePaymentStatus: 'pending',
+          whatsappNumber: '7738174005',
+          customerName: 'Guest (Dec 25 - H1)',
+          notes: 'Staff: Rutuja · Name/final price WA se confirm karein.'
+        },
+        {
+          bookingId: 'BEV-DEC25-H2',
+          bookingDate: '2026-12-25',
+          startHour: 20,
+          durationHours: 2,
+          roomType: 'heaven_couple',
+          packageId: 'vashi_heaven_2',
+          packageName: 'HEAVEN 2 (2 Hrs)',
+          packagePrice: 2500,
+          totalPersons: 2,
+          selectedAddons: [],
+          addonsTotal: 0,
+          totalBookingValue: 2500,
+          venueAdvance: 750,
+          venuePaymentMode: 'pending',
+          venuePaymentStatus: 'pending',
+          whatsappNumber: '8452904665',
+          customerName: 'Guest (Dec 25 - H2)',
+          notes: 'Staff: Rutuja · Name/final price WA se confirm karein.'
+        },
+        {
+          bookingId: 'BEV-DEC26-H2',
+          bookingDate: '2026-12-26',
+          startHour: 16,
+          durationHours: 2,
+          roomType: 'heaven_couple',
+          packageId: 'vashi_heaven_2',
+          packageName: 'HEAVEN 2 (2 Hrs)',
+          packagePrice: 2500,
+          totalPersons: 2,
+          selectedAddons: [],
+          addonsTotal: 0,
+          totalBookingValue: 2500,
+          venueAdvance: 750,
+          venuePaymentMode: 'pending',
+          venuePaymentStatus: 'pending',
+          whatsappNumber: '8976850114',
+          customerName: 'Guest (Dec 26 - H2)',
+          notes: 'Staff: Rutuja · Name/final price WA se confirm karein.'
+        },
+        {
+          bookingId: 'BEV-DEC27-BS',
+          bookingDate: '2026-12-27',
+          startHour: 13,
+          durationHours: 3,
+          roomType: 'mega_party',
+          packageId: 'vashi_mega_20',
+          packageName: 'Mega Party 20 Guests (3 Hrs)',
+          packagePrice: 14999,
+          totalPersons: 20,
+          selectedAddons: [{ id: 'food_thali_biryani', name: 'Thali + Biryani (Verify Rate)', price: 0 }],
+          addonsTotal: 0,
+          totalBookingValue: 14999,
+          venueAdvance: 750,
+          venuePaymentMode: 'pending',
+          venuePaymentStatus: 'pending',
+          whatsappNumber: '8356066127',
+          customerName: 'Baby Shower (20 Pax)',
+          notes: 'Staff: Rutuja · Room aur Thali+Biryani rate WA se verify karein.'
+        },
+        {
+          bookingId: 'BEV-DEC28-Z2',
+          bookingDate: '2026-12-28',
+          startHour: 19,
+          durationHours: 2,
+          roomType: 'family',
+          packageId: 'vashi_zone_2',
+          packageName: 'Zone 2 (2 Hrs)',
+          packagePrice: 2999,
+          totalPersons: 5,
+          selectedAddons: [],
+          addonsTotal: 0,
+          totalBookingValue: 2999,
+          venueAdvance: 750,
+          venuePaymentMode: 'pending',
+          venuePaymentStatus: 'pending',
+          whatsappNumber: '8356019471',
+          customerName: 'Guest (Dec 28 - Z2)',
+          notes: 'Staff: Rutuja · Name/final price WA se confirm karein.'
+        },
+        {
+          bookingId: 'BEV-DEC29-H1',
+          bookingDate: '2026-12-29',
+          startHour: 12,
+          durationHours: 1,
+          roomType: 'heaven_couple',
+          packageId: 'vashi_heaven_1',
+          packageName: 'HEAVEN 1 (1 Hr)',
+          packagePrice: 1500,
+          totalPersons: 2,
+          selectedAddons: [
+            { id: 'hanging_photos', name: 'Hanging Photos', price: 300 },
+            { id: 'bento_cake', name: 'Bento Cake (Verify Rate)', price: 0 }
+          ],
+          addonsTotal: 300,
+          totalBookingValue: 1800,
+          venueAdvance: 750,
+          venuePaymentMode: 'pending',
+          venuePaymentStatus: 'pending',
+          whatsappNumber: '9082852262',
+          customerName: 'Guest (Dec 29 - H1)',
+          notes: 'Staff: Rutuja · Hanging Photos ₹300 included; Bento Cake price WA se add karein.'
+        },
+        {
+          bookingId: 'BEV-DEC31-H2',
+          bookingDate: '2026-12-31',
+          startHour: 12,
+          durationHours: 2,
+          roomType: 'heaven_couple',
+          packageId: 'vashi_heaven_2',
+          packageName: 'HEAVEN 2 (2 Hrs)',
+          packagePrice: 2500,
+          totalPersons: 2,
+          selectedAddons: [
+            { id: 'iphone_shoot', name: 'iPhone Shoot', price: 400 },
+            { id: 'fog_entry', name: 'Fog / Smoke Entry', price: 500 },
+            { id: 'custom_cake', name: 'Customised Cake (Verify Rate)', price: 0 }
+          ],
+          addonsTotal: 900,
+          totalBookingValue: 3400,
+          venueAdvance: 750,
+          venuePaymentMode: 'pending',
+          venuePaymentStatus: 'pending',
+          whatsappNumber: '9833684781',
+          customerName: 'Guest (Dec 31 - H2)',
+          notes: 'Staff: Rutuja · Shoot ₹400 + Smoke ₹500 included; Customised Cake price WA se add karein.'
+        }
+      ];
+
+      var decImportDrafts = {};
+      var isDecImporting = false;
+      var isDecSheetSyncing = false;
+
+      function findExistingPreloadedMatch(item) {
+        for (var i = 0; i < state.bookings.length; i++) {
+          var b = state.bookings[i];
+          if (b.bookingId === item.bookingId) return b;
+          if (b.branch === 'Vashi' &&
+              b.bookingStatus !== 'cancelled' &&
+              b.bookingDate === item.bookingDate &&
+              Number(b.startHour) === Number(item.startHour) &&
+              normalizePhone10(b.whatsappNumber) === item.whatsappNumber) {
+            return b;
+          }
+        }
+        return null;
+      }
+
+      function getDecItemStatus(item, roomOverride) {
+        var existing = findExistingPreloadedMatch(item);
+        if (existing) return { status: 'done', booking: existing };
+        var rm = roomOverride || item.roomType;
+        var recClash = hasBookingRecordConflict('Vashi', rm, item.bookingDate, item.startHour, item.durationHours, item.bookingId);
+        if (recClash) return { status: 'conflict', conflictId: recClash.bookingId || 'BOOKED' };
+        for (var h = 0; h < item.durationHours; h++) {
+          var lk = getSlotLock('Vashi', rm, item.bookingDate, item.startHour + h);
+          if (lk && isActiveSlotLock(lk, Date.now()) && lk.bookingId !== item.bookingId) {
+            return { status: 'conflict', conflictId: lk.bookingId || 'LOCKED' };
+          }
+        }
+        return { status: 'ready' };
+      }
+
+      function updateDecImportBtnBadge() {
+        var btn = $('openDecImportBtn');
+        if (!btn) return;
+        if (!state.bookingsLoaded) {
+          btn.textContent = '📥 Vashi 21–31 Dec (9 Bookings)';
+          return;
+        }
+        var pendingCnt = 0;
+        PRELOADED_VASHI_DEC21_31.forEach(function (it) {
+          if (!findExistingPreloadedMatch(it)) pendingCnt += 1;
+        });
+        btn.textContent = pendingCnt > 0
+          ? '📥 Vashi 21–31 Dec (' + pendingCnt + ' pending)'
+          : '📤 Vashi 21–31 Dec (All Added • Sheet)';
+      }
+
+      function syncSingleBookingToSheet(b) {
+        if (!b || b.isOfflineBlock) return;
+        var cleanPayload = Object.assign({ action: 'create' }, b);
+        delete cleanPayload._key;
+        delete cleanPayload.legacyRoomType;
+        syncToSheet(cleanPayload);
+        var payMode = b.venuePaymentStatus === 'completed'
+          ? (b.venuePaymentMode === 'cash' ? 'Cash' : 'Online')
+          : 'Pending';
+        if (b.bookingStatus === 'cancelled' || b.venuePaymentStatus === 'completed') {
+          setTimeout(function () {
+            syncToSheet({
+              action: 'updateStatus',
+              bookingId: b.bookingId,
+              bookingStatus: b.bookingStatus === 'cancelled' ? 'Cancelled' : 'Confirmed',
+              paymentMode: payMode
+            });
+          }, 450);
+        }
+        showToast('Google Sheet update bhej diya (' + b.bookingId + '). Sheet refresh karke check kar lo.', 'ok');
+      }
+
+      function renderDecImportSummary() {
+        var box = $('decImportSummary');
+        if (!box) return;
+        var selCnt = 0, totVal = 0, totAdv = 0, paidOnline = 0, pendBal = 0;
+        PRELOADED_VASHI_DEC21_31.forEach(function (it) {
+          var d = decImportDrafts[it.bookingId];
+          var st = getDecItemStatus(it, d ? d.roomType : it.roomType);
+          if (!d || st.status === 'done' || !d.checked) return;
+          var t = Math.max(0, Math.round(Number(d.totalBookingValue) || 0));
+          var a = Math.max(0, Math.round(Number(d.venueAdvance) || 0));
+          var b = Math.max(0, t - a);
+          selCnt += 1;
+          totVal += t;
+          totAdv += a;
+          if (d.venuePaymentMode === 'online' || d.venuePaymentMode === 'cash') paidOnline += b;
+          else pendBal += b;
+        });
+        box.innerHTML =
+          '<div>Selected<strong>' + selCnt + ' / 9</strong></div>' +
+          '<div>Total Value<strong>' + formatMoney(totVal) + '</strong></div>' +
+          '<div>Advance (₹750 ea)<strong>' + formatMoney(totAdv) + '</strong></div>' +
+          '<div>Balance Paid<strong>' + formatMoney(paidOnline) + '</strong></div>' +
+          '<div>Balance Pending<strong>' + formatMoney(pendBal) + '</strong></div>';
+      }
+
+      function renderDecImportModalList() {
+        var listEl = $('decImportList');
+        if (!listEl) return;
+        listEl.innerHTML = '';
+
+        PRELOADED_VASHI_DEC21_31.forEach(function (it) {
+          if (!decImportDrafts[it.bookingId]) {
+            var stInit = getDecItemStatus(it, it.roomType);
+            decImportDrafts[it.bookingId] = {
+              checked: stInit.status === 'ready',
+              customerName: it.customerName,
+              roomType: it.roomType,
+              totalBookingValue: it.totalBookingValue,
+              venueAdvance: it.venueAdvance,
+              venuePaymentMode: it.venuePaymentMode
+            };
+          }
+          var d = decImportDrafts[it.bookingId];
+          var st = getDecItemStatus(it, d.roomType);
+          var isDone = st.status === 'done';
+
+          var card = document.createElement('div');
+          card.className = 'import-card' + (isDone ? ' is-done' : st.status === 'conflict' ? ' is-conflict' : '');
+
+          var top = document.createElement('div');
+          top.className = 'import-card-top';
+
+          var title = document.createElement('label');
+          title.className = 'import-card-title';
+          var cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = !isDone && d.checked;
+          cb.disabled = isDone || isDecImporting;
+          cb.addEventListener('change', function () {
+            d.checked = cb.checked;
+            renderDecImportSummary();
+          });
+          title.appendChild(cb);
+          var spanT = document.createElement('span');
+          spanT.textContent = formatPrettyDate(it.bookingDate) + ' • ' + formatRange12(it.startHour, it.durationHours) + ' • +91 ' + it.whatsappNumber;
+          title.appendChild(spanT);
+
+          var badge = document.createElement('span');
+          if (isDone) {
+            badge.className = 'pill pill--ok';
+            badge.textContent = '✓ Already Added (' + st.booking.bookingId + ')';
+          } else if (st.status === 'conflict') {
+            badge.className = 'pill pill--cancel';
+            badge.textContent = '⚠️ Slot Occupied (' + st.conflictId + ')';
+          } else {
+            badge.className = 'pill pill--kurla';
+            badge.textContent = 'Ready';
+          }
+          top.appendChild(title);
+          top.appendChild(badge);
+          card.appendChild(top);
+
+          var grid = document.createElement('div');
+          grid.className = 'import-card-grid';
+
+          function makeField(lblTxt, control) {
+            var f = document.createElement('div');
+            f.className = 'field';
+            var l = document.createElement('label');
+            l.textContent = lblTxt;
+            f.appendChild(l);
+            f.appendChild(control);
+            return f;
+          }
+
+          var nameInp = document.createElement('input');
+          nameInp.type = 'text';
+          nameInp.value = d.customerName;
+          nameInp.disabled = isDone || isDecImporting;
+          nameInp.addEventListener('input', function () { d.customerName = nameInp.value; });
+
+          var roomSel = document.createElement('select');
+          getAvailableRoomsForBranch('Vashi').forEach(function (rm) {
+            var opt = document.createElement('option');
+            opt.value = rm;
+            opt.textContent = getRoomLabel(rm);
+            roomSel.appendChild(opt);
+          });
+          roomSel.value = d.roomType;
+          roomSel.disabled = isDone || isDecImporting;
+          roomSel.addEventListener('change', function () {
+            d.roomType = roomSel.value;
+            renderDecImportModalList();
+          });
+
+          var totInp = document.createElement('input');
+          totInp.type = 'number';
+          totInp.min = '0';
+          totInp.value = String(d.totalBookingValue);
+          totInp.disabled = isDone || isDecImporting;
+
+          var advInp = document.createElement('input');
+          advInp.type = 'number';
+          advInp.min = '0';
+          advInp.value = String(d.venueAdvance);
+          advInp.disabled = isDone || isDecImporting;
+
+          var paySel = document.createElement('select');
+          [
+            ['pending', 'Pending'],
+            ['online', 'Online Paid'],
+            ['cash', 'Cash Paid']
+          ].forEach(function (pair) {
+            var o = document.createElement('option');
+            o.value = pair[0];
+            o.textContent = pair[1];
+            paySel.appendChild(o);
+          });
+          paySel.value = d.venuePaymentMode;
+          paySel.disabled = isDone || isDecImporting;
+          paySel.addEventListener('change', function () {
+            d.venuePaymentMode = paySel.value;
+            renderDecImportSummary();
+          });
+
+          var balNote = document.createElement('div');
+          balNote.className = 'import-warn';
+          function refreshBalNote() {
+            var t = Math.max(0, Math.round(Number(d.totalBookingValue) || 0));
+            var a = Math.max(0, Math.round(Number(d.venueAdvance) || 0));
+            balNote.textContent = 'Balance: ' + formatMoney(Math.max(0, t - a)) + (it.notes ? '  |  ' + it.notes : '');
+          }
+          totInp.addEventListener('input', function () {
+            d.totalBookingValue = Number(totInp.value) || 0;
+            refreshBalNote();
+            renderDecImportSummary();
+          });
+          advInp.addEventListener('input', function () {
+            d.venueAdvance = Number(advInp.value) || 0;
+            refreshBalNote();
+            renderDecImportSummary();
+          });
+
+          grid.appendChild(makeField('Customer Name', nameInp));
+          grid.appendChild(makeField('Room', roomSel));
+          grid.appendChild(makeField('Total (₹)', totInp));
+          grid.appendChild(makeField('Advance (₹)', advInp));
+          grid.appendChild(makeField('Remaining Paid?', paySel));
+          card.appendChild(grid);
+
+          refreshBalNote();
+          card.appendChild(balNote);
+          listEl.appendChild(card);
+        });
+
+        renderDecImportSummary();
+      }
+
+      function openDecImportModal() {
+        if (!state.bookingsLoaded || !state.slotLocksLoaded) {
+          showToast('Firebase data load ho raha hai, 2 second baad click karo.', 'err');
+          return;
+        }
+        $('decImportNote').hidden = true;
+        renderDecImportModalList();
+        $('decImportModal').hidden = false;
+      }
+
+      function buildDecBookingRecord(item, d) {
+        var tot = Math.max(0, Math.round(Number(d.totalBookingValue) || 0));
+        var adv = Math.max(0, Math.round(Number(d.venueAdvance) || 0));
+        var bal = Math.max(0, tot - adv);
+        var payMode = (d.venuePaymentMode === 'online' || d.venuePaymentMode === 'cash') ? d.venuePaymentMode : 'pending';
+        var payStatus = payMode === 'pending' ? 'pending' : 'completed';
+        var rm = normalizeRoomType(d.roomType) || item.roomType;
+        var pkgName = item.packageName;
+        var pkgId = item.packageId;
+        if (rm !== item.roomType && rm === 'family' && item.bookingId === 'BEV-DEC27-BS') {
+          pkgId = 'vashi_zone_3';
+          pkgName = 'Zone 3 / Baby Shower (3 Hrs)';
+        }
+        return {
+          bookingId: item.bookingId,
+          branch: 'Vashi',
+          roomType: rm,
+          roomLabel: getRoomLabel(rm),
+          customerName: (String(d.customerName || '').trim() || item.customerName),
+          contactNumber: item.whatsappNumber,
+          whatsappNumber: item.whatsappNumber,
+          celebrationType: 'WhatsApp',
+          bookingDate: item.bookingDate,
+          date: item.bookingDate,
+          startHour: item.startHour,
+          startTime: formatHour12(item.startHour),
+          endTime: formatHour12(item.startHour + item.durationHours),
+          slot: formatRange12(item.startHour, item.durationHours),
+          durationHours: item.durationHours,
+          packageId: pkgId,
+          packageName: pkgName,
+          packagePrice: item.packagePrice,
+          totalPersons: item.totalPersons,
+          extraGuests: 0,
+          extraGuestCharge: 0,
+          selectedAddons: item.selectedAddons || [],
+          addonsTotal: item.addonsTotal || 0,
+          totalBookingValue: tot,
+          manualTotalOverride: tot !== (item.packagePrice + (item.addonsTotal || 0)),
+          venueAdvance: adv,
+          onlinePaymentAmount: 0,
+          balanceAtVenue: bal,
+          venuePaymentMode: payMode,
+          venuePaymentStatus: payStatus,
+          venuePaidAt: payStatus === 'completed' ? Date.now() : null,
+          bookingStatus: 'confirmed',
+          status: 'confirmed',
+          bookingSource: 'WhatsApp',
+          source: 'WhatsApp',
+          notes: item.notes || '',
+          createdAt: new Date().toISOString()
+        };
+      }
+
+      $('openDecImportBtn').addEventListener('click', openDecImportModal);
+      $('decImportCloseBtn').addEventListener('click', function () {
+        if (!isDecImporting && !isDecSheetSyncing) $('decImportModal').hidden = true;
+      });
+      $('decImportXBtn').addEventListener('click', function () {
+        if (!isDecImporting && !isDecSheetSyncing) $('decImportModal').hidden = true;
+      });
+
+      $('decImportSaveBtn').addEventListener('click', async function () {
+        if (!state.authenticated || !state.db || isDecImporting) return;
+        var noteEl = $('decImportNote');
+        var saveBtn = $('decImportSaveBtn');
+        var autoSheet = $('decImportAutoSheet').checked;
+
+        var queue = PRELOADED_VASHI_DEC21_31.filter(function (it) {
+          var d = decImportDrafts[it.bookingId];
+          return d && d.checked && !findExistingPreloadedMatch(it);
+        });
+        if (!queue.length) {
+          noteEl.className = 'modal-note is-err';
+          noteEl.textContent = 'Koi nayi booking selected nahi hai (ya sab pehle se Firebase mein add ho chuki hain).';
+          noteEl.hidden = false;
+          return;
+        }
+
+        isDecImporting = true;
+        saveBtn.disabled = true;
+        $('decImportSheetBtn').disabled = true;
+        noteEl.className = 'modal-note';
+        noteEl.hidden = false;
+
+        var okList = [];
+        var skipList = [];
+        for (var i = 0; i < queue.length; i++) {
+          var item = queue[i];
+          var d = decImportDrafts[item.bookingId];
+          var rec = buildDecBookingRecord(item, d);
+          noteEl.textContent = 'Firebase mein save ho raha hai (' + (i + 1) + '/' + queue.length + '): ' + rec.bookingId + '…';
+          try {
+            await commitAtomicBooking(rec);
+            okList.push(rec);
+          } catch (err) {
+            skipList.push(rec.bookingId + ' (' + (err && err.message ? err.message : 'Conflict') + ')');
+          }
+        }
+
+        if (autoSheet && okList.length) {
+          okList.forEach(function (rec, idx) {
+            setTimeout(function () { syncSingleBookingToSheet(rec); }, idx * 900);
+          });
+        }
+
+        isDecImporting = false;
+        saveBtn.disabled = false;
+        $('decImportSheetBtn').disabled = false;
+        noteEl.className = skipList.length ? 'modal-note is-err' : 'modal-note is-ok';
+        noteEl.textContent = okList.length + ' booking(s) Firebase mein save & slot-lock ho gayi!' +
+          (autoSheet && okList.length ? ' Sheet sync start ho gaya.' : ' Ab jab chaaho "Update on Sheet" daba dena.') +
+          (skipList.length ? ' Skipped: ' + skipList.join(', ') : '') +
+          ' (25–31 Dec dekhne ke liye upar "This Month" ya "Upcoming" filter select karna.)';
+        renderDecImportModalList();
+        updateDecImportBtnBadge();
+        showToast(okList.length + ' Vashi bookings saved to Firebase.', 'ok');
+      });
+
+      $('decImportSheetBtn').addEventListener('click', function () {
+        if (!state.authenticated || !state.bookingsLoaded || isDecSheetSyncing) return;
+        var saved = [];
+        PRELOADED_VASHI_DEC21_31.forEach(function (it) {
+          var found = findExistingPreloadedMatch(it);
+          if (found) saved.push(found);
+        });
+        var noteEl = $('decImportNote');
+        if (!saved.length) {
+          noteEl.className = 'modal-note is-err';
+          noteEl.textContent = 'Pehle "Save Selected to Firebase" dabao, fir "Update on Sheet" se Google Sheet par bhejo.';
+          noteEl.hidden = false;
+          return;
+        }
+        isDecSheetSyncing = true;
+        $('decImportSheetBtn').disabled = true;
+        noteEl.className = 'modal-note';
+        noteEl.hidden = false;
+        noteEl.textContent = saved.length + ' booking(s) Google Sheet par bheji ja rahi hain…';
+
+        saved.forEach(function (b, idx) {
+          setTimeout(function () {
+            syncSingleBookingToSheet(b);
+            if (idx === saved.length - 1) {
+              isDecSheetSyncing = false;
+              $('decImportSheetBtn').disabled = false;
+              noteEl.className = 'modal-note is-ok';
+              noteEl.textContent = saved.length + ' booking(s) Google Sheet webhook par dispatch ho gayi. (no-cors mode ki wajah se ek baar Google Sheet refresh karke confirm kar lena.)';
+            }
+          }, idx * 900);
+        });
+      });
+
+      /* =====================================================================
          20. BOOTSTRAP
          ===================================================================== */
       initCrests();
@@ -5771,13 +6435,8 @@
       syncSlotRoomButtons();
       state.slotDate = getKolkataTodayISO();
       $('slotDateInput').value = state.slotDate;
-      if (ensureFirebaseApp()) {
-        firebase.auth().onAuthStateChanged(function (user) {
-          applyAuthUI(user);
-        });
-      } else {
-        applyAuthUI(null);
-      }
+      state.authenticated = getStoredSession();
+      applyAuthUI();
     })();
   </script>
 </body>
