@@ -1005,8 +1005,42 @@
     }
 
     /* ---------- Smart Quick Booking Add-ons & Calculator ---------- */
+    .celeb-subpanel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(212, 175, 55, 0.05);
+      border: 1px dashed var(--border-gold-strong);
+    }
+    .celeb-subpanel .field { gap: 4px; }
+    .celeb-hint {
+      font-size: 0.74rem;
+      color: var(--rose);
+      line-height: 1.4;
+    }
+    .field-err {
+      font-size: 0.75rem;
+      color: var(--danger);
+      font-weight: 500;
+      min-height: 1em;
+    }
+    .field-err:empty { display: none; }
+    .pill--celeb {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      white-space: normal;
+      text-align: left;
+    }
+    @media (max-width: 580px) {
+      .celeb-subpanel { grid-template-columns: 1fr; }
+    }
     .pkg-hint {
-      margin-top: 6px;
       font-size: 0.78rem;
       color: var(--gold-light);
       background: rgba(212, 175, 55, 0.08);
@@ -1063,16 +1097,445 @@
       background: var(--ok-bg);
       border-color: rgba(52, 211, 153, 0.48);
       color: var(--ok);
+      border-radius: 7px;
     }
-    .pill--addon-incl {
-      background: var(--ok-bg);
-      border-color: rgba(52, 211, 153, 0.42);
-      color: #A7F3D0;
-      font-size: 0.68rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      white-space: normal;
+    .incl-addons-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      max-width: 340px;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.36);
       text-align: left;
+    }
+    .incl-addons-head {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ok);
+    }
+    .incl-addons-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      justify-content: flex-start;
+    }
+    .incl-addon-chip {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      color: #D1FAE5;
+      font-size: 0.68rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .addon-digit-panel {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+    }
+    .addon-digit-panel.is-included-panel {
+      background: rgba(52, 211, 153, 0.09);
+      border-color: rgba(52, 211, 153, 0.48);
+    }
+    .addon-digit-panel.has-error {
+      background: rgba(248, 113, 113, 0.1);
+      border-color: var(--danger);
+    }
+    .addon-digit-panel__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .addon-digit-panel__label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .addon-digit-panel.is-included-panel .addon-digit-panel__label { color: #A7F3D0; }
+    .addon-digit-panel__tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+    }
+    .addon-digit-panel.is-included-panel .addon-digit-panel__tag {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.42);
+    }
+    .addon-digit-panel input[type="text"] {
+      max-width: 220px;
+      min-height: 40px !important;
+      padding: 8px 12px !important;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .addon-digit-panel.has-error input[type="text"] {
+      border-color: var(--danger) !important;
+      box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.25) !important;
+    }
+    .month-cal-wrap { margin-top: 6px; }
+    .month-cal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .month-cal-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .month-cal-stats {
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px solid var(--border-gold);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .month-cal-stats strong { color: var(--gold-light); }
+    .month-stats-summary {
+      line-height: 1.45;
+    }
+    .month-room-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .month-room-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      background: rgba(13, 13, 17, 0.85);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .month-room-chip:hover { border-color: var(--gold); color: var(--gold-light); }
+    .month-room-chip.is-active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #060608;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+    .month-room-chip .chip-cnt {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+    .month-room-chip.has-cnt .chip-cnt {
+      background: rgba(52, 211, 153, 0.2);
+      color: #A7F3D0;
+    }
+    .month-room-chip.is-active .chip-cnt {
+      background: rgba(6, 6, 8, 0.18);
+      color: #060608;
+    }
+    .bms-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-bottom: 10px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      align-items: center;
+    }
+    .bms-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .bms-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .bms-dot--free { background: #34D399; }
+    .bms-dot--booked { background: #D4AF37; }
+    .bms-dot--filling { background: #FB923C; }
+    .bms-dot--full { background: #F87171; }
+    .month-cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .month-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .cal-cell {
+      min-height: 76px;
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      background: rgba(52, 211, 153, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 3px;
+      text-align: left;
+      transition: border-color 0.14s, transform 0.14s, background 0.14s, box-shadow 0.14s;
+      min-width: 0;
+    }
+    .cal-cell:hover:not(.is-empty) { border-color: var(--gold); transform: translateY(-1px); }
+    .cal-cell.is-empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+    .cal-cell.is-today { border-color: var(--ok); border-width: 1.5px; }
+    .cal-cell.has-bookings {
+      background: rgba(212, 175, 55, 0.11);
+      border-color: rgba(212, 175, 55, 0.52);
+    }
+    .cal-cell.is-filling {
+      background: rgba(251, 146, 60, 0.12);
+      border-color: rgba(251, 146, 60, 0.62);
+    }
+    .cal-cell.is-full {
+      background: rgba(248, 113, 113, 0.14);
+      border-color: rgba(248, 113, 113, 0.65);
+    }
+    .cal-cell.has-hold-only {
+      background: rgba(251, 191, 36, 0.09);
+      border-color: rgba(251, 191, 36, 0.48);
+    }
+    .cal-cell.is-selected {
+      box-shadow: 0 0 0 2px var(--gold-light);
+      transform: translateY(-1px);
+    }
+    .cal-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      width: 100%;
+    }
+    .cal-day-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1;
+    }
+    .cal-cell.is-today .cal-day-num { color: var(--ok); }
+    .cal-other-tag {
+      font-size: 0.54rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.18);
+      padding: 1px 4px;
+      border-radius: 4px;
+      line-height: 1.1;
+    }
+    .cal-badge {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 5px;
+      line-height: 1.2;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .cal-badge--free { color: #6EE7B7; background: rgba(52, 211, 153, 0.14); }
+    .cal-badge--booked { color: var(--gold-light); background: rgba(212, 175, 55, 0.24); }
+    .cal-badge--filling { color: #FDBA74; background: rgba(251, 146, 60, 0.22); }
+    .cal-badge--full { color: #FECACA; background: rgba(248, 113, 113, 0.28); }
+    .cal-badge--hold { color: var(--warn); background: rgba(251, 191, 36, 0.2); }
+    .cal-badge--block { color: var(--rose); background: rgba(244, 114, 182, 0.2); }
+    .cal-sub-avail {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+    .cal-sub-avail--free { color: #6EE7B7; }
+    .cal-sub-avail--filling { color: #FDBA74; }
+    .cal-sub-avail--full { color: #FCA5A5; }
+    .month-day-detail {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(25, 25, 31, 0.96), rgba(13, 13, 17, 0.98));
+      border: 1px solid var(--border-gold-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .month-day-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .month-day-detail-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .month-day-detail-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .month-day-rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .bms-room-card {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: rgba(52, 211, 153, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .bms-room-card.has-bookings {
+      border-color: rgba(212, 175, 55, 0.55);
+      background: rgba(212, 175, 55, 0.08);
+    }
+    .bms-room-card.is-filling {
+      border-color: rgba(251, 146, 60, 0.62);
+      background: rgba(251, 146, 60, 0.09);
+    }
+    .bms-room-card.is-full {
+      border-color: rgba(248, 113, 113, 0.65);
+      background: rgba(248, 113, 113, 0.11);
+    }
+    .bms-room-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .bms-room-status {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #6EE7B7;
+    }
+    .bms-room-card.has-bookings .bms-room-status { color: var(--gold-light); }
+    .bms-room-card.is-filling .bms-room-status { color: #FDBA74; }
+    .bms-room-card.is-full .bms-room-status { color: #FCA5A5; }
+    .bms-room-sub {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+    }
+    .month-day-bk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .month-day-bk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.78rem;
+    }
+    .month-day-bk-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .month-day-bk-info strong { color: var(--text); }
+    .month-day-bk-meta { font-size: 0.72rem; color: var(--text-muted); }
+    .ledger-sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .ledger-sync-clear {
+      border: 0;
+      background: rgba(6, 6, 8, 0.45);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ledger-sync-clear:hover { color: var(--gold-light); }
+    @media (max-width: 720px) {
+      .month-day-rooms-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 580px) {
+      .month-cal-grid, .month-cal-weekdays { gap: 4px; }
+      .cal-cell { min-height: 60px; padding: 4px 3px; gap: 2px; }
+      .cal-day-num { font-size: 0.7rem; }
+      .cal-badge { font-size: 0.55rem; padding: 1px 3px; }
+      .cal-sub-avail { font-size: 0.52rem; }
+      .cal-other-tag { font-size: 0.48rem; padding: 0 3px; }
+      .bms-dot { width: 6px; height: 6px; }
+      .incl-addons-box { max-width: 100%; }
     }
     .addon-check-left {
       display: flex;
@@ -1861,12 +2324,16 @@
                 <button type="button" class="seg-btn" data-slot-room="dinner_luxury" hidden>💎 ₹9k Luxury Dinner</button>
                 <button type="button" class="seg-btn" data-slot-room="dinner_royal" hidden>👑 ₹20k Royal Proposal</button>
               </div>
+              <div class="segmented" role="group" aria-label="Slot Manager View" id="slotViewModeGroup">
+                <button type="button" class="seg-btn is-active" data-slot-view="day">Day View</button>
+                <button type="button" class="seg-btn" data-slot-view="month">Month View</button>
+              </div>
               <input type="date" id="slotDateInput" class="date-input" aria-label="Slot Manager Date">
               <button type="button" class="btn btn--outline btn--sm" id="refreshSlotsBtn">↻ Refresh</button>
             </div>
           </div>
 
-          <div class="slot-legend">
+          <div class="slot-legend" id="slotLegend">
             <span class="legend-item"><span class="legend-dot legend-dot--free"></span>FREE</span>
             <span class="legend-item"><span class="legend-dot legend-dot--booked"></span>BOOKED</span>
             <span class="legend-item"><span class="legend-dot legend-dot--hold"></span>HOLD</span>
@@ -1875,6 +2342,28 @@
 
           <div id="slotStateBox"></div>
           <div class="slot-grid" id="slotGrid" hidden></div>
+
+          <div class="month-cal-wrap" id="slotMonthWrap" hidden>
+            <div class="month-cal-bar">
+              <button type="button" class="btn btn--outline btn--xs" id="slotMonthPrevBtn">‹ Prev</button>
+              <div class="month-cal-title" id="slotMonthLabel">December 2026</div>
+              <button type="button" class="btn btn--outline btn--xs" id="slotMonthNextBtn">Next ›</button>
+            </div>
+            <div class="month-cal-stats" id="slotMonthStats"></div>
+            <div class="bms-legend" id="slotMonthLegend">
+              <span class="bms-legend-item"><span class="bms-dot bms-dot--free"></span>Available</span>
+              <span class="bms-legend-item"><span class="bms-dot bms-dot--booked"></span>Booked</span>
+              <span class="bms-legend-item"><span class="bms-dot bms-dot--filling"></span>Filling Fast</span>
+              <span class="bms-legend-item"><span class="bms-dot bms-dot--full"></span>Full</span>
+              <span class="bms-legend-item" style="color:var(--gold-light);">Fr = Free hrs • Rm = Free rooms</span>
+            </div>
+            <div class="month-cal-weekdays">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="month-cal-grid" id="slotMonthGrid"></div>
+            <div class="subline" style="margin-top:8px;">Kisi bhi date par tap karo — neeche room-wise availability &amp; us din ki bookings khulengi (Month View band nahi hoga). Poore mahine ki bookings neeche Ledger mein dikh rahi hain.</div>
+            <div class="month-day-detail" id="slotMonthDayDetail" hidden></div>
+          </div>
         </section>
 
         <!-- Bookings Ledger -->
@@ -1883,6 +2372,10 @@
             <div>
               <h2 class="panel-title" id="ledgerTitle">Reservations &amp; Financial Ledger</h2>
               <p class="panel-sub" id="ledgerSub">Showing matching records from Firebase.</p>
+              <div id="ledgerSyncBadge" class="ledger-sync-badge" hidden>
+                <span id="ledgerSyncText"></span>
+                <button type="button" class="ledger-sync-clear" id="ledgerSyncClearBtn">Show Top Filter</button>
+              </div>
             </div>
             <input type="search" id="bookingSearch" class="search-input" placeholder="Search name, phone, booking ID…">
           </div>
@@ -2176,11 +2669,38 @@
             <div id="qbPackageHint" class="pkg-hint"></div>
           </div>
           <div class="field">
+            <label for="qbCelebrationType">Celebration Type (Occasion)</label>
+            <select id="qbCelebrationType">
+              <option value="">Select occasion (Optional)</option>
+              <option value="Birthday">Birthday</option>
+              <option value="Anniversary">Anniversary</option>
+              <option value="Proposal">Proposal</option>
+              <option value="Bride-to-Be">Bride-to-Be</option>
+              <option value="Movie Date">Movie Date (Couples)</option>
+              <option value="Friends Party">Friends Party</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="qbBookingSource">Booking Source</label>
             <select id="qbBookingSource" required>
               <option value="Walk-In" selected>Walk-In</option>
               <option value="WhatsApp">WhatsApp</option>
             </select>
+          </div>
+          <div class="field field--full" id="qbOtherCelebWrap" hidden>
+            <label for="qbOtherCelebText">Specify Occasion</label>
+            <input type="text" id="qbOtherCelebText" placeholder="e.g., Baby Shower, Farewell" maxlength="50">
+          </div>
+          <div class="field field--full" id="qbCelebDetailsWrap" hidden>
+            <div class="celeb-subpanel">
+              <div class="field" id="qbCelebNameField">
+                <label for="qbCelebName" id="qbCelebNameLabel">Name for Decor / Cake</label>
+                <input type="text" id="qbCelebName" placeholder="e.g., Rohan" maxlength="60">
+                <span class="field-err" id="qbCelebNameErr"></span>
+              </div>
+              <div class="celeb-hint" id="qbCelebHint"></div>
+            </div>
           </div>
           <div class="field">
             <label for="qbDate">Booking Date</label>
@@ -2199,6 +2719,10 @@
             </select>
           </div>
           <div class="field">
+            <label for="qbPersons">Total Persons</label>
+            <input type="number" id="qbPersons" min="1" max="150" value="2" required>
+          </div>
+          <div class="field">
             <label for="qbName">Customer Name</label>
             <input type="text" id="qbName" placeholder="Full name" maxlength="80" required>
           </div>
@@ -2206,14 +2730,11 @@
             <label for="qbWhatsapp">WhatsApp Number</label>
             <input type="tel" id="qbWhatsapp" placeholder="10-digit mobile number" inputmode="tel" required>
           </div>
-          <div class="field">
-            <label for="qbPersons">Total Persons</label>
-            <input type="number" id="qbPersons" min="1" max="150" value="2" required>
-          </div>
-          <div class="field">
+          <div class="field field--full">
             <label for="qbAdvance">Advance Collected (₹)</label>
             <input type="number" id="qbAdvance" min="0" step="1" value="750" required>
           </div>
+
 
           <div class="field field--full">
             <label>Package Included Items &amp; Optional Add-Ons (Live Prices)</label>
@@ -2317,6 +2838,33 @@
               <option value="5">5 Hours</option>
               <option value="6">6 Hours</option>
             </select>
+          </div>
+          <div class="field">
+            <label for="etCelebrationType">Celebration Type (Occasion)</label>
+            <select id="etCelebrationType">
+              <option value="">Select occasion (Optional)</option>
+              <option value="Birthday">Birthday</option>
+              <option value="Anniversary">Anniversary</option>
+              <option value="Proposal">Proposal</option>
+              <option value="Bride-to-Be">Bride-to-Be</option>
+              <option value="Movie Date">Movie Date (Couples)</option>
+              <option value="Friends Party">Friends Party</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field" id="etOtherCelebWrap" hidden>
+            <label for="etOtherCelebText">Specify Occasion</label>
+            <input type="text" id="etOtherCelebText" placeholder="e.g., Baby Shower, Farewell" maxlength="50">
+          </div>
+          <div class="field field--full" id="etCelebDetailsWrap" hidden>
+            <div class="celeb-subpanel">
+              <div class="field" id="etCelebNameField">
+                <label for="etCelebName" id="etCelebNameLabel">Name for Decor / Cake</label>
+                <input type="text" id="etCelebName" placeholder="e.g., Rohan" maxlength="60">
+                <span class="field-err" id="etCelebNameErr"></span>
+              </div>
+              <div class="celeb-hint" id="etCelebHint"></div>
+            </div>
           </div>
           <div class="field field--full">
             <label for="etExtraCharge">Extra Hourly Charge (₹) — Optional (per additional hour)</label>
@@ -2855,6 +3403,13 @@
         slotBranch: 'Kurla',
         slotRoom: 'couples',
         slotDate: '',
+        slotViewMode: 'day',
+        slotMonthCursor: '',
+        slotMonthScope: 'all',
+        slotMonthSelectedDate: '',
+        ledgerMonthOverride: '',
+        qbLetterDigitValue: '',
+        etLetterDigitValue: '',
         submittingBooking: false,
         isUploadingPhotos: false,
         isReplacingPhoto: false,
@@ -3386,6 +3941,145 @@
         }, 0);
       }
 
+      var STANDARD_CELEB_TYPES = ['Birthday', 'Anniversary', 'Proposal', 'Bride-to-Be', 'Movie Date', 'Friends Party'];
+
+      function isLegacySourceAsCelebration(val) {
+        var s = String(val || '').trim().toLowerCase();
+        return !s || s === 'walk-in' || s === 'whatsapp' || s === 'online' || s === 'whatsapp / walk-in' || s === 'offline block';
+      }
+
+      function sanitizeTwoDigitNumber(val) {
+        return String(val || '').replace(/\D/g, '').slice(0, 2);
+      }
+
+      function buildCelebrationSummary(type, name, num, numType) {
+        var t = isLegacySourceAsCelebration(type) ? '' : String(type || '').trim();
+        var nm = String(name || '').trim();
+        var dg = sanitizeTwoDigitNumber(num);
+        var nt = String(numType || '').trim();
+        if (!t && !nm && !dg) return '';
+        if (t === 'Movie Date') return 'Movie Date';
+        var parts = [];
+        if (t) parts.push(t);
+        if (nm) parts.push(nm);
+        if (dg) {
+          if (t === 'Anniversary') parts.push(dg + ' Yrs');
+          else if (nt === 'Birth Date') parts.push('Date: ' + dg);
+          else if (nt === 'Age') parts.push('Age: ' + dg);
+          else parts.push('Digit: ' + dg);
+        }
+        return parts.join(' • ');
+      }
+
+      function getBookingCelebrationSummary(b) {
+        if (!b || b.isOfflineBlock) return '';
+        if (b.celebrationSummary && String(b.celebrationSummary).trim()) return String(b.celebrationSummary).trim();
+        return buildCelebrationSummary(b.celebrationType, b.celebrationName, b.celebrationNumber, b.celebrationNumberType);
+      }
+
+      function isQuickBookLetterDigitActive() {
+        var pkg = getSelectedQuickBookPackage();
+        var inclIds = getPackageIncludedAddonIds(pkg);
+        if (inclIds.indexOf('letter_light_digit') !== -1) return true;
+        var extra = getSelectedQuickBookAddons();
+        return extra.some(function (a) { return canonicalizeAddonId(a.id) === 'letter_light_digit'; });
+      }
+
+      function isEditLetterDigitActive() {
+        var editPkg = getEditPackageMeta();
+        var inclIds = getPackageIncludedAddonIds(editPkg);
+        if (inclIds.indexOf('letter_light_digit') !== -1) return true;
+        return currentEditAddonsDraft.some(function (a) { return canonicalizeAddonId(a.id) === 'letter_light_digit'; });
+      }
+
+      function syncCelebrationUI(prefix) {
+        var typeSel = $(prefix + 'CelebrationType');
+        var otherWrap = $(prefix + 'OtherCelebWrap');
+        var otherInp = $(prefix + 'OtherCelebText');
+        var detailsWrap = $(prefix + 'CelebDetailsWrap');
+        var nameField = $(prefix + 'CelebNameField');
+        var nameLabel = $(prefix + 'CelebNameLabel');
+        var nameInp = $(prefix + 'CelebName');
+        var nameErr = $(prefix + 'CelebNameErr');
+        var hintEl = $(prefix + 'CelebHint');
+        if (!typeSel || !detailsWrap) return;
+
+        var t = typeSel.value || '';
+        otherWrap.hidden = t !== 'Other';
+        if (t !== 'Other' && otherInp) otherInp.value = '';
+        if (nameErr) nameErr.textContent = '';
+        if (nameInp) nameInp.classList.remove('is-invalid');
+
+        // Movie Date (couples) or unselected: hide name input
+        if (!t || t === 'Movie Date') {
+          detailsWrap.hidden = true;
+          if (nameInp) { nameInp.required = false; nameInp.value = ''; }
+          return;
+        }
+
+        detailsWrap.hidden = false;
+        nameField.hidden = false;
+        if (t === 'Birthday') {
+          nameLabel.textContent = 'Birthday Person Name *';
+          nameInp.placeholder = 'Kiska birthday hai? (e.g., Rohan)';
+          nameInp.required = true;
+          hintEl.textContent = 'Mandatory — cake / letter light ke liye naam zaroori hai. Number digit Add-Ons section mein dalega (jab included ya checked ho).';
+        } else if (t === 'Anniversary') {
+          nameLabel.textContent = 'Couple / Anniversary Name *';
+          nameInp.placeholder = 'e.g., Rahul & Priya';
+          nameInp.required = true;
+          hintEl.textContent = 'Mandatory — anniversary decor ke liye naam zaroori hai. Number digit Add-Ons section mein dalega (jab included ya checked ho).';
+        } else {
+          nameLabel.textContent = 'Decor Name / Text (Optional)';
+          nameInp.placeholder = t === 'Proposal' ? 'e.g., R & P' : (t === 'Bride-to-Be' ? 'e.g., Neha' : 'e.g., Team / Friend Name');
+          nameInp.required = false;
+          hintEl.textContent = 'Optional decor / cake naam.';
+        }
+      }
+
+      function readCelebrationValues(prefix) {
+        var rawSel = ($(prefix + 'CelebrationType') && $(prefix + 'CelebrationType').value) || '';
+        var otherTxt = ($(prefix + 'OtherCelebText') && $(prefix + 'OtherCelebText').value.trim().replace(/\s+/g, ' ')) || '';
+        var resolvedType = rawSel === 'Other' ? (otherTxt || 'Other') : rawSel;
+        var cName = (rawSel && rawSel !== 'Movie Date' && $(prefix + 'CelebName'))
+          ? $(prefix + 'CelebName').value.trim().replace(/\s+/g, ' ')
+          : '';
+        var digitActive = prefix === 'qb' ? isQuickBookLetterDigitActive() : isEditLetterDigitActive();
+        var rawDigit = prefix === 'qb' ? state.qbLetterDigitValue : state.etLetterDigitValue;
+        var cNum = digitActive ? sanitizeTwoDigitNumber(rawDigit || '') : '';
+        var cNumType = cNum ? (rawSel === 'Anniversary' ? 'Years' : 'Digit') : '';
+        return {
+          rawSelection: rawSel,
+          celebrationType: resolvedType,
+          celebrationName: cName,
+          celebrationNumber: cNum,
+          celebrationNumberType: cNumType,
+          celebrationSummary: buildCelebrationSummary(resolvedType, cName, cNum, cNumType)
+        };
+      }
+
+      function applyCelebrationValuesToForm(prefix, booking) {
+        var rawType = isLegacySourceAsCelebration(booking.celebrationType) ? '' : String(booking.celebrationType || '').trim();
+        var typeSel = $(prefix + 'CelebrationType');
+        var otherInp = $(prefix + 'OtherCelebText');
+        if (!typeSel) return;
+
+        if (!rawType) {
+          typeSel.value = '';
+          if (otherInp) otherInp.value = '';
+        } else if (STANDARD_CELEB_TYPES.indexOf(rawType) !== -1) {
+          typeSel.value = rawType;
+          if (otherInp) otherInp.value = '';
+        } else {
+          typeSel.value = 'Other';
+          if (otherInp) otherInp.value = rawType;
+        }
+        if ($(prefix + 'CelebName')) $(prefix + 'CelebName').value = booking.celebrationName || '';
+        if (prefix === 'et') state.etLetterDigitValue = sanitizeTwoDigitNumber(booking.celebrationNumber || '');
+        else state.qbLetterDigitValue = sanitizeTwoDigitNumber(booking.celebrationNumber || '');
+        syncCelebrationUI(prefix);
+      }
+
       function formatAddonsSummaryText(addons) {
         var list = Array.isArray(addons) ? addons : [];
         if (!list.length) return 'None';
@@ -3447,7 +4141,13 @@
           customerName: raw.customerName || (isOfflineBlock ? 'Offline Block (Admin)' : 'Guest'),
           contactNumber: raw.contactNumber || raw.phone || '',
           whatsappNumber: raw.whatsappNumber || raw.phone || raw.contactNumber || '',
-          celebrationType: raw.celebrationType || raw.occasion || 'Celebration',
+          celebrationType: isLegacySourceAsCelebration(raw.celebrationType || raw.occasion) ? (isOfflineBlock ? 'Offline Block' : '') : String(raw.celebrationType || raw.occasion).trim(),
+          celebrationName: typeof raw.celebrationName === 'string' ? raw.celebrationName.trim() : '',
+          celebrationNumber: sanitizeTwoDigitNumber(raw.celebrationNumber || ''),
+          celebrationNumberType: typeof raw.celebrationNumberType === 'string' ? raw.celebrationNumberType.trim() : '',
+          celebrationSummary: typeof raw.celebrationSummary === 'string' && raw.celebrationSummary.trim()
+            ? raw.celebrationSummary.trim()
+            : buildCelebrationSummary(raw.celebrationType || raw.occasion, raw.celebrationName, raw.celebrationNumber, raw.celebrationNumberType),
           bookingDate: bookingDate,
           date: bookingDate,
           startHour: startHour,
@@ -3519,7 +4219,7 @@
           if (!matchesDateFilter(b, todayISO)) return false;
           if (q) {
             var addonNames = (b.selectedAddons || []).map(function (a) { return a.name; }).join(' ');
-            var hay = [b.bookingId, b.customerName, b.whatsappNumber, b.contactNumber, b.packageName, b.branch, b.bookingSource, b.source, addonNames].join(' ').toLowerCase();
+            var hay = [b.bookingId, b.customerName, b.whatsappNumber, b.contactNumber, b.packageName, b.branch, b.bookingSource, b.source, b.celebrationType, b.celebrationName, b.celebrationSummary, addonNames].join(' ').toLowerCase();
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
@@ -3740,8 +4440,43 @@
           return;
         }
 
-        var rows = getFilteredBookings();
-        $('ledgerSub').textContent = 'Showing ' + rows.length + ' record' + (rows.length === 1 ? '' : 's') + ' (' + state.branchFilter + ' • ' + state.dateFilter + ').';
+        var rows;
+        var syncBadge = $('ledgerSyncBadge');
+        if (state.slotViewMode === 'month' && /^\d{4}-\d{2}$/.test(state.ledgerMonthOverride || '')) {
+          var qMonth = state.searchQuery.trim().toLowerCase();
+          var targetMonth = state.ledgerMonthOverride;
+          var targetBranch = state.slotBranch;
+          var filterByRoom = state.slotMonthScope === 'room';
+          rows = state.bookings.filter(function (b) {
+            if (!b || b.branch !== targetBranch) return false;
+            if ((b.bookingDate || '').slice(0, 7) !== targetMonth) return false;
+            if (filterByRoom) {
+              var matchesRoom = b.roomType === state.slotRoom || (!b.roomType && b.legacyRoomType && isDinnerRoom(state.slotRoom));
+              if (!matchesRoom) return false;
+            }
+            if (qMonth) {
+              var addonNamesM = (b.selectedAddons || []).map(function (a) { return a.name; }).join(' ');
+              var hayM = [b.bookingId, b.customerName, b.whatsappNumber, b.contactNumber, b.packageName, b.branch, b.bookingSource, b.source, b.celebrationType, b.celebrationName, b.celebrationSummary, addonNamesM].join(' ').toLowerCase();
+              if (hayM.indexOf(qMonth) === -1) return false;
+            }
+            return true;
+          }).sort(function (a, b) {
+            if (a.bookingDate !== b.bookingDate) return a.bookingDate < b.bookingDate ? -1 : 1;
+            if (a.startHour !== b.startHour) return a.startHour - b.startHour;
+            return (a.createdAt || '') < (b.createdAt || '') ? -1 : 1;
+          });
+          var mLabel = getMonthDisplayLabel(targetMonth);
+          var scopeTxt = filterByRoom ? getRoomLabel(state.slotRoom) : 'All Rooms';
+          $('ledgerSub').textContent = 'Showing ' + rows.length + ' record' + (rows.length === 1 ? '' : 's') + ' (' + targetBranch + ' • ' + scopeTxt + ' • ' + mLabel + ').';
+          if (syncBadge) {
+            $('ledgerSyncText').textContent = '📅 Month View: ' + mLabel + ' • ' + targetBranch + ' (' + scopeTxt + ')';
+            syncBadge.hidden = false;
+          }
+        } else {
+          rows = getFilteredBookings();
+          $('ledgerSub').textContent = 'Showing ' + rows.length + ' record' + (rows.length === 1 ? '' : 's') + ' (' + state.branchFilter + ' • ' + state.dateFilter + ').';
+          if (syncBadge) syncBadge.hidden = true;
+        }
 
         if (!rows.length) {
           box.innerHTML = '<div class="state-box"><strong>No Matching Bookings</strong>Adjust your branch, date filter, or search query.</div>';
@@ -3807,9 +4542,19 @@
           pkEl.textContent = b.packageName;
           var gsEl = document.createElement('div');
           gsEl.className = 'subline';
-          gsEl.textContent = (b.totalPersons ? b.totalPersons + ' Guests' : 'Standard') + (b.celebrationType ? ' • ' + b.celebrationType : '');
+          gsEl.textContent = (b.totalPersons ? b.totalPersons + ' Guests' : 'Standard') + (b.celebrationType && !isLegacySourceAsCelebration(b.celebrationType) ? ' • ' + b.celebrationType : '');
           c4.val.appendChild(pkEl);
           c4.val.appendChild(gsEl);
+          var rowCelebSum = getBookingCelebrationSummary(b);
+          if (rowCelebSum && (b.celebrationName || b.celebrationNumber)) {
+            var celWrap = document.createElement('div');
+            celWrap.className = 'addons-pills';
+            var celPill = document.createElement('span');
+            celPill.className = 'pill pill--celeb';
+            celPill.textContent = '🎉 ' + rowCelebSum;
+            celWrap.appendChild(celPill);
+            c4.val.appendChild(celWrap);
+          }
 
           if (!b.isOfflineBlock) {
             var rowPkg = findPackageMeta(b.branch, b.packageId, b.packageName);
@@ -3819,13 +4564,22 @@
               return !(rowInclIds.indexOf(canonicalizeAddonId(ad.id)) !== -1 && Math.round(Number(ad.price) || 0) === 0);
             });
             if (rowInclObjs.length) {
-              var incWrap = document.createElement('div');
-              incWrap.className = 'addons-pills';
-              var incPill = document.createElement('span');
-              incPill.className = 'pill pill--addon-incl';
-              incPill.textContent = '✓ Incl (₹0): ' + rowInclObjs.map(function (x) { return x.name; }).join(', ');
-              incWrap.appendChild(incPill);
-              c4.val.appendChild(incWrap);
+              var incBox = document.createElement('div');
+              incBox.className = 'incl-addons-box';
+              var incHead = document.createElement('div');
+              incHead.className = 'incl-addons-head';
+              incHead.textContent = '✓ Included FREE (₹0) — ' + rowInclObjs.length + ' items';
+              var incChips = document.createElement('div');
+              incChips.className = 'incl-addons-chips';
+              rowInclObjs.forEach(function (x) {
+                var chip = document.createElement('span');
+                chip.className = 'incl-addon-chip';
+                chip.textContent = x.name;
+                incChips.appendChild(chip);
+              });
+              incBox.appendChild(incHead);
+              incBox.appendChild(incChips);
+              c4.val.appendChild(incBox);
             }
             if (rowExtraAddons.length) {
               var addWrap = document.createElement('div');
@@ -4125,10 +4879,488 @@
         return null;
       }
 
+      function getMonthDisplayLabel(yyyyMm) {
+        var m = /^(\d{4})-(\d{2})$/.exec(yyyyMm || '');
+        if (!m) return yyyyMm || '';
+        var dt = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, 1));
+        return dt.toLocaleDateString('en-IN', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+      }
+
+      function shiftMonthISO(yyyyMm, delta) {
+        var m = /^(\d{4})-(\d{2})$/.exec(yyyyMm || '');
+        var yr = m ? Number(m[1]) : 2026;
+        var mo = m ? (Number(m[2]) - 1) : 11;
+        var dt = new Date(Date.UTC(yr, mo + delta, 1));
+        return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1);
+      }
+
+      var MONTH_ROOM_SHORT = {
+        couples: 'Couples',
+        family: 'Family',
+        heaven_couple: 'Heaven',
+        mega_party: 'Mega',
+        dinner_luxury: '₹9k',
+        dinner_royal: '₹20k'
+      };
+
+      function computeDayRoomMetrics(branch, roomType, dateISO, nowTs) {
+        var totalHours = OPERATING_HOURS.length;
+        var occupiedHours = Object.create(null);
+        var bookedCount = 0;
+        var blockCount = 0;
+        var holdIds = Object.create(null);
+        var dayBookings = [];
+
+        state.bookings.forEach(function (b) {
+          if (!b || b.bookingStatus !== 'confirmed') return;
+          if (b.branch !== branch || b.bookingDate !== dateISO) return;
+          var matchesRoom = b.roomType === roomType || (!b.roomType && b.legacyRoomType && isDinnerRoom(roomType));
+          if (!matchesRoom) return;
+          dayBookings.push(b);
+          if (b.isOfflineBlock) blockCount += 1;
+          else bookedCount += 1;
+          var sHr = Number(b.startHour);
+          var dur = Math.max(1, Number(b.durationHours) || 1);
+          if (isFinite(sHr)) {
+            for (var h = sHr; h < Math.min(24, sHr + dur); h++) {
+              if (h >= 9 && h <= 23) occupiedHours[h] = true;
+            }
+          }
+        });
+
+        OPERATING_HOURS.forEach(function (hr) {
+          var lk = getSlotLock(branch, roomType, dateISO, hr);
+          if (lk && isActiveSlotLock(lk, nowTs)) {
+            occupiedHours[hr] = true;
+            if (lk.status === 'hold') {
+              holdIds[lk.bookingId || String(hr)] = true;
+            }
+          }
+        });
+
+        var holdCount = Object.keys(holdIds).length;
+        var occupiedCount = Object.keys(occupiedHours).length;
+        var freeHours = Math.max(0, totalHours - occupiedCount);
+
+        var status = 'free';
+        if (freeHours === 0) status = 'full';
+        else if (bookedCount > 0 || blockCount > 0) status = freeHours <= 5 ? 'filling' : 'booked';
+        else if (holdCount > 0) status = 'hold';
+
+        return {
+          totalHours: totalHours,
+          occupiedCount: occupiedCount,
+          freeHours: freeHours,
+          bookedCount: bookedCount,
+          holdCount: holdCount,
+          blockCount: blockCount,
+          status: status,
+          dayBookings: dayBookings
+        };
+      }
+
+      function renderMonthDayDetail(dateISO) {
+        var box = $('slotMonthDayDetail');
+        if (!box) return;
+        if (!dateISO || !/^\d{4}-\d{2}-\d{2}$/.test(dateISO) || dateISO.slice(0, 7) !== state.slotMonthCursor) {
+          box.hidden = true;
+          box.innerHTML = '';
+          return;
+        }
+
+        var branch = state.slotBranch;
+        var rooms = getAvailableRoomsForBranch(branch);
+        var nowTs = Date.now();
+        box.hidden = false;
+        box.innerHTML = '';
+
+        var head = document.createElement('div');
+        head.className = 'month-day-detail-head';
+        var title = document.createElement('div');
+        title.className = 'month-day-detail-title';
+        title.textContent = formatPrettyDate(dateISO) + ' — Availability (' + branch + ')';
+        head.appendChild(title);
+
+        var acts = document.createElement('div');
+        acts.className = 'month-day-detail-actions';
+
+        var openDayBtn = document.createElement('button');
+        openDayBtn.type = 'button';
+        openDayBtn.className = 'btn btn--gold btn--xs';
+        openDayBtn.textContent = 'Open Hourly Slots (Day View) →';
+        openDayBtn.addEventListener('click', function () {
+          state.slotDate = dateISO;
+          $('slotDateInput').value = dateISO;
+          state.slotViewMode = 'day';
+          state.ledgerMonthOverride = '';
+          document.querySelectorAll('[data-slot-view]').forEach(function (vb) {
+            vb.classList.toggle('is-active', vb.getAttribute('data-slot-view') === 'day');
+          });
+          renderSlotGrid();
+          renderBookingsTable();
+        });
+        acts.appendChild(openDayBtn);
+
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'btn btn--outline btn--xs';
+        closeBtn.textContent = '✕';
+        closeBtn.setAttribute('aria-label', 'Close day details');
+        closeBtn.addEventListener('click', function () {
+          state.slotMonthSelectedDate = '';
+          renderSlotMonthCalendar();
+        });
+        acts.appendChild(closeBtn);
+        head.appendChild(acts);
+        box.appendChild(head);
+
+        var roomsGrid = document.createElement('div');
+        roomsGrid.className = 'month-day-rooms-grid';
+        var allDayBookings = [];
+        var seenBookingKeys = Object.create(null);
+
+        rooms.forEach(function (rm) {
+          var m = computeDayRoomMetrics(branch, rm, dateISO, nowTs);
+          m.dayBookings.forEach(function (bk) {
+            var bkKey = bk._key || bk.bookingId;
+            if (!seenBookingKeys[bkKey]) {
+              seenBookingKeys[bkKey] = true;
+              allDayBookings.push(bk);
+            }
+          });
+
+          var card = document.createElement('div');
+          card.className = 'bms-room-card' +
+            (m.status === 'full' ? ' is-full' : (m.status === 'filling' ? ' is-filling' : (m.bookedCount > 0 ? ' has-bookings' : '')));
+
+          var rName = document.createElement('div');
+          rName.className = 'bms-room-name';
+          rName.textContent = ROOM_BADGES[rm] || getRoomLabel(rm);
+          card.appendChild(rName);
+
+          var rSt = document.createElement('div');
+          rSt.className = 'bms-room-status';
+          if (m.status === 'full') rSt.textContent = 'FULL (0/' + m.totalHours + ' hrs free)';
+          else if (m.bookedCount > 0) rSt.textContent = m.bookedCount + ' Booked • ' + m.freeHours + '/' + m.totalHours + ' Free';
+          else if (m.blockCount > 0) rSt.textContent = m.blockCount + ' Blocked • ' + m.freeHours + '/' + m.totalHours + ' Free';
+          else if (m.holdCount > 0) rSt.textContent = m.holdCount + ' Hold • ' + m.freeHours + '/' + m.totalHours + ' Free';
+          else rSt.textContent = 'Available • ' + m.freeHours + '/' + m.totalHours + ' hrs free';
+          card.appendChild(rSt);
+
+          var rSub = document.createElement('div');
+          rSub.className = 'bms-room-sub';
+          rSub.textContent = m.status === 'full' ? 'Tap Open Day View to inspect' : 'BookMyShow Status: ' + (m.status === 'filling' ? 'Filling Fast' : (m.bookedCount > 0 ? 'Open' : 'Wide Open'));
+          card.appendChild(rSub);
+          roomsGrid.appendChild(card);
+        });
+        box.appendChild(roomsGrid);
+
+        allDayBookings.sort(function (a, b) {
+          return (Number(a.startHour) || 0) - (Number(b.startHour) || 0);
+        });
+
+        var listWrap = document.createElement('div');
+        listWrap.className = 'month-day-bk-list';
+        if (!allDayBookings.length) {
+          var emp = document.createElement('div');
+          emp.className = 'subline';
+          emp.textContent = 'Is date par ' + branch + ' mein koi confirmed booking nahi hai — sabhi rooms available hain.';
+          listWrap.appendChild(emp);
+        } else {
+          var hdr = document.createElement('div');
+          hdr.className = 'subline';
+          hdr.style.fontWeight = '700';
+          hdr.style.color = 'var(--gold-light)';
+          hdr.textContent = 'Bookings on ' + formatPrettyDate(dateISO) + ' (' + allDayBookings.length + '):';
+          listWrap.appendChild(hdr);
+
+          allDayBookings.forEach(function (bk) {
+            var row = document.createElement('div');
+            row.className = 'month-day-bk-row';
+            var info = document.createElement('div');
+            info.className = 'month-day-bk-info';
+            var st = document.createElement('strong');
+            st.textContent = bk.customerName + (bk.isOfflineBlock ? ' [Block]' : '');
+            var meta = document.createElement('span');
+            meta.className = 'month-day-bk-meta';
+            meta.textContent = (bk.roomLabel || getRoomLabel(bk.roomType)) + ' • ' + bk.slot + (bk.isOfflineBlock ? '' : (' • ' + formatMoney(bk.totalBookingValue)));
+            info.appendChild(st);
+            info.appendChild(meta);
+            row.appendChild(info);
+
+            if (!bk.isOfflineBlock) {
+              var viewBtn = document.createElement('button');
+              viewBtn.type = 'button';
+              viewBtn.className = 'btn btn--outline btn--xs';
+              viewBtn.textContent = 'Details / Bill';
+              viewBtn.addEventListener('click', function () {
+                var fakeLock = { status: 'confirmed', bookingId: bk.bookingId };
+                var prevRoom = state.slotRoom;
+                if (bk.roomType) state.slotRoom = bk.roomType;
+                openSlotActionModal(bk.startHour, fakeLock, bk);
+                state.slotRoom = prevRoom;
+              });
+              row.appendChild(viewBtn);
+            }
+            listWrap.appendChild(row);
+          });
+        }
+        box.appendChild(listWrap);
+      }
+
+      function renderSlotMonthCalendar() {
+        var box = $('slotStateBox');
+        var grid = $('slotGrid');
+        var legend = $('slotLegend');
+        var wrap = $('slotMonthWrap');
+        var calGrid = $('slotMonthGrid');
+        if (!state.slotMonthCursor) {
+          state.slotMonthCursor = (state.slotDate || getKolkataTodayISO()).slice(0, 7);
+        }
+
+        if (legend) legend.hidden = true;
+        grid.hidden = true;
+        box.hidden = true;
+        wrap.hidden = false;
+
+        var mParts = /^(\d{4})-(\d{2})$/.exec(state.slotMonthCursor);
+        var yr = Number(mParts[1]);
+        var mo0 = Number(mParts[2]) - 1;
+        var daysInMonth = new Date(Date.UTC(yr, mo0 + 1, 0)).getUTCDate();
+        var firstWeekdaySun0 = new Date(Date.UTC(yr, mo0, 1)).getUTCDay();
+        var startOffsetMon0 = (firstWeekdaySun0 + 6) % 7;
+
+        $('slotMonthLabel').textContent = getMonthDisplayLabel(state.slotMonthCursor);
+        var todayISO = getKolkataTodayISO();
+        var branch = state.slotBranch;
+        var rooms = getAvailableRoomsForBranch(branch);
+        var nowTs = Date.now();
+
+        // Monthly counts per room + total branch revenue
+        var roomMonthCounts = Object.create(null);
+        rooms.forEach(function (rm) { roomMonthCounts[rm] = 0; });
+        var allBranchMonthCount = 0;
+        var allBranchMonthRev = 0;
+
+        state.bookings.forEach(function (b) {
+          if (!b || b.bookingStatus !== 'confirmed' || b.isOfflineBlock) return;
+          if (b.branch !== branch) return;
+          var d = b.bookingDate || '';
+          if (d.slice(0, 7) !== state.slotMonthCursor) return;
+          allBranchMonthCount += 1;
+          allBranchMonthRev += Number(b.totalBookingValue || 0);
+          rooms.forEach(function (rm) {
+            if (b.roomType === rm || (!b.roomType && b.legacyRoomType && isDinnerRoom(rm))) {
+              roomMonthCounts[rm] += 1;
+            }
+          });
+        });
+
+        var isAllScope = state.slotMonthScope !== 'room';
+        var statsEl = $('slotMonthStats');
+        statsEl.innerHTML = '';
+
+        var summaryLine = document.createElement('div');
+        summaryLine.className = 'month-stats-summary';
+        if (isAllScope) {
+          summaryLine.innerHTML = '<strong>' + branch + ' (All Rooms):</strong> ' + allBranchMonthCount +
+            ' confirmed booking' + (allBranchMonthCount === 1 ? '' : 's') +
+            ' &nbsp;&bull;&nbsp; <strong>Month Total:</strong> ' + formatMoney(allBranchMonthRev);
+        } else {
+          var selCnt = roomMonthCounts[state.slotRoom] || 0;
+          summaryLine.innerHTML = '<strong>' + branch + ' (' + getRoomLabel(state.slotRoom) + '):</strong> ' +
+            selCnt + ' booking' + (selCnt === 1 ? '' : 's') +
+            ' &nbsp;&bull;&nbsp; <strong>All ' + branch + ' rooms:</strong> ' + allBranchMonthCount + ' total (' + formatMoney(allBranchMonthRev) + ')';
+        }
+        statsEl.appendChild(summaryLine);
+
+        var chipRow = document.createElement('div');
+        chipRow.className = 'month-room-chips';
+
+        var allChip = document.createElement('button');
+        allChip.type = 'button';
+        allChip.className = 'month-room-chip' + (isAllScope ? ' is-active' : '') + (allBranchMonthCount > 0 ? ' has-cnt' : '');
+        allChip.innerHTML = '<span>All Rooms</span><span class="chip-cnt">' + allBranchMonthCount + '</span>';
+        allChip.addEventListener('click', function () {
+          state.slotMonthScope = 'all';
+          state.ledgerMonthOverride = state.slotMonthCursor;
+          renderSlotMonthCalendar();
+          renderBookingsTable();
+        });
+        chipRow.appendChild(allChip);
+
+        rooms.forEach(function (rm) {
+          var cnt = roomMonthCounts[rm] || 0;
+          var ch = document.createElement('button');
+          ch.type = 'button';
+          ch.className = 'month-room-chip' + (!isAllScope && state.slotRoom === rm ? ' is-active' : '') + (cnt > 0 ? ' has-cnt' : '');
+          ch.innerHTML = '<span>' + (MONTH_ROOM_SHORT[rm] || getRoomLabel(rm)) + '</span><span class="chip-cnt">' + cnt + '</span>';
+          ch.addEventListener('click', function () {
+            state.slotRoom = rm;
+            state.slotMonthScope = 'room';
+            state.ledgerMonthOverride = state.slotMonthCursor;
+            syncSlotRoomButtons();
+            renderSlotMonthCalendar();
+            renderBookingsTable();
+          });
+          chipRow.appendChild(ch);
+        });
+        statsEl.appendChild(chipRow);
+
+        calGrid.innerHTML = '';
+        for (var e = 0; e < startOffsetMon0; e++) {
+          var emptyCell = document.createElement('div');
+          emptyCell.className = 'cal-cell is-empty';
+          calGrid.appendChild(emptyCell);
+        }
+
+        for (var day = 1; day <= daysInMonth; day++) {
+          (function (dd) {
+            var iso = state.slotMonthCursor + '-' + pad2(dd);
+            var cell = document.createElement('button');
+            cell.type = 'button';
+
+            var cellStateCls = '';
+            var badgeCls = 'cal-badge--free';
+            var badgeTxt = 'Free';
+            var subCls = 'cal-sub-avail--free';
+            var subTxt = '';
+            var otherRoomBooked = 0;
+
+            if (isAllScope) {
+              var totBooked = 0, totHolds = 0, totBlocks = 0, openRooms = 0;
+              rooms.forEach(function (rm) {
+                var m = computeDayRoomMetrics(branch, rm, iso, nowTs);
+                totBooked += m.bookedCount;
+                totHolds += m.holdCount;
+                totBlocks += m.blockCount;
+                if (m.freeHours > 0) openRooms += 1;
+              });
+              if (openRooms === 0) {
+                cellStateCls = 'is-full';
+                badgeCls = 'cal-badge--full';
+                badgeTxt = 'Full';
+                subCls = 'cal-sub-avail--full';
+                subTxt = '0/' + rooms.length + ' Rm';
+              } else if (totBooked > 0) {
+                var fillingAll = (openRooms < rooms.length) || (totBooked >= rooms.length);
+                cellStateCls = fillingAll ? 'is-filling' : 'has-bookings';
+                badgeCls = fillingAll ? 'cal-badge--filling' : 'cal-badge--booked';
+                badgeTxt = totBooked + ' Bkd';
+                subCls = fillingAll ? 'cal-sub-avail--filling' : '';
+                subTxt = openRooms + '/' + rooms.length + ' Rm';
+              } else if (totHolds > 0) {
+                cellStateCls = 'has-hold-only';
+                badgeCls = 'cal-badge--hold';
+                badgeTxt = totHolds + ' Hld';
+                subTxt = openRooms + '/' + rooms.length + ' Rm';
+              } else if (totBlocks > 0) {
+                cellStateCls = 'has-hold-only';
+                badgeCls = 'cal-badge--block';
+                badgeTxt = totBlocks + ' Blk';
+                subTxt = openRooms + '/' + rooms.length + ' Rm';
+              } else {
+                badgeTxt = 'Free';
+                subTxt = openRooms + ' Rm';
+              }
+            } else {
+              var rmMetrics = computeDayRoomMetrics(branch, state.slotRoom, iso, nowTs);
+              if (rmMetrics.bookedCount === 0) {
+                rooms.forEach(function (rm) {
+                  if (rm === state.slotRoom) return;
+                  var om = computeDayRoomMetrics(branch, rm, iso, nowTs);
+                  otherRoomBooked += om.bookedCount;
+                });
+              }
+              if (rmMetrics.status === 'full') {
+                cellStateCls = 'is-full';
+                badgeCls = 'cal-badge--full';
+                badgeTxt = 'Full';
+                subCls = 'cal-sub-avail--full';
+                subTxt = '0 Fr';
+              } else if (rmMetrics.bookedCount > 0) {
+                cellStateCls = rmMetrics.status === 'filling' ? 'is-filling' : 'has-bookings';
+                badgeCls = rmMetrics.status === 'filling' ? 'cal-badge--filling' : 'cal-badge--booked';
+                badgeTxt = rmMetrics.bookedCount + ' Bkd';
+                subCls = rmMetrics.status === 'filling' ? 'cal-sub-avail--filling' : '';
+                subTxt = rmMetrics.freeHours + ' Fr';
+              } else if (rmMetrics.holdCount > 0) {
+                cellStateCls = 'has-hold-only';
+                badgeCls = 'cal-badge--hold';
+                badgeTxt = rmMetrics.holdCount + ' Hld';
+                subTxt = rmMetrics.freeHours + ' Fr';
+              } else if (rmMetrics.blockCount > 0) {
+                cellStateCls = 'has-hold-only';
+                badgeCls = 'cal-badge--block';
+                badgeTxt = rmMetrics.blockCount + ' Blk';
+                subTxt = rmMetrics.freeHours + ' Fr';
+              } else {
+                badgeTxt = 'Free';
+                subTxt = rmMetrics.freeHours + ' Fr';
+              }
+            }
+
+            cell.className = 'cal-cell' +
+              (iso === todayISO ? ' is-today' : '') +
+              (iso === state.slotMonthSelectedDate ? ' is-selected' : '') +
+              (cellStateCls ? ' ' + cellStateCls : '');
+
+            var topRow = document.createElement('div');
+            topRow.className = 'cal-top-row';
+            var numEl = document.createElement('span');
+            numEl.className = 'cal-day-num';
+            numEl.textContent = String(dd);
+            topRow.appendChild(numEl);
+
+            if (!isAllScope && otherRoomBooked > 0) {
+              var ot = document.createElement('span');
+              ot.className = 'cal-other-tag';
+              ot.title = otherRoomBooked + ' booking(s) in other ' + branch + ' rooms';
+              ot.textContent = '+' + otherRoomBooked;
+              topRow.appendChild(ot);
+            }
+            cell.appendChild(topRow);
+
+            var badge = document.createElement('span');
+            badge.className = 'cal-badge ' + badgeCls;
+            badge.textContent = badgeTxt;
+            cell.appendChild(badge);
+
+            var sub = document.createElement('span');
+            sub.className = 'cal-sub-avail ' + subCls;
+            sub.textContent = subTxt;
+            cell.appendChild(sub);
+
+            // Stay inside Month View! Highlight selected date & show BookMyShow Day Snapshot below.
+            cell.addEventListener('click', function () {
+              state.slotMonthSelectedDate = iso;
+              renderSlotMonthCalendar();
+              var detailEl = $('slotMonthDayDetail');
+              if (detailEl && !detailEl.hidden) {
+                try { detailEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (se) {}
+              }
+            });
+            calGrid.appendChild(cell);
+          })(day);
+        }
+
+        renderMonthDayDetail(state.slotMonthSelectedDate);
+      }
+
       function renderSlotGrid() {
         var box = $('slotStateBox');
         var grid = $('slotGrid');
+        var legend = $('slotLegend');
+        var monthWrap = $('slotMonthWrap');
         if (!state.slotDate) state.slotDate = getKolkataTodayISO();
+        if (!state.slotMonthCursor) state.slotMonthCursor = state.slotDate.slice(0, 7);
+
+        if (state.slotViewMode === 'month') {
+          renderSlotMonthCalendar();
+          return;
+        }
+        if (legend) legend.hidden = false;
+        if (monthWrap) monthWrap.hidden = true;
 
         if (state.slotLocksError) {
           box.innerHTML = '';
@@ -4465,8 +5697,17 @@
             renderBookingsTable();
             try {
               await permanentlyDeleteBookingAndLocks(booking);
+              if (!booking.isOfflineBlock) {
+                syncToSheet({
+                  action: 'delete',
+                  bookingId: booking.bookingId,
+                  branch: booking.branch,
+                  bookingDate: booking.bookingDate,
+                  bookingStatus: 'Deleted'
+                });
+              }
               $('confirmModal').hidden = true;
-              showToast('Deleted booking ' + booking.bookingId + ' and cleared associated slot locks.', 'ok');
+              showToast('Deleted booking ' + booking.bookingId + ' from Firebase & slot locks (+ sent delete sync to Google Sheet).', 'ok');
             } catch (err) {
               showToast(err && err.message ? err.message : 'Failed to delete booking record.', 'err');
             } finally {
@@ -4500,6 +5741,7 @@
           '📅 *Date:* ' + formatPrettyDate(b.bookingDate),
           '⏰ *Time:* ' + b.startTime + ' – ' + b.endTime + ' (' + b.durationHours + ' Hour' + (b.durationHours > 1 ? 's' : '') + ')',
           '🎁 *Package:* ' + b.packageName,
+          (getBookingCelebrationSummary(b) ? ('🎉 *Occasion / Decor:* ' + getBookingCelebrationSummary(b)) : null),
           (b.selectedAddons && b.selectedAddons.length ? ('✨ *Add-Ons:* ' + formatAddonsSummaryText(b.selectedAddons)) : null),
           '💰 *Total Amount:* ' + formatMoney(b.totalBookingValue),
           '✅ *' + paymentLine + '*',
@@ -4638,6 +5880,9 @@
           if (!isIncluded) {
             cb.addEventListener('change', function () {
               lbl.classList.toggle('is-checked', cb.checked);
+              if (addon.id === 'letter_light_digit') {
+                renderQuickBookAddons();
+              }
               recalculateQuickBookPricing();
             });
           }
@@ -4656,6 +5901,54 @@
           lbl.appendChild(left);
           lbl.appendChild(priceSpan);
           grid.appendChild(lbl);
+
+          if (addon.id === 'letter_light_digit' && isChecked) {
+            var qPanel = document.createElement('div');
+            qPanel.id = 'qbAddonDigitPanel';
+            qPanel.className = 'addon-digit-panel' + (isIncluded ? ' is-included-panel' : '');
+            var qHead = document.createElement('div');
+            qHead.className = 'addon-digit-panel__head';
+            var qLbl = document.createElement('label');
+            qLbl.className = 'addon-digit-panel__label';
+            qLbl.setAttribute('for', 'qbAddonDigitInput');
+            qLbl.textContent = 'Letter Light Digit — Enter Number (1–2 Digits) *';
+            var qTag = document.createElement('span');
+            qTag.className = 'addon-digit-panel__tag';
+            qTag.textContent = isIncluded ? 'Required • Included Free' : 'Required';
+            qHead.appendChild(qLbl);
+            qHead.appendChild(qTag);
+            qPanel.appendChild(qHead);
+
+            var qInp = document.createElement('input');
+            qInp.type = 'text';
+            qInp.id = 'qbAddonDigitInput';
+            qInp.inputMode = 'numeric';
+            qInp.maxLength = 2;
+            qInp.placeholder = 'e.g., 21 / 05 / 01';
+            qInp.value = sanitizeTwoDigitNumber(state.qbLetterDigitValue || '');
+            qInp.addEventListener('input', function () {
+              qInp.value = sanitizeTwoDigitNumber(qInp.value);
+              state.qbLetterDigitValue = qInp.value;
+              if (qInp.value.length >= 1) {
+                qPanel.classList.remove('has-error');
+                var qe = $('qbAddonDigitErr');
+                if (qe) qe.textContent = '';
+              }
+            });
+            qPanel.appendChild(qInp);
+
+            var qHint = document.createElement('div');
+            qHint.className = 'subline';
+            qHint.style.margin = '0';
+            qHint.textContent = 'Age (21), Anniversary Years (05), ya Date (14) — confirm & book karne ke liye mandatory hai.';
+            qPanel.appendChild(qHint);
+
+            var qErr = document.createElement('span');
+            qErr.id = 'qbAddonDigitErr';
+            qErr.className = 'field-err';
+            qPanel.appendChild(qErr);
+            grid.appendChild(qPanel);
+          }
         });
       }
 
@@ -4788,6 +6081,7 @@
         $('quickBookForm').reset();
         lastQuickBookedRecord = null;
         state.qbManualTotalOverride = false;
+        state.qbLetterDigitValue = '';
         $('qbBranch').value = prefillBranch || state.slotBranch || 'Kurla';
         syncQuickBookRoomOptions(normalizeRoomType(prefillRoom) || normalizeRoomType(state.slotRoom) || 'couples');
         $('qbBookingSource').value = 'Walk-In';
@@ -4800,6 +6094,7 @@
         $('qbSaveBillBtn').textContent = '🖼️ Save as Bill (PNG)';
         $('qbSubmitBtn').disabled = false;
         $('qbSubmitBtn').textContent = '✓ Confirm & Book Slot';
+        syncCelebrationUI('qb');
 
         populateQuickBookPackages(null);
         $('quickBookModal').hidden = false;
@@ -4827,6 +6122,15 @@
         state.qbManualTotalOverride = false;
         recalculateQuickBookPricing();
       });
+      $('qbCelebrationType').addEventListener('change', function () {
+        syncCelebrationUI('qb');
+      });
+      $('qbCelebName').addEventListener('input', function () {
+        if (this.value.trim().length >= 2) {
+          this.classList.remove('is-invalid');
+          if ($('qbCelebNameErr')) $('qbCelebNameErr').textContent = '';
+        }
+      });
 
       $('openQuickBookBtn').addEventListener('click', function () {
         openQuickBookModal(state.branchFilter === 'Vashi' ? 'Vashi' : 'Kurla', state.slotDate || getKolkataTodayISO(), 18);
@@ -4853,6 +6157,7 @@
         var cleanPhone = normalizePhone10(rawPhone);
         var persons = Math.max(1, Number($('qbPersons').value) || 2);
         var calc = recalculateQuickBookPricing();
+        var celeb = readCelebrationValues('qb');
         var finalTotal = Math.max(0, Math.round(Number($('qbTotal').value) || calc.autoTotal));
         var adv = Math.max(0, Math.round(Number($('qbAdvance').value) || 0));
         var bal = Math.max(0, finalTotal - adv);
@@ -4866,6 +6171,11 @@
           customerName: rawName, // blank stays blank — never shown as fake placeholder
           contactNumber: cleanPhone || rawPhone,
           whatsappNumber: cleanPhone,
+          celebrationType: celeb.celebrationType,
+          celebrationName: celeb.celebrationName,
+          celebrationNumber: celeb.celebrationNumber,
+          celebrationNumberType: celeb.celebrationNumberType,
+          celebrationSummary: celeb.celebrationSummary,
           bookingDate: date,
           startHour: isFinite(startHour) ? startHour : 18,
           startTime: isFinite(startHour) ? formatHour12(startHour) : '',
@@ -4929,6 +6239,34 @@
         var total = Number(totalRaw);
         var advance = Number(advanceRaw);
         var calc = recalculateQuickBookPricing();
+        var celeb = readCelebrationValues('qb');
+        if ($('qbCelebrationType').value === 'Other' && $('qbOtherCelebText').value.trim().length < 2) {
+          $('qbOtherCelebText').focus();
+          return showFormErr('Please specify the occasion name (Other).');
+        }
+        if ((celeb.rawSelection === 'Birthday' || celeb.rawSelection === 'Anniversary') && celeb.celebrationName.length < 2) {
+          var qnmMsg = celeb.rawSelection === 'Birthday'
+            ? 'Please enter the Birthday Person Name (mandatory for cake / letter light decor).'
+            : 'Please enter the Couple / Anniversary Name (mandatory for decor setup).';
+          $('qbCelebName').classList.add('is-invalid');
+          if ($('qbCelebNameErr')) $('qbCelebNameErr').textContent = qnmMsg;
+          try { $('qbCelebName').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+          $('qbCelebName').focus();
+          return showFormErr(qnmMsg);
+        }
+        if (isQuickBookLetterDigitActive() && celeb.celebrationNumber.length < 1) {
+          var qdgMsg = 'Please enter 1–2 digits (e.g., 21 or 05) for Letter Light Digit — yeh package mein active hai isliye mandatory hai.';
+          var qdp = $('qbAddonDigitPanel');
+          var qde = $('qbAddonDigitErr');
+          var qdi = $('qbAddonDigitInput');
+          if (qdp) qdp.classList.add('has-error');
+          if (qde) qde.textContent = qdgMsg;
+          if (qdi) {
+            try { qdi.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+            qdi.focus();
+          }
+          return showFormErr(qdgMsg);
+        }
 
         if (BRANCHES.indexOf(branch) === -1) return showFormErr('Please select a valid branch (Kurla or Vashi).');
         if (allowedRooms.indexOf(roomType) === -1) return showFormErr('Selected room is not available for ' + branch + '.');
@@ -4968,7 +6306,11 @@
             customerName: name,
             contactNumber: whatsapp,
             whatsappNumber: whatsapp,
-            celebrationType: bookingSource,
+            celebrationType: celeb.celebrationType || bookingSource,
+            celebrationName: celeb.celebrationName,
+            celebrationNumber: celeb.celebrationNumber,
+            celebrationNumberType: celeb.celebrationNumberType,
+            celebrationSummary: celeb.celebrationSummary,
             bookingDate: date,
             date: date,
             startHour: startHour,
@@ -5134,6 +6476,9 @@
             addRow('WhatsApp', linkedBooking.whatsappNumber ? '+91 ' + linkedBooking.whatsappNumber : 'N/A');
             addRow('Full Window', linkedBooking.slot + ' (' + linkedBooking.durationHours + ' hr)');
             addRow('Package', linkedBooking.packageName);
+            if (getBookingCelebrationSummary(linkedBooking)) {
+              addRow('Celebration / Decor', getBookingCelebrationSummary(linkedBooking));
+            }
             if (!linkedBooking.isOfflineBlock) {
               var slotAddonsText = linkedBooking.selectedAddons && linkedBooking.selectedAddons.length
                 ? formatAddonsSummaryText(linkedBooking.selectedAddons) + ' [Total: ' + formatMoney(sumAddonsPrice(linkedBooking.selectedAddons)) + ']'
@@ -5311,6 +6656,7 @@
       document.querySelectorAll('[data-branch-filter]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           state.branchFilter = btn.getAttribute('data-branch-filter');
+          state.ledgerMonthOverride = '';
           document.querySelectorAll('[data-branch-filter]').forEach(function (b) {
             b.classList.toggle('is-active', b === btn);
           });
@@ -5322,6 +6668,7 @@
       document.querySelectorAll('[data-date-filter]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           state.dateFilter = btn.getAttribute('data-date-filter');
+          state.ledgerMonthOverride = '';
           document.querySelectorAll('[data-date-filter]').forEach(function (b) {
             b.classList.toggle('is-active', b === btn);
           });
@@ -5338,9 +6685,17 @@
 
       $('customDateInput').addEventListener('change', function () {
         state.customDate = this.value;
+        state.ledgerMonthOverride = '';
         renderAnalytics();
         renderBookingsTable();
       });
+
+      if ($('ledgerSyncClearBtn')) {
+        $('ledgerSyncClearBtn').addEventListener('click', function () {
+          state.ledgerMonthOverride = '';
+          renderBookingsTable();
+        });
+      }
 
       $('bookingSearch').addEventListener('input', function () {
         state.searchQuery = this.value;
@@ -5354,7 +6709,14 @@
             b.classList.toggle('is-active', b === btn);
           });
           syncSlotRoomButtons();
-          renderSlotGrid();
+          if (state.slotViewMode === 'month') {
+            state.ledgerMonthOverride = state.slotMonthCursor || (state.slotDate || getKolkataTodayISO()).slice(0, 7);
+            state.slotMonthSelectedDate = '';
+            renderSlotGrid();
+            renderBookingsTable();
+          } else {
+            renderSlotGrid();
+          }
         });
       });
 
@@ -5362,13 +6724,68 @@
         btn.addEventListener('click', function () {
           state.slotRoom = normalizeRoomType(btn.getAttribute('data-slot-room')) || 'couples';
           syncSlotRoomButtons();
-          renderSlotGrid();
+          if (state.slotViewMode === 'month') {
+            state.slotMonthScope = 'room';
+            state.ledgerMonthOverride = state.slotMonthCursor || (state.slotDate || getKolkataTodayISO()).slice(0, 7);
+            renderSlotGrid();
+            renderBookingsTable();
+          } else {
+            renderSlotGrid();
+          }
         });
       });
 
+      document.querySelectorAll('[data-slot-view]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextMode = btn.getAttribute('data-slot-view') === 'month' ? 'month' : 'day';
+          state.slotViewMode = nextMode;
+          document.querySelectorAll('[data-slot-view]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          if (nextMode === 'month') {
+            state.slotMonthCursor = (state.slotDate || getKolkataTodayISO()).slice(0, 7);
+            state.ledgerMonthOverride = state.slotMonthCursor;
+            state.slotMonthSelectedDate = '';
+            // Default Month View to All Rooms so the whole month's bookings show immediately (tap any room chip to narrow down)
+            state.slotMonthScope = 'all';
+            renderSlotGrid();
+            renderBookingsTable();
+          } else {
+            state.ledgerMonthOverride = '';
+            state.slotMonthSelectedDate = '';
+            renderSlotGrid();
+            renderBookingsTable();
+          }
+        });
+      });
+
+      $('slotMonthPrevBtn').addEventListener('click', function () {
+        state.slotMonthCursor = shiftMonthISO(state.slotMonthCursor || getKolkataTodayISO().slice(0, 7), -1);
+        state.slotMonthSelectedDate = '';
+        state.ledgerMonthOverride = state.slotMonthCursor;
+        renderSlotMonthCalendar();
+        renderBookingsTable();
+      });
+      $('slotMonthNextBtn').addEventListener('click', function () {
+        state.slotMonthCursor = shiftMonthISO(state.slotMonthCursor || getKolkataTodayISO().slice(0, 7), 1);
+        state.slotMonthSelectedDate = '';
+        state.ledgerMonthOverride = state.slotMonthCursor;
+        renderSlotMonthCalendar();
+        renderBookingsTable();
+      });
+
       $('slotDateInput').addEventListener('change', function () {
-        state.slotDate = this.value || getKolkataTodayISO();
-        renderSlotGrid();
+        var picked = this.value || getKolkataTodayISO();
+        state.slotDate = picked;
+        state.slotMonthCursor = picked.slice(0, 7);
+        if (state.slotViewMode === 'month') {
+          state.ledgerMonthOverride = state.slotMonthCursor;
+          state.slotMonthSelectedDate = picked;
+          renderSlotMonthCalendar();
+          renderBookingsTable();
+        } else {
+          renderSlotGrid();
+        }
       });
 
       $('refreshSlotsBtn').addEventListener('click', function () {
@@ -5377,6 +6794,7 @@
           state.slotLocksTree = snap.val() || {};
           state.slotLocksLoaded = true;
           renderSlotGrid();
+          if (state.slotViewMode === 'month') renderBookingsTable();
           showToast('Slot availability refreshed.', 'ok');
         }).catch(function () {
           showToast('Could not refresh slots.', 'err');
@@ -5579,6 +6997,9 @@
                 currentEditAddonsDraft.splice(idx, 1);
               }
               lbl.classList.toggle('is-checked', cb.checked);
+              if (addon.id === 'letter_light_digit') {
+                renderEditAddonsEditor();
+              }
               evaluateEditModalState();
             });
           }
@@ -5597,6 +7018,56 @@
           lbl.appendChild(left);
           lbl.appendChild(priceSpan);
           grid.appendChild(lbl);
+
+          if (addon.id === 'letter_light_digit' && isChecked) {
+            var ePanel = document.createElement('div');
+            ePanel.id = 'etAddonDigitPanel';
+            ePanel.className = 'addon-digit-panel' + (isIncluded ? ' is-included-panel' : '');
+            var eHead = document.createElement('div');
+            eHead.className = 'addon-digit-panel__head';
+            var eLbl = document.createElement('label');
+            eLbl.className = 'addon-digit-panel__label';
+            eLbl.setAttribute('for', 'etAddonDigitInput');
+            eLbl.textContent = 'Letter Light Digit — Enter Number (1–2 Digits) *';
+            var eTag = document.createElement('span');
+            eTag.className = 'addon-digit-panel__tag';
+            eTag.textContent = isIncluded ? 'Required • Included Free' : 'Required';
+            eHead.appendChild(eLbl);
+            eHead.appendChild(eTag);
+            ePanel.appendChild(eHead);
+
+            var eInp = document.createElement('input');
+            eInp.type = 'text';
+            eInp.id = 'etAddonDigitInput';
+            eInp.inputMode = 'numeric';
+            eInp.maxLength = 2;
+            eInp.placeholder = 'e.g., 21 / 05 / 01';
+            eInp.disabled = isSavingEdit;
+            eInp.value = sanitizeTwoDigitNumber(state.etLetterDigitValue || '');
+            eInp.addEventListener('input', function () {
+              markEditDirty();
+              eInp.value = sanitizeTwoDigitNumber(eInp.value);
+              state.etLetterDigitValue = eInp.value;
+              if (eInp.value.length >= 1) {
+                ePanel.classList.remove('has-error');
+                var ee = $('etAddonDigitErr');
+                if (ee) ee.textContent = '';
+              }
+            });
+            ePanel.appendChild(eInp);
+
+            var eHint = document.createElement('div');
+            eHint.className = 'subline';
+            eHint.style.margin = '0';
+            eHint.textContent = 'Age (21), Anniversary Years (05), ya Date (14) — save karne ke liye mandatory hai.';
+            ePanel.appendChild(eHint);
+
+            var eErr = document.createElement('span');
+            eErr.id = 'etAddonDigitErr';
+            eErr.className = 'field-err';
+            ePanel.appendChild(eErr);
+            grid.appendChild(ePanel);
+          }
         });
 
         // Also render custom or legacy add-ons not in ADDON_MASTER_LIST
@@ -5703,7 +7174,7 @@
       }
 
       function setEditFormDisabled(disabled) {
-        ['etBranch', 'etRoom', 'etDate', 'etStartHour', 'etDuration', 'etExtraCharge', 'etCustomAddonName', 'etCustomAddonPrice', 'etAddCustomAddonBtn'].forEach(function (id) {
+        ['etBranch', 'etRoom', 'etDate', 'etStartHour', 'etDuration', 'etCelebrationType', 'etOtherCelebText', 'etCelebName', 'etAddonDigitInput', 'etExtraCharge', 'etCustomAddonName', 'etCustomAddonPrice', 'etAddCustomAddonBtn'].forEach(function (id) {
           var el = $(id);
           if (el) el.disabled = disabled;
         });
@@ -5862,6 +7333,7 @@
         $('etDate').value = booking.bookingDate;
         $('etStartHour').value = String(booking.startHour);
         $('etDuration').value = String(Math.min(6, Math.max(1, booking.durationHours || 1)));
+        applyCelebrationValuesToForm('et', booking);
         $('etExtraCharge').value = '';
         $('etCustomAddonName').value = '';
         $('etCustomAddonPrice').value = '';
@@ -5898,6 +7370,20 @@
       ['etRoom', 'etDate', 'etStartHour', 'etDuration', 'etExtraCharge'].forEach(function (id) {
         $(id).addEventListener('input', function () { markEditDirty(); evaluateEditModalState(); });
         $(id).addEventListener('change', function () { markEditDirty(); evaluateEditModalState(); });
+      });
+      $('etCelebrationType').addEventListener('change', function () {
+        markEditDirty();
+        syncCelebrationUI('et');
+      });
+      ['etOtherCelebText', 'etCelebName'].forEach(function (id) {
+        $(id).addEventListener('input', function () {
+          markEditDirty();
+          if (id === 'etCelebName' && this.value.trim().length >= 2) {
+            this.classList.remove('is-invalid');
+            if ($('etCelebNameErr')) $('etCelebNameErr').textContent = '';
+          }
+        });
+        $(id).addEventListener('change', markEditDirty);
       });
 
       $('etAddCustomAddonBtn').addEventListener('click', function () {
@@ -5950,6 +7436,11 @@
           slot: formatRange12(sh, dur),
           durationHours: dur,
           packageId: currentEditSnapshot.packageId,
+          celebrationType: readCelebrationValues('et').celebrationType,
+          celebrationName: readCelebrationValues('et').celebrationName,
+          celebrationNumber: readCelebrationValues('et').celebrationNumber,
+          celebrationNumberType: readCelebrationValues('et').celebrationNumberType,
+          celebrationSummary: readCelebrationValues('et').celebrationSummary,
           includedAddons: getIncludedAddonObjects(getEditPackageMeta()),
           selectedAddons: bill.selectedAddons,
           addonsTotal: bill.newAddonsTotal,
@@ -5982,7 +7473,7 @@
         syncRateChipSelection(this.value.trim());
       });
 
-      function executeSafeSlotAndBookingUpdate(snap, newBranch, newRoomType, newDate, newStartHour, newDuration, bill, extraRate) {
+      function executeSafeSlotAndBookingUpdate(snap, newBranch, newRoomType, newDate, newStartHour, newDuration, bill, extraRate, celebObj) {
         var newHours = getRequiredHours(newStartHour, newDuration);
         var origHours = getRequiredHours(snap.startHour, snap.durationHours);
         var sameLocation = (snap.roomType && !snap.legacyRoomType && newBranch === snap.branch && newRoomType === snap.roomType && newDate === snap.bookingDate);
@@ -6001,6 +7492,11 @@
           endTime: formatHour12(newStartHour + newDuration),
           slot: formatRange12(newStartHour, newDuration),
           durationHours: newDuration,
+          celebrationType: (celebObj && celebObj.celebrationType) ? celebObj.celebrationType : (snap.raw && snap.raw.celebrationType ? snap.raw.celebrationType : ''),
+          celebrationName: celebObj ? celebObj.celebrationName : '',
+          celebrationNumber: celebObj ? celebObj.celebrationNumber : '',
+          celebrationNumberType: celebObj ? celebObj.celebrationNumberType : '',
+          celebrationSummary: celebObj ? celebObj.celebrationSummary : '',
           selectedAddons: bill.selectedAddons,
           addonsTotal: bill.newAddonsTotal,
           totalBookingValue: bill.updatedTotal,
@@ -6191,6 +7687,44 @@
         var extraVal = $('etExtraCharge').value.trim();
         var extraRate = extraVal === '' ? 0 : Number(extraVal);
         var bill = calculateRevisedBill(currentEditSnapshot, newDuration, extraRate, currentEditAddonsDraft);
+        var etCeleb = readCelebrationValues('et');
+        if ($('etCelebrationType').value === 'Other' && $('etOtherCelebText').value.trim().length < 2) {
+          var ceNote = $('etNote');
+          ceNote.className = 'modal-note is-err';
+          ceNote.textContent = 'Please specify the occasion name (Other).';
+          ceNote.hidden = false;
+          return;
+        }
+        if ((etCeleb.rawSelection === 'Birthday' || etCeleb.rawSelection === 'Anniversary') && etCeleb.celebrationName.length < 2) {
+          var enmMsg = etCeleb.rawSelection === 'Birthday'
+            ? 'Please enter the Birthday Person Name before saving.'
+            : 'Please enter the Couple / Anniversary Name before saving.';
+          $('etCelebName').classList.add('is-invalid');
+          if ($('etCelebNameErr')) $('etCelebNameErr').textContent = enmMsg;
+          var ecn = $('etNote');
+          ecn.className = 'modal-note is-err';
+          ecn.textContent = enmMsg;
+          ecn.hidden = false;
+          $('etCelebName').focus();
+          return;
+        }
+        if (isEditLetterDigitActive() && etCeleb.celebrationNumber.length < 1) {
+          var edgMsg = 'Please enter 1–2 digits (e.g., 21 or 05) for Letter Light Digit before saving.';
+          var edp = $('etAddonDigitPanel');
+          var ede = $('etAddonDigitErr');
+          var edi = $('etAddonDigitInput');
+          if (edp) edp.classList.add('has-error');
+          if (ede) ede.textContent = edgMsg;
+          var edn = $('etNote');
+          edn.className = 'modal-note is-err';
+          edn.textContent = edgMsg;
+          edn.hidden = false;
+          if (edi) {
+            try { edi.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+            edi.focus();
+          }
+          return;
+        }
 
         isSavingEdit = true;
         setEditFormDisabled(true);
@@ -6202,7 +7736,7 @@
         noteEl.textContent = 'Verifying booking state and saving add-ons, slots & updated bill to Firebase…';
         noteEl.hidden = false;
 
-        executeSafeSlotAndBookingUpdate(currentEditSnapshot, newBranch, newRoomType, newDate, newStartHour, newDuration, bill, extraRate)
+        executeSafeSlotAndBookingUpdate(currentEditSnapshot, newBranch, newRoomType, newDate, newStartHour, newDuration, bill, extraRate, etCeleb)
           .then(function (updatedBooking) {
             var sheetPayMode = updatedBooking.venuePaymentStatus === 'completed'
               ? (updatedBooking.venuePaymentMode === 'cash' ? 'Cash' : 'Online')
@@ -6212,6 +7746,11 @@
               bookingId: updatedBooking.bookingId,
               bookingDate: updatedBooking.bookingDate,
               slot: updatedBooking.slot,
+              celebrationType: updatedBooking.celebrationType || '',
+              celebrationName: updatedBooking.celebrationName || '',
+              celebrationNumber: updatedBooking.celebrationNumber || '',
+              celebrationNumberType: updatedBooking.celebrationNumberType || '',
+              celebrationSummary: getBookingCelebrationSummary(updatedBooking),
               selectedAddons: updatedBooking.selectedAddons,
               addonsTotal: updatedBooking.addonsTotal,
               addonsSummary: formatAddonsSummaryText(updatedBooking.selectedAddons),
@@ -7418,6 +8957,7 @@
         if (b.bookingDate) lines.push('📅 *Date:* ' + formatPrettyDate(b.bookingDate));
         if (b.slot) lines.push('⏰ *Time:* ' + b.slot + (b.durationHours ? ' (' + b.durationHours + ' Hr' + (b.durationHours > 1 ? 's' : '') + ')' : ''));
         lines.push('🎁 *Package:* ' + (b.packageName || 'Celebration Package'));
+        if (getBookingCelebrationSummary(b)) lines.push('🎉 *Occasion / Decor:* ' + getBookingCelebrationSummary(b));
         if (b.totalPersons) lines.push('👥 *Guests:* ' + b.totalPersons);
         if (inclObjs.length) lines.push('✅ *Included (₹0):* ' + inclObjs.map(function (x) { return x.name; }).join(', '));
         if (extraAddons.length) lines.push('✨ *Extra Add-Ons:* ' + formatAddonsSummaryText(extraAddons));
@@ -7484,6 +9024,8 @@
         if (b.bookingDate) infoRows.push(['Date', formatPrettyDate(b.bookingDate)]);
         if (b.slot) infoRows.push(['Program Time', b.slot + (b.durationHours ? ' (' + b.durationHours + ' Hr' + (b.durationHours > 1 ? 's' : '') + ')' : '')]);
         if (b.totalPersons) infoRows.push(['Total Guests', String(b.totalPersons)]);
+        var billCelebSum = getBookingCelebrationSummary(b);
+        if (billCelebSum) infoRows.push(['Occasion / Decor', billCelebSum]);
 
         var isCancelled = b.bookingStatus === 'cancelled';
         var isPaid = !isEstimate && !isCancelled && (b.venuePaymentStatus === 'completed' || bal === 0);
@@ -7980,6 +9522,7 @@
       populateEditStartHourOptions();
       syncSlotRoomButtons();
       state.slotDate = getKolkataTodayISO();
+      state.slotMonthCursor = state.slotDate.slice(0, 7);
       $('slotDateInput').value = state.slotDate;
       startAuthListener();
     })();

@@ -1099,6 +1099,30 @@
     .field__error { min-height: 1.1em; font-size: 0.78rem; color: var(--error); }
     .field__hint { font-size: 0.76rem; color: var(--text-muted); }
 
+    .celeb-subpanel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(212, 175, 55, 0.05);
+      border: 1px dashed var(--line-strong);
+    }
+    .celeb-hint {
+      font-size: 0.78rem;
+      color: var(--rose);
+      line-height: 1.45;
+    }
+    .adult-id-note {
+      grid-column: 1 / -1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(232, 155, 174, 0.08);
+      border: 1px solid rgba(232, 155, 174, 0.32);
+      color: #FBCFE8;
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
     .inline-check {
       display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text-muted);
       cursor: pointer; margin-top: 4px; user-select: none;
@@ -1202,6 +1226,81 @@
     .addon-item__name { font-size: 0.86rem; font-weight: 600; color: #fff; }
     .addon-item__price { font-family: var(--font-head); font-size: 0.84rem; font-weight: 700; color: var(--gold-soft); white-space: nowrap; }
     .addon-item.is-included .addon-item__price { color: var(--green); font-size: 0.78rem; }
+    .addon-digit-panel {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(212, 175, 55, 0.07);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+    }
+    .addon-digit-panel.is-included-panel {
+      background: rgba(74, 222, 128, 0.07);
+      border-color: rgba(74, 222, 128, 0.48);
+    }
+    .addon-digit-panel.has-error {
+      border-color: var(--error);
+      background: rgba(251, 113, 133, 0.08);
+    }
+    .addon-digit-panel__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .addon-digit-panel__label {
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold-soft);
+    }
+    .addon-digit-panel.is-included-panel .addon-digit-panel__label { color: #BBF7D0; }
+    .addon-digit-panel__tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+    .addon-digit-panel.is-included-panel .addon-digit-panel__tag {
+      background: rgba(74, 222, 128, 0.16);
+      color: var(--green);
+      border-color: rgba(74, 222, 128, 0.42);
+    }
+    .addon-digit-panel input[type="text"] {
+      width: 100%;
+      max-width: 240px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #09090c;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .addon-digit-panel input[type="text"]:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+    .addon-digit-panel.has-error input[type="text"] {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.18);
+    }
+    .addon-digit-panel__hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
 
     /* =========================================================
        TERMS & CONDITIONS
@@ -2351,6 +2450,19 @@
                 <span class="field__error" id="otherCelebrationErr"></span>
               </div>
 
+              <div class="field field--full" id="celebDetailsWrap" hidden>
+                <div class="celeb-subpanel">
+                  <div class="field" id="celebNameField">
+                    <label for="celebrationName" id="celebNameLabel">Name for Decor / Cake</label>
+                    <input type="text" id="celebrationName" name="celebrationName" maxlength="60" placeholder="e.g., Rohan">
+                    <span class="field__error" id="celebrationNameErr"></span>
+                  </div>
+                  <p class="celeb-hint" id="celebHint"></p>
+                </div>
+              </div>
+              <p class="adult-id-note" id="adultIdNote" hidden>Note: Valid Govt ID (18+ age proof) is required for all guests at check-in for Couples &amp; Proposal suites.</p>
+
+
               <div class="field">
                 <label for="totalPersons">Total Persons (<span id="baseGuestsHint">Min 2</span>)</label>
                 <div class="stepper">
@@ -2426,6 +2538,7 @@
               <h4>Mandatory Venue Terms &amp; Conditions</h4>
               <ul class="terms-list">
                 <li>Valid Government ID is mandatory for all guests at check-in.</li>
+                <li>All guests confirm they are 18+ years of age for Couples / Proposal suites.</li>
                 <li>The venue is intended for celebration purposes only and not for intimate gatherings.</li>
                 <li>Customers are liable for any property or decor damage.</li>
                 <li>Alcohol, cigarettes, outside food, sparkle candles, party bombs, and snow spray are strictly prohibited.</li>
@@ -2435,7 +2548,7 @@
               </ul>
               <label class="terms-accept">
                 <input type="checkbox" id="termsAccept" required>
-                <span>I have read and accept all BLINK EVENTS Terms &amp; Conditions.</span>
+                <span>I confirm all guests meet the 18+ age requirement for Couples / Proposal bookings and accept all BLINK EVENTS Terms &amp; Conditions.</span>
               </label>
               <span class="field__error" id="termsErr"></span>
             </div>
@@ -3567,6 +3680,7 @@
         bookingDate: '',
         selectedStartHour: null,
         selectedAddons: {},
+        letterDigitValue: '',
         totalPersons: 2,
         slotLocks: {},
         legacyBookings: [],
@@ -4553,6 +4667,42 @@
           label.appendChild(left);
           label.appendChild(h('span', 'addon-item__price', isIncluded ? 'Included ✓ (₹0)' : money(addon.price)));
           grid.appendChild(label);
+
+          if (addon.id === 'letter_digit' && isChecked) {
+            var digitPanel = h('div', 'addon-digit-panel' + (isIncluded ? ' is-included-panel' : ''));
+            digitPanel.id = 'addonDigitPanel';
+            var dHead = h('div', 'addon-digit-panel__head');
+            var dLabel = document.createElement('label');
+            dLabel.className = 'addon-digit-panel__label';
+            dLabel.setAttribute('for', 'addonDigitInput');
+            dLabel.textContent = 'Letter Light Digit — Enter Number (1–2 Digits) *';
+            dHead.appendChild(dLabel);
+            dHead.appendChild(h('span', 'addon-digit-panel__tag', isIncluded ? 'Required • Included Free' : 'Required'));
+            digitPanel.appendChild(dHead);
+
+            var dInp = document.createElement('input');
+            dInp.type = 'text';
+            dInp.id = 'addonDigitInput';
+            dInp.inputMode = 'numeric';
+            dInp.maxLength = 2;
+            dInp.placeholder = 'e.g., 21 / 05 / 01';
+            dInp.value = sanitizeTwoDigitNumber(state.letterDigitValue || '');
+            dInp.addEventListener('input', function () {
+              dInp.value = sanitizeTwoDigitNumber(dInp.value);
+              state.letterDigitValue = dInp.value;
+              if (dInp.value.length >= 1) {
+                digitPanel.classList.remove('has-error');
+                var errEl = document.getElementById('addonDigitErr');
+                if (errEl) errEl.textContent = '';
+              }
+            });
+            digitPanel.appendChild(dInp);
+            digitPanel.appendChild(h('span', 'addon-digit-panel__hint', 'Write the 1–2 digit number for light decor (e.g., Age 21, Anniversary 05, or Date 14). Mandatory to proceed.'));
+            var dErr = h('span', 'field__error', '');
+            dErr.id = 'addonDigitErr';
+            digitPanel.appendChild(dErr);
+            grid.appendChild(digitPanel);
+          }
         });
       }
 
@@ -4585,6 +4735,7 @@
         renderPackages();
         renderAddons();
         renderRoomIndicator();
+        if (typeof syncAdultIdNote === 'function') syncAdultIdNote();
         if (roomChanged && !skipSubscribe) {
           subscribeAvailability();
         } else {
@@ -4982,19 +5133,106 @@
       var celebrationSelect = document.getElementById('celebrationType');
       var otherCelebrationWrap = document.getElementById('otherCelebrationWrap');
       var otherCelebrationInput = document.getElementById('otherCelebrationText');
+      var celebDetailsWrap = document.getElementById('celebDetailsWrap');
+      var celebNameField = document.getElementById('celebNameField');
+      var celebNameLabel = document.getElementById('celebNameLabel');
+      var celebNameInput = document.getElementById('celebrationName');
+      var celebNameErr = document.getElementById('celebrationNameErr');
+      var celebHintEl = document.getElementById('celebHint');
+      var adultIdNoteEl = document.getElementById('adultIdNote');
 
-      celebrationSelect.addEventListener('change', function () {
-        document.getElementById('celebrationTypeErr').textContent = '';
-        if (celebrationSelect.value === 'Other') {
+      function sanitizeTwoDigitNumber(val) {
+        return String(val || '').replace(/\D/g, '').slice(0, 2);
+      }
+
+      function isLetterDigitActive(pkg) {
+        if (!pkg) pkg = PACKAGES[state.packageId];
+        if (!pkg) return false;
+        return (Array.isArray(pkg.includedAddons) && pkg.includedAddons.indexOf('letter_digit') !== -1) ||
+          !!state.selectedAddons['letter_digit'];
+      }
+
+      function buildCelebrationSummary(type, name, num, numType) {
+        var t = String(type || '').trim();
+        var nm = String(name || '').trim();
+        var dg = sanitizeTwoDigitNumber(num);
+        if (!t && !nm && !dg) return '';
+        if (t === 'Movie Date' && !dg) return 'Movie Date';
+        var parts = [];
+        if (t) parts.push(t);
+        if (nm) parts.push(nm);
+        if (dg) {
+          if (t === 'Anniversary') parts.push(dg + ' Yrs');
+          else if (numType === 'Birth Date') parts.push('Date: ' + dg);
+          else if (numType === 'Age') parts.push('Age: ' + dg);
+          else parts.push('Digit: ' + dg);
+        }
+        return parts.join(' • ');
+      }
+
+      function syncAdultIdNote() {
+        if (!adultIdNoteEl) return;
+        var pkg = PACKAGES[state.packageId];
+        var isCouplesRoom = pkg && (pkg.category === 'love_paradise' || pkg.category === 'heaven_couple' || pkg.category === 'dinner_luxury' || pkg.category === 'dinner_royal');
+        var isProposal = celebrationSelect && celebrationSelect.value === 'Proposal';
+        adultIdNoteEl.hidden = !(isCouplesRoom || isProposal);
+      }
+
+      function syncCustomerCelebrationUI() {
+        var t = celebrationSelect.value || '';
+        if (t === 'Other') {
           otherCelebrationWrap.hidden = false;
           otherCelebrationInput.required = true;
-          otherCelebrationInput.focus();
         } else {
           otherCelebrationWrap.hidden = true;
           otherCelebrationInput.required = false;
           otherCelebrationInput.value = '';
           document.getElementById('otherCelebrationErr').textContent = '';
         }
+
+        if (celebNameErr) celebNameErr.textContent = '';
+        if (celebNameField) celebNameField.classList.remove('has-error');
+        syncAdultIdNote();
+
+        // Movie Date (couples) or unselected: hide name input completely
+        if (!t || t === 'Movie Date') {
+          celebDetailsWrap.hidden = true;
+          celebNameInput.required = false;
+          celebNameInput.value = '';
+          return;
+        }
+
+        celebDetailsWrap.hidden = false;
+        celebNameField.hidden = false;
+        if (t === 'Birthday') {
+          celebNameLabel.textContent = 'Birthday Person Name *';
+          celebNameInput.placeholder = 'Enter birthday person name (e.g., Rohan)';
+          celebNameInput.required = true;
+          celebHintEl.textContent = 'Mandatory — required for birthday cake / letter light setup. Number digit appears inside Add-Ons if selected or included.';
+        } else if (t === 'Anniversary') {
+          celebNameLabel.textContent = 'Couple / Anniversary Name *';
+          celebNameInput.placeholder = 'Enter couple name (e.g., Rahul & Priya)';
+          celebNameInput.required = true;
+          celebHintEl.textContent = 'Mandatory — required for anniversary decor setup. Number digit appears inside Add-Ons if selected or included.';
+        } else {
+          celebNameLabel.textContent = 'Decor Name / Text (Optional)';
+          celebNameInput.placeholder = t === 'Proposal' ? 'e.g., R & P' : (t === 'Bride-to-Be' ? 'e.g., Neha' : 'e.g., Friend / Group Name');
+          celebNameInput.required = false;
+          celebHintEl.textContent = 'Optional name for letter lights / cake decor.';
+        }
+      }
+
+      celebNameInput.addEventListener('input', function () {
+        if (celebNameInput.value.trim().length >= 2) {
+          if (celebNameErr) celebNameErr.textContent = '';
+          if (celebNameField) celebNameField.classList.remove('has-error');
+        }
+      });
+
+      celebrationSelect.addEventListener('change', function () {
+        document.getElementById('celebrationTypeErr').textContent = '';
+        syncCustomerCelebrationUI();
+        if (celebrationSelect.value === 'Other') otherCelebrationInput.focus();
       });
 
       otherCelebrationInput.addEventListener('input', function () {
@@ -5054,6 +5292,25 @@
           setErr('otherCelebrationErr', '');
         }
 
+        var firstInvalidEl = null;
+        var cName = (cType && cType !== 'Movie Date') ? celebNameInput.value.trim().replace(/\s+/g, ' ') : '';
+        if (cType === 'Birthday' || cType === 'Anniversary') {
+          if (cName.length < 2) {
+            var nMsg = cType === 'Birthday'
+              ? 'Please enter the birthday person name to proceed.'
+              : 'Please enter the couple / anniversary name to proceed.';
+            setErr('celebrationNameErr', nMsg);
+            if (celebNameField) celebNameField.classList.add('has-error');
+            if (!firstInvalidEl) firstInvalidEl = celebNameInput;
+          } else {
+            setErr('celebrationNameErr', '');
+            if (celebNameField) celebNameField.classList.remove('has-error');
+          }
+        } else {
+          setErr('celebrationNameErr', '');
+          if (celebNameField) celebNameField.classList.remove('has-error');
+        }
+
         setErr('bookingDateErr', (!state.bookingDate || state.bookingDate < todayISO()) ? 'Please select today or a future date.' : '');
 
         var pkg = PACKAGES[state.packageId];
@@ -5061,6 +5318,21 @@
           setErr('slotErr', state.selectedStartHour !== null ? 'Slot Not Available! Your selected package overlaps with an already booked or unavailable time. Please select another available slot.' : 'Please select an available hourly slot.');
         } else {
           setErr('slotErr', '');
+        }
+
+        var digitActive = isLetterDigitActive(pkg);
+        var cNum = digitActive ? sanitizeTwoDigitNumber(state.letterDigitValue || '') : '';
+        var dPanel = document.getElementById('addonDigitPanel');
+        var dErrEl = document.getElementById('addonDigitErr');
+        var dInpEl = document.getElementById('addonDigitInput');
+        if (digitActive && cNum.length < 1) {
+          if (dErrEl) dErrEl.textContent = 'Please enter 1–2 digits (e.g., 21 or 05) for Letter Light Digit to proceed.';
+          if (dPanel) dPanel.classList.add('has-error');
+          ok = false;
+          if (!firstInvalidEl && dInpEl) firstInvalidEl = dInpEl;
+        } else {
+          if (dErrEl) dErrEl.textContent = '';
+          if (dPanel) dPanel.classList.remove('has-error');
         }
 
         if (state.totalPersons < pkg.baseGuests) {
@@ -5072,12 +5344,23 @@
         var termsOk = document.getElementById('termsAccept').checked;
         setErr('termsErr', !termsOk ? 'You must accept the Terms & Conditions to proceed.' : '');
 
-        if (!ok) return null;
+        if (!ok) {
+          if (firstInvalidEl) {
+            try { firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (se) {}
+            try { firstInvalidEl.focus(); } catch (fe) {}
+          }
+          return null;
+        }
+        var cNumType = cNum ? (cType === 'Anniversary' ? 'Years' : 'Digit') : '';
         return {
           customerName: name,
           contactNumber: contact,
           whatsappNumber: wa,
-          celebrationType: resolvedCelebration
+          celebrationType: resolvedCelebration,
+          celebrationName: cName,
+          celebrationNumber: cNum,
+          celebrationNumberType: cNumType,
+          celebrationSummary: buildCelebrationSummary(resolvedCelebration, cName, cNum, cNumType)
         };
       }
 
@@ -5423,6 +5706,10 @@
                   contactNumber: clean.contactNumber,
                   whatsappNumber: clean.whatsappNumber,
                   celebrationType: clean.celebrationType,
+                  celebrationName: clean.celebrationName || '',
+                  celebrationNumber: clean.celebrationNumber || '',
+                  celebrationNumberType: clean.celebrationNumberType || '',
+                  celebrationSummary: clean.celebrationSummary || clean.celebrationType,
                   bookingDate: bookingDate,
                   date: bookingDate,
                   startHour: startHour,
@@ -5720,7 +6007,7 @@
             ['Branch', r.branch || 'Kurla'],
             ['Room', resolveBookingRoomLabel(r)],
             ['Customer', r.customerName || 'Guest'],
-            ['Celebration', r.celebrationType || 'Celebration'],
+            ['Celebration', r.celebrationSummary || r.celebrationType || 'Celebration'],
             ['Package', r.packageName || 'Package'],
             ['Guests', String(r.totalPersons || 2)],
             ['Date', formatDate(r.bookingDate || r.date)],
@@ -5800,6 +6087,7 @@
           ['Branch', branchName],
           ['Room / Suite', resolveBookingRoomLabel(r)],
           ['Package', r.packageName || 'Celebration Package'],
+          ['Occasion / Decor', r.celebrationSummary || r.celebrationType || 'Celebration'],
           ['Booking Date', formatDate(r.bookingDate || r.date)],
           ['Time Slot', r.slot || ((r.startTime || '') + ' – ' + (r.endTime || ''))],
           ['Guests', formatGuestsSummaryText(r)],
@@ -5852,7 +6140,7 @@
         var customerName = safeStr(r.customerName, 'Guest');
         var contactVal = safeStr(r.contactNumber || r.whatsappNumber, 'Not provided');
         var pkgPart = safeStr(r.packageName, 'Celebration Package');
-        var celebPart = safeStr(r.celebrationType, '');
+        var celebPart = safeStr(r.celebrationSummary || r.celebrationType, '');
         var packageDisplay = celebPart ? (pkgPart + ' (' + celebPart + ')') : pkgPart;
         var dateDisplay = formatDate(r.bookingDate || r.date);
         if (dateDisplay === 'Not selected') dateDisplay = safeStr(r.bookingDate || r.date, 'N/A');
@@ -6341,7 +6629,7 @@
         var slotStr = safeStr(r.slot, ((safeStr(r.startTime, '') && safeStr(r.endTime, '')) ? (r.startTime + ' - ' + r.endTime) : 'N/A'));
         var customerName = safeStr(r.customerName, 'Guest');
         var pkgName = safeStr(r.packageName, 'Celebration Package');
-        var celebType = safeStr(r.celebrationType, 'Celebration');
+        var celebType = safeStr(r.celebrationSummary || r.celebrationType, 'Celebration');
         var balanceNum = isFinite(Number(r.balanceAtVenue)) ? Number(r.balanceAtVenue) : 0;
 
         var guestsText = formatGuestsSummaryText(r);
@@ -7418,6 +7706,7 @@
             ['Branch', branchName],
             ['Room / Suite', resolveBookingRoomLabel(b)],
             ['Package', b.packageName || 'Celebration Package'],
+            ['Occasion / Decor', b.celebrationSummary || b.celebrationType || 'Celebration'],
             ['Booking Date', formatDate(b.bookingDate || b.date)],
             ['Session Time Slot', b.slot || ((b.startTime || '') + ' – ' + (b.endTime || ''))],
             ['Guests', formatGuestsSummaryText(b)],
