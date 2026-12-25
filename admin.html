@@ -4003,10 +4003,46 @@
       }
 
       function startAuthListener() {
-        if (!initFirebaseApp()) return;
-        state.auth.onAuthStateChanged(function (user) {
-          applyAuthUI(user);
-        });
+        var settled = false;
+        var authTimeout = setTimeout(function () {
+          if (settled) return;
+          settled = true;
+          var checkingEl = $('loginChecking');
+          var formWrap = $('loginFormWrap');
+          if (checkingEl) checkingEl.hidden = true;
+          if (formWrap) formWrap.hidden = false;
+          if ($('loginError') && !$('loginError').textContent) {
+            $('loginError').textContent = 'Connection slow — please sign in manually.';
+          }
+        }, 4500);
+
+        if (!initFirebaseApp()) {
+          clearTimeout(authTimeout);
+          return;
+        }
+        try {
+          state.auth.onAuthStateChanged(function (user) {
+            settled = true;
+            clearTimeout(authTimeout);
+            applyAuthUI(user);
+          }, function (err) {
+            settled = true;
+            clearTimeout(authTimeout);
+            var checkingEl = $('loginChecking');
+            var formWrap = $('loginFormWrap');
+            if (checkingEl) checkingEl.hidden = true;
+            if (formWrap) formWrap.hidden = false;
+            if ($('loginError')) $('loginError').textContent = mapAuthError(err);
+          });
+        } catch (err) {
+          settled = true;
+          clearTimeout(authTimeout);
+          var checkingEl = $('loginChecking');
+          var formWrap = $('loginFormWrap');
+          if (checkingEl) checkingEl.hidden = true;
+          if (formWrap) formWrap.hidden = false;
+          if ($('loginError')) $('loginError').textContent = mapAuthError(err);
+        }
       }
 
       $('togglePasswordBtn').addEventListener('click', function () {
@@ -10065,10 +10101,10 @@
       }
 
 
-      populateOfferHourSelects();
-      resetOfferForm();
+      try { populateOfferHourSelects(); } catch (e) { console.warn('Offer hours init warning:', e); }
+      try { resetOfferForm(); } catch (e) { console.warn('Offer form reset warning:', e); }
       startAuthListener();
-      setTimeout(function () { if (state.db) subscribeOffersManager(); }, 800);
+      setTimeout(function () { try { if (state.db) subscribeOffersManager(); } catch (e) {} }, 800);
     })();
   </script>
 </body>
