@@ -2097,6 +2097,104 @@
       .rate-item { grid-template-columns: 1fr; }
       .rate-item input { text-align: left; }
     }
+  
+    /* =====================================================================
+       LIMITED-TIME OFFERS MANAGER
+       ===================================================================== */
+    .offers-panel {
+      border-color: rgba(212, 175, 55, 0.55);
+      background:
+        radial-gradient(480px 180px at 92% 0%, rgba(212, 175, 55, 0.09), transparent 70%),
+        linear-gradient(180deg, #16151c 0%, #101015 100%);
+    }
+    .offers-form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 720px) {
+      .offers-form-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .offers-pkg-checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 8px;
+      max-height: 170px;
+      overflow-y: auto;
+      padding: 10px;
+      border-radius: 12px;
+      background: #09090d;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .offers-pkg-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: #e4e4ec;
+      cursor: pointer;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .offers-pkg-chip:hover { border-color: rgba(212,175,55,0.5); }
+    .offers-pkg-chip input { accent-color: #D4AF37; cursor: pointer; }
+    .offers-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .offer-item-card {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #0c0c12;
+      border: 1px solid rgba(212,175,55,0.3);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .offer-item-card.is-live {
+      border-color: rgba(74, 222, 128, 0.55);
+      box-shadow: 0 0 18px rgba(74, 222, 128, 0.08);
+    }
+    .offer-item-card.is-expired,
+    .offer-item-card.is-paused {
+      opacity: 0.72;
+      border-color: rgba(255,255,255,0.14);
+    }
+    .offer-badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .offer-badge-status--live { background: rgba(74,222,128,0.16); color: #4ADE80; border: 1px solid rgba(74,222,128,0.45); }
+    .offer-badge-status--scheduled { background: rgba(251,191,36,0.16); color: #FBBF24; border: 1px solid rgba(251,191,36,0.45); }
+    .offer-badge-status--expired { background: rgba(251,113,133,0.14); color: #FB7185; border: 1px solid rgba(251,113,133,0.4); }
+    .offer-badge-status--paused { background: rgba(148,163,184,0.15); color: #CBD5E1; border: 1px solid rgba(148,163,184,0.35); }
+    .offer-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(212,175,55,0.14);
+      border: 1px solid rgba(212,175,55,0.45);
+      color: #F5D98B;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
   </style>
 </head>
 <body>
@@ -2402,6 +2500,101 @@
 
       <!-- ==================== MODULE 2: RATES & LINKS MANAGER ==================== -->
       <div id="moduleRates" hidden>
+                <!-- Limited-Time Offers & Slot Promotions Manager -->
+        <section class="panel offers-panel" id="offersManagerSection" aria-labelledby="offersHeading">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="offersHeading">🎁 Limited-Time Offers &amp; Slot Deals</h2>
+              <p class="panel-sub">Bina HTML code update kiye koi bhi naya offer live karein — date/time countdown timer, branch, package &amp; specific slot hours ke saath (<code>site_settings/offers</code>).</p>
+            </div>
+            <div class="panel-tools">
+              <button type="button" class="btn btn-ghost btn-sm" id="offerResetFormBtn">+ New Offer</button>
+            </div>
+          </div>
+
+          <form id="offerForm" novalidate style="display:grid; gap:12px;">
+            <input type="hidden" id="offerEditId" value="">
+            <div class="offers-form-grid">
+              <div class="field">
+                <label for="offerTitleInput">Offer Title / Slot Badge *</label>
+                <input type="text" id="offerTitleInput" class="input" maxlength="60" placeholder="e.g., 2 Extra Guests FREE">
+              </div>
+
+              <div class="field">
+                <label for="offerTypeSelect">Offer Type *</label>
+                <select id="offerTypeSelect" class="input">
+                  <option value="free_extra_guests">Free Extra Guests (e.g., +2 Guests ₹0)</option>
+                  <option value="flat_off">Flat ₹ Discount (e.g., ₹300 OFF)</option>
+                  <option value="percent_off">Percentage % OFF (e.g., 10% OFF)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="offerValueInput" id="offerValueLabel">Free Extra Guests Count *</label>
+                <input type="number" id="offerValueInput" class="input" min="1" max="10000" value="2" placeholder="2">
+              </div>
+
+              <div class="field">
+                <label for="offerBranchSelect">Branch</label>
+                <select id="offerBranchSelect" class="input">
+                  <option value="All">All Branches (Kurla &amp; Vashi)</option>
+                  <option value="Kurla">Kurla Only</option>
+                  <option value="Vashi">Vashi Only</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="offerValidFromInput">Valid From (Date &amp; Time) *</label>
+                <input type="datetime-local" id="offerValidFromInput" class="input">
+              </div>
+
+              <div class="field">
+                <label for="offerValidUntilInput">Valid Until (Timer End) *</label>
+                <input type="datetime-local" id="offerValidUntilInput" class="input">
+              </div>
+
+              <div class="field">
+                <label for="offerSlotFromSelect">Slot Start Hour (Optional)</label>
+                <select id="offerSlotFromSelect" class="input">
+                  <option value="">All Hours (9 AM – 12 AM)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="offerSlotToSelect">Slot End Hour (Optional)</label>
+                <select id="offerSlotToSelect" class="input">
+                  <option value="">All Hours (9 AM – 12 AM)</option>
+                </select>
+              </div>
+
+              <div class="field" id="offerMaxCapWrap" hidden>
+                <label for="offerMaxCapInput">Max Discount Cap (₹ Optional)</label>
+                <input type="number" id="offerMaxCapInput" class="input" min="0" max="50000" placeholder="e.g., 500">
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Applicable Packages (khali chhodein = All Packages)</label>
+              <div class="offers-pkg-checks" id="offerPackagesChecklist"></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+              <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.84rem; color:#e4e4ec; cursor:pointer;">
+                <input type="checkbox" id="offerActiveCheck" checked style="width:17px; height:17px; accent-color:#4ADE80;">
+                <span>Active (Live on customer website)</span>
+              </label>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-gold" id="offerSaveBtn">💾 Save &amp; Publish Offer</button>
+              </div>
+            </div>
+            <div id="offerFormMsg" class="modal-note" hidden></div>
+          </form>
+
+          <div class="offers-list" id="offersListContainer">
+            <div class="subline" style="text-align:center; padding:12px;">No offers created yet. Add your first limited-time offer above.</div>
+          </div>
+        </section>
+
         <section class="panel" aria-labelledby="ratesHeading">
           <div class="panel-head">
             <div>
@@ -3779,6 +3972,7 @@
             refreshQuickBookLivePrices();
           }
         }, function (err) {
+          if (typeof subscribeOffersManager === 'function') subscribeOffersManager();
           showToast('Failed to load site_settings: ' + (err && err.message ? err.message : 'Permission error'), 'err');
         });
       }
@@ -5733,26 +5927,27 @@
           : 'Advance Received (' + srcDisplay + '): ' + formatMoney(b.venueAdvance);
 
         var lines = [
-          '✨ *BLINK EVENTS — BOOKING CONFIRMATION* ✨',
+          '\u2728 *BLINK EVENTS \u2014 BOOKING CONFIRMATION* \u2728',
           '',
           'Hello *' + b.customerName + '*, your private celebration is confirmed!',
           '',
-          '📍 *Branch:* ' + branchCfg.branch + (b.roomLabel ? ' (' + b.roomLabel + ')' : ''),
-          '📅 *Date:* ' + formatPrettyDate(b.bookingDate),
-          '⏰ *Time:* ' + b.startTime + ' – ' + b.endTime + ' (' + b.durationHours + ' Hour' + (b.durationHours > 1 ? 's' : '') + ')',
-          '🎁 *Package:* ' + b.packageName,
-          (getBookingCelebrationSummary(b) ? ('🎉 *Occasion / Decor:* ' + getBookingCelebrationSummary(b)) : null),
-          (b.selectedAddons && b.selectedAddons.length ? ('✨ *Add-Ons:* ' + formatAddonsSummaryText(b.selectedAddons)) : null),
-          '💰 *Total Amount:* ' + formatMoney(b.totalBookingValue),
-          '✅ *' + paymentLine + '*',
-          '🏦 *Balance Due at Venue:* ' + formatMoney(b.balanceAtVenue),
-          '🆔 *Booking ID:* ' + b.bookingId,
-          '📞 *' + branchCfg.branch + ' Support:* ' + branchCfg.phone,
+          '\uD83D\uDCCD *Branch:* ' + branchCfg.branch + (b.roomLabel ? ' (' + b.roomLabel + ')' : ''),
+          '\uD83D\uDCC5 *Date:* ' + formatPrettyDate(b.bookingDate),
+          '\u23F0 *Time:* ' + b.startTime + ' \u2013 ' + b.endTime + ' (' + b.durationHours + ' Hour' + (b.durationHours > 1 ? 's' : '') + ')',
+          '\uD83C\uDF81 *Package:* ' + b.packageName,
+          (getBookingCelebrationSummary(b) ? ('\uD83C\uDF89 *Occasion / Decor:* ' + getBookingCelebrationSummary(b)) : null),
+          (b.selectedAddons && b.selectedAddons.length ? ('\u2728 *Add-Ons:* ' + formatAddonsSummaryText(b.selectedAddons)) : null),
+          '\uD83D\uDCB0 *Total Amount:* ' + formatMoney(b.totalBookingValue),
+          '\u2705 *' + paymentLine + '*',
+          '\uD83C\uDFE6 *Balance Due at Venue:* ' + formatMoney(b.balanceAtVenue),
+          '\uD83C\uDD94 *Booking ID:* ' + b.bookingId,
+          '\uD83D\uDCDE *' + branchCfg.branch + ' Support:* ' + branchCfg.phone,
           '',
           'We look forward to hosting you at Blink Events!'
         ];
         var text = encodeURIComponent(lines.filter(function (l) { return l !== null; }).join('\n'));
-        return phone ? ('https://wa.me/91' + phone + '?text=' + text) : ('https://wa.me/' + branchCfg.whatsapp + '?text=' + text);
+        var target = phone ? ('91' + phone) : branchCfg.whatsapp;
+        return 'https://api.whatsapp.com/send?phone=' + target + '&text=' + text;
       }
 
       /* =====================================================================
@@ -9524,7 +9719,356 @@
       state.slotDate = getKolkataTodayISO();
       state.slotMonthCursor = state.slotDate.slice(0, 7);
       $('slotDateInput').value = state.slotDate;
+
+      /* =====================================================================
+         19B. LIMITED-TIME OFFERS MANAGER (site_settings/offers)
+         ===================================================================== */
+      var offersState = {
+        list: {},
+        subscribed: false,
+        timerHandle: null
+      };
+
+      function getAllOfferPackagesList() {
+        var arr = [];
+        Object.keys(PACKAGE_CATALOG).forEach(function (pid) {
+          var p = PACKAGE_CATALOG[pid];
+          if (!p) return;
+          var br = pid.indexOf('vashi_') === 0 ? 'Vashi' : 'Kurla';
+          arr.push({ id: pid, name: p.name + ' (' + br + ')' });
+        });
+        return arr;
+      }
+
+      function populateOfferHourSelects() {
+        var fromSel = $('offerSlotFromSelect');
+        var toSel = $('offerSlotToSelect');
+        if (!fromSel || !toSel) return;
+        fromSel.innerHTML = '<option value="">All Hours (9 AM – 12 AM)</option>';
+        toSel.innerHTML = '<option value="">All Hours (9 AM – 12 AM)</option>';
+        for (var h = 9; h <= 23; h++) {
+          var o1 = document.createElement('option');
+          o1.value = String(h);
+          o1.textContent = formatHour12(h);
+          fromSel.appendChild(o1);
+        }
+        for (var h2 = 10; h2 <= 24; h2++) {
+          var o2 = document.createElement('option');
+          o2.value = String(h2);
+          o2.textContent = formatHour12(h2);
+          toSel.appendChild(o2);
+        }
+      }
+
+      function renderOfferPackageCheckboxes(selectedArr) {
+        var wrap = $('offerPackagesChecklist');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        var selSet = {};
+        (Array.isArray(selectedArr) ? selectedArr : []).forEach(function (id) { selSet[id] = true; });
+        getAllOfferPackagesList().forEach(function (item) {
+          var lbl = document.createElement('label');
+          lbl.className = 'offers-pkg-chip';
+          var cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.value = item.id;
+          cb.checked = !!selSet[item.id];
+          cb.setAttribute('data-offer-pkg', item.id);
+          var sp = document.createElement('span');
+          sp.textContent = item.name;
+          lbl.appendChild(cb);
+          lbl.appendChild(sp);
+          wrap.appendChild(lbl);
+        });
+      }
+
+      function syncOfferTypeUI() {
+        var t = ($('offerTypeSelect') && $('offerTypeSelect').value) || 'free_extra_guests';
+        var lbl = $('offerValueLabel');
+        var inp = $('offerValueInput');
+        var capWrap = $('offerMaxCapWrap');
+        if (t === 'free_extra_guests') {
+          if (lbl) lbl.textContent = 'Free Extra Guests Count *';
+          if (inp) { inp.max = 20; inp.placeholder = '2'; }
+          if (capWrap) capWrap.hidden = true;
+        } else if (t === 'flat_off') {
+          if (lbl) lbl.textContent = 'Flat Discount Amount (₹) *';
+          if (inp) { inp.max = 20000; inp.placeholder = '300'; }
+          if (capWrap) capWrap.hidden = true;
+        } else {
+          if (lbl) lbl.textContent = 'Discount Percentage (%) *';
+          if (inp) { inp.max = 90; inp.placeholder = '10'; }
+          if (capWrap) capWrap.hidden = false;
+        }
+      }
+
+      function toLocalDateTimeInput(ms) {
+        if (!ms || !isFinite(ms)) return '';
+        var d = new Date(Number(ms));
+        var p = function (n) { return n < 10 ? '0' + n : String(n); };
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+          'T' + p(d.getHours()) + ':' + p(d.getMinutes());
+      }
+
+      function formatOfferCountdown(diffMs) {
+        if (!isFinite(diffMs) || diffMs <= 0) return '00:00:00';
+        var totalSec = Math.floor(diffMs / 1000);
+        var days = Math.floor(totalSec / 86400);
+        var hrs = Math.floor((totalSec % 86400) / 3600);
+        var mins = Math.floor((totalSec % 3600) / 60);
+        var secs = totalSec % 60;
+        var p = function (n) { return n < 10 ? '0' + n : String(n); };
+        if (days > 0) return days + 'd ' + p(hrs) + 'h ' + p(mins) + 'm ' + p(secs) + 's';
+        return p(hrs) + ':' + p(mins) + ':' + p(secs);
+      }
+
+      function resetOfferForm() {
+        var nowMs = Date.now();
+        $('offerEditId').value = '';
+        $('offerTitleInput').value = '';
+        $('offerTypeSelect').value = 'free_extra_guests';
+        $('offerValueInput').value = '2';
+        $('offerBranchSelect').value = 'All';
+        $('offerValidFromInput').value = toLocalDateTimeInput(nowMs);
+        $('offerValidUntilInput').value = toLocalDateTimeInput(nowMs + 24 * 60 * 60 * 1000);
+        $('offerSlotFromSelect').value = '';
+        $('offerSlotToSelect').value = '';
+        $('offerMaxCapInput').value = '';
+        $('offerActiveCheck').checked = true;
+        $('offerSaveBtn').textContent = '💾 Save & Publish Offer';
+        renderOfferPackageCheckboxes([]);
+        syncOfferTypeUI();
+        var msg = $('offerFormMsg');
+        if (msg) { msg.hidden = true; msg.textContent = ''; }
+      }
+
+      function getOfferStatusInfo(o, nowMs) {
+        if (!o || o.active === false) return { key: 'paused', label: 'Paused', timerText: '' };
+        var fromMs = Number(o.validFromMs) || 0;
+        var untilMs = Number(o.validUntilMs) || 0;
+        if (untilMs && nowMs >= untilMs) return { key: 'expired', label: 'Expired', timerText: 'Ended' };
+        if (fromMs && nowMs < fromMs) return { key: 'scheduled', label: 'Scheduled', timerText: 'Starts in ' + formatOfferCountdown(fromMs - nowMs) };
+        if (untilMs) return { key: 'live', label: 'Live Now', timerText: 'Ends in ' + formatOfferCountdown(untilMs - nowMs) };
+        return { key: 'live', label: 'Live Now', timerText: 'No expiry' };
+      }
+
+      function describeOfferValue(o) {
+        if (!o) return '';
+        var v = Number(o.value) || 0;
+        if (o.type === 'free_extra_guests') return '+' + v + ' Extra Guest' + (v > 1 ? 's' : '') + ' FREE';
+        if (o.type === 'flat_off') return '₹' + v + ' Flat OFF';
+        return v + '% OFF' + (Number(o.maxCap) > 0 ? ' (max ₹' + Number(o.maxCap) + ')' : '');
+      }
+
+      function renderOffersList() {
+        var container = $('offersListContainer');
+        if (!container) return;
+        var keys = Object.keys(offersState.list || {});
+        if (!keys.length) {
+          container.innerHTML = '<div class="subline" style="text-align:center; padding:12px;">No offers created yet. Add your first limited-time offer above.</div>';
+          return;
+        }
+        var nowMs = Date.now();
+        keys.sort(function (a, b) {
+          return (Number(offersState.list[b].updatedAt) || 0) - (Number(offersState.list[a].updatedAt) || 0);
+        });
+        container.innerHTML = '';
+        keys.forEach(function (id) {
+          var o = offersState.list[id];
+          if (!o || typeof o !== 'object') return;
+          var st = getOfferStatusInfo(o, nowMs);
+          var card = document.createElement('div');
+          card.className = 'offer-item-card is-' + st.key;
+
+          var left = document.createElement('div');
+          left.style.cssText = 'display:grid; gap:5px; flex:1; min-width:220px;';
+
+          var topRow = document.createElement('div');
+          topRow.style.cssText = 'display:flex; flex-wrap:wrap; align-items:center; gap:8px;';
+          var titleEl = document.createElement('strong');
+          titleEl.style.cssText = 'color:#fff; font-size:0.95rem;';
+          titleEl.textContent = o.title || 'Offer';
+          var stBadge = document.createElement('span');
+          stBadge.className = 'offer-badge-status offer-badge-status--' + st.key;
+          stBadge.textContent = st.label;
+          topRow.appendChild(titleEl);
+          topRow.appendChild(stBadge);
+          if (st.timerText) {
+            var tPill = document.createElement('span');
+            tPill.className = 'offer-timer-pill';
+            tPill.setAttribute('data-offer-timer', id);
+            tPill.textContent = '⏱ ' + st.timerText;
+            topRow.appendChild(tPill);
+          }
+
+          var meta = document.createElement('div');
+          meta.style.cssText = 'font-size:0.78rem; color:#b4b4be; line-height:1.45;';
+          var pkgNames = (Array.isArray(o.packageIds) && o.packageIds.length)
+            ? o.packageIds.map(function (pid) { return (PACKAGE_CATALOG[pid] && PACKAGE_CATALOG[pid].name) || pid; }).join(', ')
+            : 'All Packages';
+          var slotText = (o.slotStartHour !== null && o.slotStartHour !== undefined && o.slotStartHour !== '' &&
+                          o.slotEndHour !== null && o.slotEndHour !== undefined && o.slotEndHour !== '')
+            ? (formatHour12(Number(o.slotStartHour)) + ' – ' + formatHour12(Number(o.slotEndHour)))
+            : 'All Slot Hours';
+          meta.textContent = describeOfferValue(o) + '  •  Branch: ' + (o.branch || 'All') + '  •  ' + pkgNames + '  •  Slots: ' + slotText;
+
+          left.appendChild(topRow);
+          left.appendChild(meta);
+
+          var acts = document.createElement('div');
+          acts.style.cssText = 'display:flex; gap:6px; flex-wrap:wrap;';
+
+          var toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.className = 'btn btn-ghost btn-sm';
+          toggleBtn.textContent = o.active === false ? '▶ Resume' : '⏸ Pause';
+          toggleBtn.addEventListener('click', function () {
+            if (!state.db) return;
+            state.db.ref(SITE_SETTINGS_PATH + '/offers/' + id).update({
+              active: o.active === false,
+              updatedAt: Date.now()
+            }).then(function () {
+              showToast('Offer ' + (o.active === false ? 'resumed' : 'paused') + '.', 'ok');
+            });
+          });
+
+          var editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn btn-ghost btn-sm';
+          editBtn.textContent = '✏️ Edit';
+          editBtn.addEventListener('click', function () {
+            $('offerEditId').value = id;
+            $('offerTitleInput').value = o.title || '';
+            $('offerTypeSelect').value = o.type || 'free_extra_guests';
+            $('offerValueInput').value = String(o.value || 1);
+            $('offerBranchSelect').value = o.branch || 'All';
+            $('offerValidFromInput').value = toLocalDateTimeInput(o.validFromMs);
+            $('offerValidUntilInput').value = toLocalDateTimeInput(o.validUntilMs);
+            $('offerSlotFromSelect').value = (o.slotStartHour !== null && o.slotStartHour !== undefined && o.slotStartHour !== '') ? String(o.slotStartHour) : '';
+            $('offerSlotToSelect').value = (o.slotEndHour !== null && o.slotEndHour !== undefined && o.slotEndHour !== '') ? String(o.slotEndHour) : '';
+            $('offerMaxCapInput').value = o.maxCap ? String(o.maxCap) : '';
+            $('offerActiveCheck').checked = o.active !== false;
+            $('offerSaveBtn').textContent = '💾 Update Offer';
+            renderOfferPackageCheckboxes(o.packageIds || []);
+            syncOfferTypeUI();
+            $('offersManagerSection').scrollIntoView({ behavior: 'smooth' });
+          });
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-ghost btn-sm';
+          delBtn.style.color = '#FB7185';
+          delBtn.textContent = '🗑 Delete';
+          delBtn.addEventListener('click', function () {
+            if (!state.db) return;
+            state.db.ref(SITE_SETTINGS_PATH + '/offers/' + id).remove().then(function () {
+              showToast('Offer deleted.', 'ok');
+            });
+          });
+
+          acts.appendChild(toggleBtn);
+          acts.appendChild(editBtn);
+          acts.appendChild(delBtn);
+          card.appendChild(left);
+          card.appendChild(acts);
+          container.appendChild(card);
+        });
+      }
+
+      function subscribeOffersManager() {
+        if (!state.db || offersState.subscribed) return;
+        offersState.subscribed = true;
+        state.db.ref(SITE_SETTINGS_PATH + '/offers').on('value', function (snap) {
+          offersState.list = snap.val() || {};
+          renderOffersList();
+        });
+        if (!offersState.timerHandle) {
+          offersState.timerHandle = setInterval(function () {
+            var nowMs = Date.now();
+            document.querySelectorAll('[data-offer-timer]').forEach(function (el) {
+              var id = el.getAttribute('data-offer-timer');
+              var o = offersState.list && offersState.list[id];
+              if (!o) return;
+              var st = getOfferStatusInfo(o, nowMs);
+              el.textContent = st.timerText ? ('⏱ ' + st.timerText) : '';
+            });
+          }, 1000);
+        }
+      }
+
+      if ($('offerTypeSelect')) $('offerTypeSelect').addEventListener('change', syncOfferTypeUI);
+      if ($('offerResetFormBtn')) $('offerResetFormBtn').addEventListener('click', resetOfferForm);
+
+      if ($('offerForm')) {
+        $('offerForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var msgEl = $('offerFormMsg');
+          function setMsg(txt, ok) {
+            if (!msgEl) return;
+            msgEl.hidden = false;
+            msgEl.className = 'modal-note ' + (ok ? 'is-ok' : 'is-err');
+            msgEl.textContent = txt;
+          }
+          if (!state.db) { setMsg('Firebase database unavailable. Please sign in first.', false); return; }
+          var title = $('offerTitleInput').value.trim();
+          var type = $('offerTypeSelect').value;
+          var val = Number($('offerValueInput').value);
+          var branch = $('offerBranchSelect').value || 'All';
+          var fromStr = $('offerValidFromInput').value;
+          var untilStr = $('offerValidUntilInput').value;
+          var fromMs = fromStr ? new Date(fromStr).getTime() : 0;
+          var untilMs = untilStr ? new Date(untilStr).getTime() : 0;
+          var sFrom = $('offerSlotFromSelect').value;
+          var sTo = $('offerSlotToSelect').value;
+          var maxCap = Number($('offerMaxCapInput').value) || 0;
+          var active = $('offerActiveCheck').checked;
+
+          if (title.length < 2) { setMsg('Please enter an Offer Title / Badge.', false); return; }
+          if (!isFinite(val) || val <= 0) { setMsg('Please enter a valid positive offer value.', false); return; }
+          if (!fromMs || !untilMs || untilMs <= fromMs) { setMsg('Valid Until must be after Valid From.', false); return; }
+          if ((sFrom !== '' && sTo === '') || (sFrom === '' && sTo !== '') || (sFrom !== '' && Number(sTo) <= Number(sFrom))) {
+            setMsg('Please choose a valid Slot Hour range (End > Start) or leave both as All Hours.', false);
+            return;
+          }
+
+          var pkgIds = [];
+          document.querySelectorAll('#offerPackagesChecklist input[data-offer-pkg]:checked').forEach(function (cb) {
+            pkgIds.push(cb.value);
+          });
+
+          var editId = $('offerEditId').value.trim();
+          var offerId = editId || ('off_' + Date.now());
+          var payload = {
+            id: offerId,
+            title: title,
+            type: type,
+            value: Math.round(val),
+            branch: branch,
+            packageIds: pkgIds,
+            validFromMs: fromMs,
+            validUntilMs: untilMs,
+            slotStartHour: sFrom === '' ? null : Number(sFrom),
+            slotEndHour: sTo === '' ? null : Number(sTo),
+            maxCap: maxCap > 0 ? Math.round(maxCap) : 0,
+            active: active,
+            updatedAt: Date.now()
+          };
+
+          state.db.ref(SITE_SETTINGS_PATH + '/offers/' + offerId).set(payload).then(function () {
+            setMsg(editId ? 'Offer updated & synced live!' : 'Offer published live on the customer website!', true);
+            showToast('Offer saved to Firebase!', 'ok');
+            resetOfferForm();
+          }).catch(function (err) {
+            setMsg('Failed to save offer: ' + (err && err.message ? err.message : 'Database error'), false);
+          });
+        });
+      }
+
+
+      populateOfferHourSelects();
+      resetOfferForm();
       startAuthListener();
+      setTimeout(function () { if (state.db) subscribeOffersManager(); }, 800);
     })();
   </script>
 </body>

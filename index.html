@@ -13,6 +13,14 @@
   <meta property="og:title" content="BLINK EVENTS | Private Celebration &amp; Party Venue Booking">
   <meta property="og:description" content="Luxury private celebration venues in Kurla &amp; Vashi. Pick your hourly slot, customize add-ons, and reserve with an instant digital pass.">
   <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://theblinkevent.in/">
+  <meta property="og:image" content="https://theblinkevent.in/logo.png">
+  <meta property="og:image:alt" content="BLINK EVENTS Official Crest">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BLINK EVENTS | Private Celebration &amp; Party Venue Booking">
+  <meta name="twitter:description" content="Luxury private celebration venues in Kurla &amp; Vashi. Pick your hourly slot, customize add-ons, and reserve with an instant digital pass.">
+  <meta name="twitter:image" content="https://theblinkevent.in/logo.png">
+  <link rel="canonical" href="https://theblinkevent.in/">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1171,30 +1179,36 @@
     .slot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
     @media (min-width: 560px) { .slot-grid { grid-template-columns: repeat(5, 1fr); } }
     .slot-cell {
-      position: relative; min-height: 62px; padding: 8px 6px; border-radius: var(--radius-md);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      position: relative; min-height: 70px; padding: 8px 5px; border-radius: var(--radius-md);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
       font-family: var(--font-head); text-align: center; cursor: pointer;
       border: 1.5px solid rgba(74, 222, 128, 0.45);
       background: rgba(74, 222, 128, 0.08); color: #fff;
       transition: transform .16s var(--ease), border-color .16s, background .16s, box-shadow .16s;
       -webkit-tap-highlight-color: transparent;
+      min-width: 0;
     }
     .slot-cell:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--gold); background: rgba(212, 175, 55, 0.14); }
-    .slot-cell__time { font-size: 0.78rem; font-weight: 700; line-height: 1.15; }
-    .slot-cell__state { font-size: 0.65rem; font-weight: 600; color: var(--green); }
+    .slot-cell__time { font-size: 0.76rem; font-weight: 700; line-height: 1.15; white-space: nowrap; }
+    .slot-cell__end { font-size: 0.61rem; font-weight: 500; line-height: 1.1; color: var(--text-muted); white-space: nowrap; }
+    .slot-cell__state { font-size: 0.62rem; font-weight: 700; color: var(--green); line-height: 1.15; margin-top: 2px; white-space: nowrap; }
 
     .slot-cell.is-selected {
       background: linear-gradient(145deg, var(--gold-soft), var(--gold));
       border-color: #fff; color: #140f03;
       box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
     }
-    .slot-cell.is-selected .slot-cell__state { color: #2b1f04; font-weight: 700; }
-    .slot-cell.is-booked { background: #23232a; border-color: #3f3f4a; color: #7a7a88; cursor: not-allowed; }
-    .slot-cell.is-booked .slot-cell__state { color: #8c8c9a; }
+    .slot-cell.is-selected .slot-cell__end { color: #3d2c05; font-weight: 600; }
+    .slot-cell.is-selected .slot-cell__state { color: #2b1f04; font-weight: 800; }
+    .slot-cell.is-booked { background: #23232a; border-color: #464655; color: #9c9cab; cursor: not-allowed; }
+    .slot-cell.is-booked .slot-cell__end { color: #7e7e8e; }
+    .slot-cell.is-booked .slot-cell__state { color: #b0b0bf; }
     .slot-cell.is-hold { background: rgba(251, 191, 36, 0.12); border-color: var(--amber); color: #fde68a; cursor: not-allowed; }
+    .slot-cell.is-hold .slot-cell__end { color: #f6d57a; }
     .slot-cell.is-hold .slot-cell__state { color: var(--amber); }
-    .slot-cell.is-unavailable { background: #0d0d11; border: 1.5px dashed #2e2e38; color: #5c5c69; cursor: not-allowed; }
-    .slot-cell.is-unavailable .slot-cell__state { color: #5c5c69; }
+    .slot-cell.is-unavailable { background: #101016; border: 1.5px dashed #3b3b49; color: #848496; cursor: not-allowed; }
+    .slot-cell.is-unavailable .slot-cell__end { color: #6c6c7c; }
+    .slot-cell.is-unavailable .slot-cell__state { color: #9090a2; }
 
     .slot-selected-bar {
       margin-top: 12px; padding: 11px 14px; border-radius: var(--radius-md);
@@ -2090,6 +2104,84 @@
       border: 1px solid rgba(251, 113, 133, 0.45);
       color: #fecdd3;
     }
+  
+    /* =========================================================
+       LIMITED-TIME OFFERS BANNER, SLOT BADGES & PACKAGE PILLS
+       ========================================================= */
+    .offer-banner {
+      margin: 10px 0 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(74, 222, 128, 0.10));
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.12);
+    }
+    .offer-banner[hidden] { display: none; }
+    .offer-banner__left { display: grid; gap: 3px; }
+    .offer-banner__title {
+      font-family: var(--font-head);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+    .offer-banner__sub {
+      font-size: 0.76rem;
+      color: #d8f8e1;
+    }
+    .offer-banner__timer {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #09090d;
+      border: 1px solid var(--gold);
+      color: var(--gold-soft);
+      font-family: var(--font-head);
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .slot-cell__offer {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #D4AF37, #F5D98B);
+      color: #140f03;
+      font-size: 0.56rem;
+      font-weight: 800;
+      line-height: 1.3;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .slot-cell.is-selected .slot-cell__offer {
+      background: #140f03;
+      color: #F5D98B;
+    }
+    .pkg-card__offer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: var(--green);
+      font-family: var(--font-head);
+      font-size: 0.68rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+    .summary-row--offer { color: var(--green); font-weight: 600; }
+    .summary-row--offer b { color: var(--green); }
+
   </style>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
@@ -2485,6 +2577,13 @@
 
               <div class="field field--full">
                 <label>Select Start Hour (Operating Hours: 09:00 AM – 12:00 AM Midnight)</label>
+                <div class="offer-banner" id="activeOfferBanner" hidden role="status" aria-live="polite">
+                  <div class="offer-banner__left">
+                    <span class="offer-banner__title" id="activeOfferTitle">🎁 Limited-Time Offer</span>
+                    <span class="offer-banner__sub" id="activeOfferSub">Applies to selected slot</span>
+                  </div>
+                  <span class="offer-banner__timer" id="activeOfferTimer">⏱ Ends in 00:00:00</span>
+                </div>
                 <div class="room-indicator-wrap">
                   <div class="room-indicator" id="roomAvailabilityIndicator" role="status" aria-live="polite">
                     <span class="room-indicator__dot" aria-hidden="true"></span>
@@ -2575,6 +2674,7 @@
                 <div class="summary-row"><span>Add-ons Total</span><b id="sumAddons">₹0</b></div>
                 <div class="summary-row"><span>Extra Guest Charge</span><b id="sumExtraGuests">₹0</b></div>
                 <div class="summary-divider"></div>
+                <div class="summary-row summary-row--offer" id="sumOfferRow" hidden><span id="sumOfferLabel">Offer Discount</span><b id="sumOfferDiscount">-₹0</b></div>
                 <div class="summary-row summary-total"><span>Total Booking Value</span><b id="sumTotal">₹1,500</b></div>
               </div>
 
@@ -2951,7 +3051,7 @@
         gatewayFee: 45,
         expectedOnlineTotal: 795,
         currency: 'INR',
-        holdTtlMs: 5 * 60 * 1000 // 5-minute atomic temporary hold during checkout
+        holdTtlMs: 10 * 60 * 1000 // 10-minute atomic temporary hold (safe for Debit Card -> UPI/PhonePe retries)
       };
 
       /*
@@ -2970,7 +3070,7 @@
       var LOCKS_NODE = 'slot_locks';
       var SETTINGS_NODE = 'site_settings';
       var OFFICIAL_RECEPTION_WA = '919137913083';
-      var DEFAULT_GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzHQZoXHKgVOO-CbMYL_rQBB3hSSdMvJlk_gLeeBZi8pJwhUXQfYvuricCjabu04vnolw/exec';
+      var DEFAULT_GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbze_83CIQwWF4syE7uBX5lwDozvD9nR8eCATVZ3-uY_0zY2l2hv5817WTCZM9QS4JXA/exec';
       var GOOGLE_SHEET_WEBHOOK_URL = DEFAULT_GOOGLE_SHEET_WEBHOOK_URL;
       var syncedSheetCreateIds = {};
 
@@ -3036,6 +3136,7 @@
         }
       }
       var HISTORY_KEY = 'aryx_booking_history_v1';
+      var PENDING_CHECKOUT_KEY = 'aryx_pending_checkout_v1';
 
       /*
        * AUTHORITATIVE DEFAULT VENUE GALLERY ASSETS (5 PER CATEGORY)
@@ -3679,6 +3780,7 @@
         packageId: 'paradise_1',
         bookingDate: '',
         selectedStartHour: null,
+        slotAutoAdjusted: false,
         selectedAddons: {},
         letterDigitValue: '',
         totalPersons: 2,
@@ -3694,6 +3796,7 @@
         siteSettingsSubscribed: false,
         instagramReelsRaw: {},
         packageReels: {},
+        offers: {},
         expandedPackages: {},
         vashiAudience: 'couples',
         legacyRoomLocks: {},
@@ -4030,6 +4133,7 @@
         if (state.branch !== branchId) {
           state.branch = branchId;
           state.selectedStartHour = null;
+          state.slotAutoAdjusted = false;
           ADDONS.forEach(function (addon) {
             if (!isAddonAllowedForBranch(addon, branchId) && state.selectedAddons[addon.id]) {
               delete state.selectedAddons[addon.id];
@@ -4120,6 +4224,114 @@
         });
       }
 
+
+      /* =========================================================
+         OFFERS ENGINE (LIVE FROM site_settings/offers)
+         ========================================================= */
+      function formatOfferCountdown(diffMs) {
+        if (!isFinite(diffMs) || diffMs <= 0) return '00:00:00';
+        var totalSec = Math.floor(diffMs / 1000);
+        var days = Math.floor(totalSec / 86400);
+        var hrs = Math.floor((totalSec % 86400) / 3600);
+        var mins = Math.floor((totalSec % 3600) / 60);
+        var secs = totalSec % 60;
+        if (days > 0) return days + 'd ' + pad(hrs) + 'h ' + pad(mins) + 'm ' + pad(secs) + 's';
+        return pad(hrs) + ':' + pad(mins) + ':' + pad(secs);
+      }
+
+      function shortOfferBadgeText(o) {
+        if (!o) return '';
+        var v = Number(o.value) || 0;
+        if (o.type === 'free_extra_guests') return '🎁 +' + v + ' FREE';
+        if (o.type === 'flat_off') return '🎁 -₹' + v;
+        return '🎁 ' + v + '% OFF';
+      }
+
+      function offerMatchesContext(o, branchId, pkgId, startHour, nowMs) {
+        if (!o || typeof o !== 'object' || o.active === false) return false;
+        var fromMs = Number(o.validFromMs) || 0;
+        var untilMs = Number(o.validUntilMs) || 0;
+        if (fromMs && nowMs < fromMs) return false;
+        if (untilMs && nowMs >= untilMs) return false;
+        if (o.branch && o.branch !== 'All' && o.branch !== branchId) return false;
+        if (Array.isArray(o.packageIds) && o.packageIds.length && o.packageIds.indexOf(pkgId) === -1) return false;
+        if (startHour !== null && startHour !== undefined &&
+            o.slotStartHour !== null && o.slotStartHour !== undefined && o.slotStartHour !== '' &&
+            o.slotEndHour !== null && o.slotEndHour !== undefined && o.slotEndHour !== '') {
+          var hr = Number(startHour);
+          if (hr < Number(o.slotStartHour) || hr >= Number(o.slotEndHour)) return false;
+        }
+        return true;
+      }
+
+      function getBestOfferForContext(branchId, pkgId, startHour) {
+        var nowMs = Date.now();
+        var map = state.offers || {};
+        var best = null;
+        Object.keys(map).forEach(function (id) {
+          var o = map[id];
+          if (!offerMatchesContext(o, branchId, pkgId, startHour, nowMs)) return;
+          if (!best || (Number(o.updatedAt) || 0) > (Number(best.updatedAt) || 0)) {
+            best = o;
+          }
+        });
+        return best;
+      }
+
+      function computeOfferDiscount(offer, pkg, extraGuests, extraGuestRate, subtotal) {
+        if (!offer || !pkg) return { discount: 0, freeGuestsUsed: 0, label: '' };
+        var val = Math.max(0, Number(offer.value) || 0);
+        if (offer.type === 'free_extra_guests') {
+          var freeUsed = Math.min(extraGuests, Math.round(val));
+          return {
+            discount: freeUsed * extraGuestRate,
+            freeGuestsUsed: freeUsed,
+            label: offer.title || ('+' + Math.round(val) + ' Extra Guest' + (val > 1 ? 's' : '') + ' FREE')
+          };
+        }
+        if (offer.type === 'flat_off') {
+          return {
+            discount: Math.min(subtotal, Math.round(val)),
+            freeGuestsUsed: 0,
+            label: offer.title || ('₹' + Math.round(val) + ' Flat OFF')
+          };
+        }
+        var rawPct = Math.round((pkg.price * val) / 100);
+        var cap = Number(offer.maxCap) || 0;
+        var disc = cap > 0 ? Math.min(rawPct, cap) : rawPct;
+        return {
+          discount: Math.min(subtotal, disc),
+          freeGuestsUsed: 0,
+          label: offer.title || (val + '% OFF')
+        };
+      }
+
+      function updateOfferBanner() {
+        var banner = document.getElementById('activeOfferBanner');
+        if (!banner) return;
+        var offer = getBestOfferForContext(state.branch, state.packageId, state.selectedStartHour);
+        if (!offer) {
+          banner.hidden = true;
+          return;
+        }
+        banner.hidden = false;
+        var titleEl = document.getElementById('activeOfferTitle');
+        var subEl = document.getElementById('activeOfferSub');
+        var timerEl = document.getElementById('activeOfferTimer');
+        if (titleEl) titleEl.textContent = '🎁 ' + (offer.title || 'Limited-Time Offer');
+        if (subEl) {
+          var slotHint = (offer.slotStartHour !== null && offer.slotStartHour !== undefined && offer.slotStartHour !== '' &&
+                          offer.slotEndHour !== null && offer.slotEndHour !== undefined && offer.slotEndHour !== '')
+            ? ('Slots: ' + formatHour12(Number(offer.slotStartHour)) + ' – ' + formatHour12(Number(offer.slotEndHour)))
+            : 'Valid on all available slots';
+          subEl.textContent = slotHint + ' • Auto-applied in Live Price Summary';
+        }
+        if (timerEl) {
+          var diff = (Number(offer.validUntilMs) || 0) - Date.now();
+          timerEl.textContent = diff > 0 ? ('⏱ Ends in ' + formatOfferCountdown(diff)) : '⏱ Limited Time';
+        }
+      }
+
       function subscribeSiteSettings() {
         if (!db || state.siteSettingsSubscribed) return;
         state.siteSettingsSubscribed = true;
@@ -4202,6 +4414,15 @@
           var pkgReels = snap.val();
           state.packageReels = (pkgReels && typeof pkgReels === 'object' && !Array.isArray(pkgReels)) ? pkgReels : {};
           renderPackages();
+        });
+
+        // Live Limited-Time Offers Synchronization (site_settings/offers)
+        db.ref(SETTINGS_NODE + '/offers').on('value', function (snap) {
+          state.offers = snap.val() || {};
+          updateOfferBanner();
+          renderPackages();
+          renderSlotGrid();
+          updatePriceSummary();
         });
 
         // Real-Time Venue Gallery Synchronization (site_settings/gallery -> all 6 branch/zone keys)
@@ -4574,6 +4795,10 @@
           card.appendChild(h('span', 'pkg-card__dur', p.durationHours + ' Hour' + (p.durationHours > 1 ? 's' : '')));
           card.appendChild(h('h3', 'pkg-card__name', p.name));
           card.appendChild(h('div', 'pkg-card__price', money(p.price)));
+          var pkgOffer = getBestOfferForContext(state.branch, p.id, null);
+          if (pkgOffer) {
+            card.appendChild(h('span', 'pkg-card__offer-pill', shortOfferBadgeText(pkgOffer) + ' • ' + (pkgOffer.title || 'Offer')));
+          }
           card.appendChild(h('div', 'pkg-card__meta', 'Base Guests: ' + p.baseGuests + ' \u2022 Extra: ' + money(p.extraGuestRate) + '/person'));
 
           var featList = Array.isArray(p.features) ? p.features : [];
@@ -4723,6 +4948,7 @@
         state.vashiAudience = getVashiAudienceForCategory(p.category);
         state.roomType = nextRoomType;
         state.selectedStartHour = null;
+        state.slotAutoAdjusted = false;
 
         var personsInput = document.getElementById('totalPersons');
         personsInput.min = p.baseGuests;
@@ -4885,22 +5111,47 @@
         return true;
       }
 
+      function findBestWindowForHour(clickedHour, duration) {
+        // 1) If the tapped hour itself can start a full consecutive package window, pick it directly
+        if (canStartPackageAt(clickedHour, duration)) {
+          return { start: clickedHour, shifted: false };
+        }
+        // 2) Smart backward shift: when user taps a later free hour (e.g., 6 PM / 7 PM before an 8 PM booking,
+        //    or 10 PM / 11 PM on an open night), auto-select the latest valid consecutive window that INCLUDES it
+        for (var s = clickedHour - 1; s >= Math.max(9, clickedHour - duration + 1); s--) {
+          if (s + duration > clickedHour && canStartPackageAt(s, duration)) {
+            return { start: s, shifted: true };
+          }
+        }
+        return null;
+      }
+
       function renderSlotGrid() {
         var grid = document.getElementById('slotGrid');
         var pkg = PACKAGES[state.packageId];
         var dur = pkg.durationHours;
         grid.innerHTML = '';
 
+        var clearedStaleSelection = false;
+        if (state.selectedStartHour !== null && (!state.bookingDate || !canStartPackageAt(state.selectedStartHour, dur))) {
+          state.selectedStartHour = null;
+          state.slotAutoAdjusted = false;
+          clearedStaleSelection = true;
+        }
+
         if (!state.bookingDate) {
           document.getElementById('slotSelectedText').textContent = 'Choose a celebration date above to view live hourly availability.';
           document.getElementById('slotDurationTag').textContent = dur + ' Hr' + (dur > 1 ? 's' : '');
         }
 
+        var selectableHoursCount = 0;
+
         for (var hour = 9; hour <= 23; hour++) {
           (function (hr) {
             var hs = getHourState(hr);
             var isSelected = state.selectedStartHour !== null && hr >= state.selectedStartHour && hr < state.selectedStartHour + dur;
-            var canStart = state.bookingDate && canStartPackageAt(hr, dur);
+            var bestWin = state.bookingDate && hs.status === 'available' ? findBestWindowForHour(hr, dur) : null;
+            if (bestWin) selectableHoursCount++;
 
             var btn = h('button', 'slot-cell');
             btn.type = 'button';
@@ -4908,7 +5159,14 @@
             var stateLabel = 'Available';
             if (isSelected) {
               btn.classList.add('is-selected');
-              stateLabel = 'Selected';
+              if (dur > 1) {
+                var pos = hr - state.selectedStartHour + 1;
+                if (pos === 1) stateLabel = '1/' + dur + ' • Start';
+                else if (pos === dur) stateLabel = dur + '/' + dur + ' • End';
+                else stateLabel = pos + '/' + dur + ' • Incl.';
+              } else {
+                stateLabel = 'Selected ✓';
+              }
             } else if (hs.status === 'booked') {
               btn.classList.add('is-booked');
               btn.disabled = true;
@@ -4918,41 +5176,76 @@
               btn.disabled = true;
               var secs = Math.max(0, Math.ceil((hs.expiresAt - Date.now()) / 1000));
               stateLabel = 'Hold ' + Math.floor(secs / 60) + ':' + pad(secs % 60);
-            } else if (!state.bookingDate || hs.status === 'unavailable' || !canStart) {
+            } else if (!state.bookingDate || hs.status === 'unavailable' || !bestWin) {
               btn.classList.add('is-unavailable');
               btn.disabled = true;
-              stateLabel = !state.bookingDate ? 'Pick Date' : (hs.reason === 'Past' ? 'Past' : 'Fits < ' + dur + 'h');
+              if (!state.bookingDate) {
+                stateLabel = 'Pick Date';
+              } else if (hs.reason === 'Past') {
+                stateLabel = 'Past';
+              } else {
+                // Count exact contiguous available block containing this hour (e.g., 1 hr or 2 hrs)
+                var bStart = hr;
+                while (bStart > 9 && getHourState(bStart - 1).status === 'available') bStart--;
+                var bEnd = hr;
+                while (bEnd < 23 && getHourState(bEnd + 1).status === 'available') bEnd++;
+                var blockHrs = bEnd - bStart + 1;
+                stateLabel = blockHrs === 1 ? 'Only for 1 Hr' : ('Only for ' + blockHrs + ' Hrs');
+              }
             }
 
+            btn.setAttribute('aria-label', formatSlotRange(hr, 1) + ' — ' + stateLabel);
             btn.appendChild(h('span', 'slot-cell__time', formatHour12(hr)));
+            btn.appendChild(h('span', 'slot-cell__end', 'to ' + formatHour12(hr + 1)));
             btn.appendChild(h('span', 'slot-cell__state', stateLabel));
+            var slotWinStart = isSelected ? state.selectedStartHour : (bestWin ? bestWin.start : null);
+            if (slotWinStart !== null && hs.status === 'available' && (isSelected || bestWin)) {
+              var slotOffer = getBestOfferForContext(state.branch, state.packageId, slotWinStart);
+              if (slotOffer) {
+                btn.appendChild(h('span', 'slot-cell__offer', shortOfferBadgeText(slotOffer)));
+              }
+            }
 
             btn.addEventListener('click', function () {
               if (!state.bookingDate) {
                 toast('Please select a celebration date first.', true);
                 return;
               }
-              if (!canStartPackageAt(hr, dur)) return;
-              state.selectedStartHour = hr;
+              var win = findBestWindowForHour(hr, dur);
+              if (!win) return;
+              state.selectedStartHour = win.start;
+              state.slotAutoAdjusted = !!win.shifted;
               document.getElementById('slotErr').textContent = '';
               renderSlotGrid();
               updatePriceSummary();
+              if (win.shifted) {
+                toast('Auto-selected ' + formatSlotRange(win.start, dur) + ' (fits ' + dur + ' hrs ending ' + formatHour12(win.start + dur) + ').');
+              }
             });
 
             grid.appendChild(btn);
           })(hour);
         }
 
-        if (state.selectedStartHour !== null && !canStartPackageAt(state.selectedStartHour, dur)) {
-          state.selectedStartHour = null;
-        }
         var barText = document.getElementById('slotSelectedText');
         if (state.selectedStartHour !== null) {
-          barText.textContent = 'Selected: ' + formatSlotRange(state.selectedStartHour, dur) + ' (' + formatDate(state.bookingDate) + ')';
+          var endNote = (state.selectedStartHour + dur === 24) ? ' Midnight' : '';
+          var adjNote = state.slotAutoAdjusted ? ' • Auto-fit' : '';
+          barText.textContent = 'Selected: ' + formatSlotRange(state.selectedStartHour, dur) + endNote + adjNote + ' (' + formatDate(state.bookingDate) + ')';
         } else if (state.bookingDate) {
-          barText.textContent = 'Tap any available start hour for your ' + dur + '-hour package.';
+          if (selectableHoursCount === 0) {
+            barText.textContent = 'No ' + dur + '-hour slot available on this date. Pick another date or shorter package.';
+          } else {
+            barText.textContent = dur > 1
+              ? (selectableHoursCount + ' hrs open • Tap any green slot — ' + dur + ' hrs auto-select.')
+              : (selectableHoursCount + ' slots open • Tap any green slot.');
+          }
         }
         document.getElementById('slotDurationTag').textContent = dur + ' Hour' + (dur > 1 ? 's' : '');
+        if (clearedStaleSelection) {
+          var sumSlotEl = document.getElementById('sumSlot');
+          if (sumSlotEl) sumSlotEl.textContent = 'Not selected';
+        }
       }
 
       function subscribeAvailability() {
@@ -5059,7 +5352,11 @@
           }
         });
 
-        var totalBookingValue = pkg.price + addonsTotal + extraGuestCharge;
+        var subtotalBeforeOffer = pkg.price + addonsTotal + extraGuestCharge;
+        var activeOffer = getBestOfferForContext(state.branch, state.packageId, state.selectedStartHour);
+        var offerInfo = computeOfferDiscount(activeOffer, pkg, extraGuests, extraGuestRate, subtotalBeforeOffer);
+        var offerDiscount = offerInfo.discount || 0;
+        var totalBookingValue = Math.max(0, subtotalBeforeOffer - offerDiscount);
         var venueAdvance = PAYMENT_CONFIG.venueAdvance; // ₹750
         var gatewayFee = PAYMENT_CONFIG.gatewayFee;     // ₹45
         var onlinePaymentAmount = venueAdvance + gatewayFee; // ₹795
@@ -5073,6 +5370,10 @@
           extraGuestCharge: extraGuestCharge,
           selectedAddonObjs: selectedAddonObjs,
           addonsTotal: addonsTotal,
+          offer: activeOffer,
+          offerDiscount: offerDiscount,
+          offerLabel: offerInfo.label,
+          offerFreeGuests: offerInfo.freeGuestsUsed,
           totalBookingValue: totalBookingValue,
           venueAdvance: venueAdvance,
           gatewayFee: gatewayFee,
@@ -5092,6 +5393,17 @@
         document.getElementById('sumPkgPrice').textContent = money(c.pkg.price);
         document.getElementById('sumAddons').textContent = money(c.addonsTotal);
         document.getElementById('sumExtraGuests').textContent = money(c.extraGuestCharge);
+        var offerRowEl = document.getElementById('sumOfferRow');
+        if (offerRowEl) {
+          if (c.offerDiscount > 0) {
+            offerRowEl.hidden = false;
+            document.getElementById('sumOfferLabel').textContent = '🎁 ' + (c.offerLabel || 'Offer Discount');
+            document.getElementById('sumOfferDiscount').textContent = '-' + money(c.offerDiscount);
+          } else {
+            offerRowEl.hidden = true;
+          }
+        }
+        updateOfferBanner();
         document.getElementById('sumTotal').textContent = money(c.totalBookingValue);
         document.getElementById('sumVenueAdvance').textContent = money(c.venueAdvance);
         document.getElementById('sumGatewayFee').textContent = money(c.gatewayFee);
@@ -5110,6 +5422,7 @@
       dateInput.addEventListener('change', function () {
         state.bookingDate = dateInput.value;
         state.selectedStartHour = null;
+        state.slotAutoAdjusted = false;
         document.getElementById('bookingDateErr').textContent = '';
         subscribeAvailability();
         updatePriceSummary();
@@ -5538,21 +5851,121 @@
         });
       }
 
-      function confirmSlotLock(branch, roomType, date, startHour, duration, bookingId) {
-        if (!roomType) return Promise.reject(new Error('invalid-room'));
+      function cleanNoteVal(val, maxLen) {
+        return String(val === undefined || val === null ? '' : val)
+          .replace(/\|/g, '/')
+          .replace(/[\r\n]+/g, ' ')
+          .trim()
+          .slice(0, maxLen || 240);
+      }
+
+      function renewSlotHold(branch, roomType, date, startHour, duration, bookingId) {
+        if (!db || !roomType) return Promise.resolve();
         var ref = db.ref(getSlotLockPath(branch, roomType, date));
         return ref.transaction(function (current) {
-          if (!current || typeof current !== 'object') return undefined;
           var now = Date.now();
-          var map = Object.assign({}, current);
+          var map = (current && typeof current === 'object') ? Object.assign({}, current) : {};
           for (var hIdx = startHour; hIdx < startHour + duration; hIdx++) {
             var key = pad(hIdx);
             var existing = map[key];
-            if (!existing) return undefined;
-            if (existing.status === 'confirmed') {
+            // Never overwrite another booking's confirmed or active hold lock
+            if (existing && existing.bookingId !== bookingId &&
+                (existing.status === 'confirmed' || isValidActiveHold(existing, now))) {
+              return undefined;
+            }
+            map[key] = {
+              status: 'hold',
+              bookingId: bookingId,
+              roomType: roomType,
+              expiresAt: now + PAYMENT_CONFIG.holdTtlMs
+            };
+          }
+          return map;
+        }).catch(function () {});
+      }
+
+      function savePendingCheckout(obj) {
+        try {
+          if (obj && obj.bookingId) {
+            localStorage.setItem(PENDING_CHECKOUT_KEY, JSON.stringify(obj));
+          }
+        } catch (e) {}
+      }
+
+      function readPendingCheckout() {
+        try {
+          var raw = localStorage.getItem(PENDING_CHECKOUT_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          return (parsed && parsed.bookingId) ? parsed : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function clearPendingCheckout(matchId) {
+        try {
+          if (!matchId) {
+            localStorage.removeItem(PENDING_CHECKOUT_KEY);
+            return;
+          }
+          var cur = readPendingCheckout();
+          if (cur && cur.bookingId === matchId) {
+            localStorage.removeItem(PENDING_CHECKOUT_KEY);
+          }
+        } catch (e) {}
+      }
+
+      function checkPendingCheckoutRecovery() {
+        if (!db || state.processing) return;
+        var pending = readPendingCheckout();
+        if (!pending || !pending.bookingId) return;
+        var ageMs = Date.now() - (Number(pending.savedAt) || 0);
+        if (ageMs > 24 * 60 * 60 * 1000) {
+          clearPendingCheckout(pending.bookingId);
+          return;
+        }
+        // Check if already saved locally in My Bookings
+        if (findBooking(pending.bookingId)) {
+          clearPendingCheckout(pending.bookingId);
+          return;
+        }
+        db.ref(BOOKINGS_NODE + '/' + pending.bookingId).once('value').then(function (snap) {
+          if (!snap.exists()) return;
+          var val = snap.val();
+          if (!val || typeof val !== 'object') return;
+          var st = String(val.bookingStatus || val.status || '').toLowerCase();
+          if (st === 'confirmed') {
+            var merged = Object.assign({}, pending.recordTemplate || {}, val);
+            merged.bookingId = merged.bookingId || pending.bookingId;
+            saveBookingLocally(merged);
+            clearPendingCheckout(pending.bookingId);
+            renderSlotGrid();
+            openConfirmation(merged);
+            toast('Your payment was confirmed via webhook! Booking Pass is ready.');
+          }
+        }).catch(function () {});
+      }
+
+      function confirmSlotLock(branch, roomType, date, startHour, duration, bookingId, allowReclaimIfFree) {
+        if (!roomType) return Promise.reject(new Error('invalid-room'));
+        var ref = db.ref(getSlotLockPath(branch, roomType, date));
+        return ref.transaction(function (current) {
+          if (!allowReclaimIfFree && (!current || typeof current !== 'object')) return undefined;
+          var now = Date.now();
+          var map = (current && typeof current === 'object') ? Object.assign({}, current) : {};
+          for (var hIdx = startHour; hIdx < startHour + duration; hIdx++) {
+            var key = pad(hIdx);
+            var existing = map[key];
+            if (!existing) {
+              if (!allowReclaimIfFree) return undefined;
+            } else if (existing.status === 'confirmed') {
               if (existing.bookingId !== bookingId) return undefined;
             } else if (existing.status === 'hold') {
-              if (existing.bookingId !== bookingId || !isValidActiveHold(existing, now)) {
+              if (existing.bookingId !== bookingId) {
+                if (isValidActiveHold(existing, now)) return undefined;
+                if (!allowReclaimIfFree) return undefined;
+              } else if (!allowReclaimIfFree && !isValidActiveHold(existing, now)) {
                 return undefined;
               }
             } else {
@@ -5672,6 +6085,139 @@
             var paid = false;
             var finalizing = false;
             var confirmedDone = false;
+            var confirmationShown = false;
+            var watchRef = db.ref(BOOKINGS_NODE + '/' + pendingId);
+            var rzpInstance = null;
+
+            function detachWatch() {
+              try { if (watchRef) watchRef.off('value'); } catch (e) {}
+            }
+
+            function buildBaseRecord(rzpOrderId, rzpPaymentId, payStatus) {
+              var nowIsoLocal = new Date().toISOString();
+              return {
+                bookingId: pendingId,
+                branch: bookingBranch,
+                category: pricing.pkg.category,
+                roomType: roomType,
+                roomLabel: roomLabel,
+                customerName: clean.customerName,
+                contactNumber: clean.contactNumber,
+                whatsappNumber: clean.whatsappNumber,
+                celebrationType: clean.celebrationType,
+                celebrationName: clean.celebrationName || '',
+                celebrationNumber: clean.celebrationNumber || '',
+                celebrationNumberType: clean.celebrationNumberType || '',
+                celebrationSummary: clean.celebrationSummary || clean.celebrationType,
+                bookingDate: bookingDate,
+                date: bookingDate,
+                startHour: startHour,
+                startTime: formatHour12(startHour),
+                endTime: formatHour12(startHour + duration),
+                slot: slotStr,
+                durationHours: duration,
+                packageId: pricing.pkg.id,
+                packageName: pricing.pkg.name,
+                packagePrice: pricing.pkg.price,
+                baseGuests: pricing.pkg.baseGuests,
+                totalPersons: pricing.persons,
+                extraGuests: pricing.extraGuests,
+                extraGuestRate: pricing.extraGuestRate,
+                extraGuestCharge: pricing.extraGuestCharge,
+                selectedAddons: pricing.selectedAddonObjs.map(function (a) { return a.name; }),
+                addonsTotal: pricing.addonsTotal,
+                totalBookingValue: pricing.totalBookingValue,
+                venueAdvance: pricing.venueAdvance,         // 750
+                gatewayFee: pricing.gatewayFee,             // 45
+                onlinePaymentAmount: pricing.onlinePaymentAmount, // 795
+                balanceAtVenue: pricing.balanceAtVenue,     // totalBookingValue - 750
+                offerDiscount: pricing.offerDiscount || 0,
+                appliedOffer: pricing.offer ? { id: pricing.offer.id || '', title: pricing.offer.title || '', type: pricing.offer.type || '', discount: pricing.offerDiscount || 0 } : null,
+                razorpayOrderId: rzpOrderId || '',
+                razorpayPaymentId: rzpPaymentId || '',
+                paymentStatus: payStatus || (BACKEND_CONFIG.enabled ? 'paid_verified' : 'paid_client_unverified_demo'),
+                bookingStatus: 'confirmed',
+                status: 'confirmed',
+                source: 'Online',
+                createdAt: nowIsoLocal,
+                updatedAt: nowIsoLocal
+              };
+            }
+
+            function finishConfirmationUI(finalRecord) {
+              if (confirmationShown) return;
+              confirmationShown = true;
+              confirmedDone = true;
+              paid = true;
+              finalizing = false;
+              detachWatch();
+              clearPendingCheckout(pendingId);
+              saveBookingLocally(finalRecord);
+              state.processing = false;
+              document.getElementById('submitBtn').disabled = false;
+              statusEl.textContent = '';
+              state.selectedStartHour = null;
+              state.slotAutoAdjusted = false;
+              renderSlotGrid();
+              try { if (rzpInstance && typeof rzpInstance.close === 'function') rzpInstance.close(); } catch (e) {}
+              openConfirmation(finalRecord);
+            }
+
+            // Persist local recovery template in case phone suspends browser during PhonePe/UPI app switch
+            savePendingCheckout({
+              bookingId: pendingId,
+              savedAt: Date.now(),
+              recordTemplate: buildBaseRecord(orderData.orderId || '', '', 'pending')
+            });
+
+            // Live Firebase watcher: if Razorpay Webhook confirms booking while UPI app switch stalled JS handler()
+            watchRef.on('value', function (snap) {
+              if (confirmationShown || !snap.exists()) return;
+              var liveVal = snap.val();
+              if (!liveVal || typeof liveVal !== 'object') return;
+              var liveSt = String(liveVal.bookingStatus || liveVal.status || '').toLowerCase();
+              if (liveSt === 'confirmed' && liveVal.razorpayPaymentId) {
+                var recoveredRec = Object.assign({}, buildBaseRecord(liveVal.razorpayOrderId || orderData.orderId || '', liveVal.razorpayPaymentId, liveVal.paymentStatus || 'paid_via_webhook'), liveVal);
+                finishConfirmationUI(recoveredRec);
+                toast('Payment verified via webhook! Booking Pass confirmed.');
+              }
+            });
+
+            // Pack complete booking metadata (max 15 keys, max 256 chars/value) so Razorpay Webhook can lock Firebase & Sheet even if browser closes
+            var rzpNotes = {
+              bookingId: cleanNoteVal(pendingId, 60),
+              branch: cleanNoteVal(bookingBranch, 30),
+              roomType: cleanNoteVal(roomType, 40),
+              packageId: cleanNoteVal(pricing.pkg.id, 60),
+              packageName: cleanNoteVal(pricing.pkg.name, 100),
+              bookingDate: cleanNoteVal(bookingDate, 20),
+              startHour: String(startHour),
+              durationHours: String(duration),
+              slot: cleanNoteVal(slotStr, 60),
+              customerName: cleanNoteVal(clean.customerName, 80),
+              phone: cleanNoteVal(clean.contactNumber, 20),
+              whatsapp: cleanNoteVal(clean.whatsappNumber, 20),
+              celeb: [
+                cleanNoteVal(clean.celebrationType, 40),
+                cleanNoteVal(clean.celebrationName, 60),
+                cleanNoteVal(clean.celebrationNumber, 10),
+                cleanNoteVal(clean.celebrationNumberType, 20)
+              ].join('|').slice(0, 240),
+              amounts: [
+                pricing.totalBookingValue,
+                pricing.venueAdvance,
+                pricing.gatewayFee,
+                pricing.onlinePaymentAmount,
+                pricing.balanceAtVenue,
+                pricing.persons,
+                pricing.extraGuests,
+                pricing.pkg.price,
+                pricing.extraGuestCharge,
+                pricing.addonsTotal
+              ].join('|'),
+              addons: cleanNoteVal(pricing.selectedAddonObjs.map(function (a) { return a.name; }).join(', '), 240)
+            };
+
             var rzpOptions = {
               key: PAYMENT_CONFIG.razorpayKey,
               amount: orderData.amount || pricing.onlinePaymentAmount * 100, // 79500 paise (₹795)
@@ -5679,73 +6225,31 @@
               name: 'Blink Events',
               description: bookingBranch + ' Branch — ' + pricing.pkg.name + ' (' + roomLabel + ') \u2022 ' + slotStr + ' (' + formatDate(bookingDate) + ')',
               prefill: { name: clean.customerName, email: clean.customerEmail || BRAND.email, contact: clean.contactNumber },
+              notes: rzpNotes,
               retry: { enabled: true },
               theme: { color: '#20B152' },
               handler: function (response) {
                 if (!response || !response.razorpay_payment_id) {
-                  state.processing = false;
-                  document.getElementById('submitBtn').disabled = false;
-                  statusEl.textContent = '';
-                  showNotice('Payment Verification Issue', 'Missing payment reference from Razorpay. Please contact ' + BRAND.phoneDisplay + ' if amount was debited.');
+                  statusEl.textContent = 'Checking payment verification with server\u2026';
                   return;
                 }
-                if (confirmedDone || finalizing) return;
+                if (confirmedDone || finalizing || confirmationShown) return;
                 paid = true;
                 finalizing = true;
                 if (db && typeof db.goOnline === 'function') {
                   try { db.goOnline(); } catch (e) {}
                 }
-                var nowIso = new Date().toISOString();
-                var record = {
-                  bookingId: pendingId,
-                  branch: bookingBranch,
-                  category: pricing.pkg.category,
-                  roomType: roomType,
-                  roomLabel: roomLabel,
-                  customerName: clean.customerName,
-                  contactNumber: clean.contactNumber,
-                  whatsappNumber: clean.whatsappNumber,
-                  celebrationType: clean.celebrationType,
-                  celebrationName: clean.celebrationName || '',
-                  celebrationNumber: clean.celebrationNumber || '',
-                  celebrationNumberType: clean.celebrationNumberType || '',
-                  celebrationSummary: clean.celebrationSummary || clean.celebrationType,
-                  bookingDate: bookingDate,
-                  date: bookingDate,
-                  startHour: startHour,
-                  startTime: formatHour12(startHour),
-                  endTime: formatHour12(startHour + duration),
-                  slot: slotStr,
-                  durationHours: duration,
-                  packageId: pricing.pkg.id,
-                  packageName: pricing.pkg.name,
-                  packagePrice: pricing.pkg.price,
-                  baseGuests: pricing.pkg.baseGuests,
-                  totalPersons: pricing.persons,
-                  extraGuests: pricing.extraGuests,
-                  extraGuestRate: pricing.extraGuestRate,
-                  extraGuestCharge: pricing.extraGuestCharge,
-                  selectedAddons: pricing.selectedAddonObjs.map(function (a) { return a.name; }),
-                  addonsTotal: pricing.addonsTotal,
-                  totalBookingValue: pricing.totalBookingValue,
-                  venueAdvance: pricing.venueAdvance,         // 750
-                  gatewayFee: pricing.gatewayFee,             // 45
-                  onlinePaymentAmount: pricing.onlinePaymentAmount, // 795
-                  balanceAtVenue: pricing.balanceAtVenue,     // totalBookingValue - 750
-                  razorpayOrderId: response.razorpay_order_id || orderData.orderId || '',
-                  razorpayPaymentId: response.razorpay_payment_id || '',
-                  paymentStatus: BACKEND_CONFIG.enabled ? 'paid_verified' : 'paid_client_unverified_demo',
-                  bookingStatus: 'confirmed',
-                  status: 'confirmed',
-                  createdAt: nowIso,
-                  updatedAt: nowIso
-                };
+                var record = buildBaseRecord(
+                  response.razorpay_order_id || orderData.orderId || '',
+                  response.razorpay_payment_id || '',
+                  BACKEND_CONFIG.enabled ? 'paid_verified' : 'paid_client_unverified_demo'
+                );
 
                 statusEl.textContent = 'Finalizing confirmation\u2026';
 
                 var finalizePromise;
                 if (BACKEND_CONFIG.enabled && BACKEND_CONFIG.verifyPaymentUrl) {
-                  finalizePromise = confirmSlotLock(bookingBranch, roomType, bookingDate, startHour, duration, pendingId)
+                  finalizePromise = confirmSlotLock(bookingBranch, roomType, bookingDate, startHour, duration, pendingId, true)
                     .then(function () {
                       return fetch(BACKEND_CONFIG.verifyPaymentUrl, {
                         method: 'POST',
@@ -5765,7 +6269,7 @@
                       });
                     });
                 } else {
-                  finalizePromise = confirmSlotLock(bookingBranch, roomType, bookingDate, startHour, duration, pendingId)
+                  finalizePromise = confirmSlotLock(bookingBranch, roomType, bookingDate, startHour, duration, pendingId, true)
                     .then(function () {
                       return db.ref(BOOKINGS_NODE + '/' + pendingId).set(record).catch(function (writeErr) {
                         return rollbackConfirmedSlotLock(bookingBranch, roomType, bookingDate, startHour, duration, pendingId)
@@ -5776,51 +6280,85 @@
 
                 finalizePromise
                   .then(function () {
-                    confirmedDone = true;
-                    finalizing = false;
-                    saveBookingLocally(record);
                     syncBookingToGoogleSheet(record, 'booking_confirmed').catch(function () {});
-                    state.processing = false;
-                    document.getElementById('submitBtn').disabled = false;
-                    statusEl.textContent = '';
-                    state.selectedStartHour = null;
-                    renderSlotGrid();
-                    openConfirmation(record);
+                    finishConfirmationUI(record);
                   })
                   .catch(function (err) {
                     finalizing = false;
                     console.error(err);
-                    state.processing = false;
-                    document.getElementById('submitBtn').disabled = false;
-                    statusEl.textContent = '';
-                    if (err && err.code === 'slot-taken') {
-                      renderSlotGrid();
-                      showNotice('Slot Hold Expired or Taken', 'Your temporary slot hold expired or was reserved by another customer before payment completed. Payment ID ' + record.razorpayPaymentId + ' was captured—please contact ' + BRAND.phoneDisplay + ' for a refund or reschedule.');
-                    } else {
+                    // One quick check: maybe the webhook already wrote the confirmed booking!
+                    db.ref(BOOKINGS_NODE + '/' + pendingId).once('value').then(function (cSnap) {
+                      var cVal = cSnap.exists() ? cSnap.val() : null;
+                      if (cVal && String(cVal.bookingStatus || cVal.status || '').toLowerCase() === 'confirmed') {
+                        finishConfirmationUI(Object.assign({}, record, cVal));
+                        return;
+                      }
+                      detachWatch();
+                      state.processing = false;
+                      document.getElementById('submitBtn').disabled = false;
+                      statusEl.textContent = '';
+                      if (err && err.code === 'slot-taken') {
+                        renderSlotGrid();
+                        showNotice('Slot Hold Expired or Taken', 'Another customer reserved this slot before your retry completed. Payment ID ' + record.razorpayPaymentId + ' was captured—please contact ' + BRAND.phoneDisplay + ' for a refund or reschedule.');
+                      } else {
+                        showNotice('Confirmation Issue', 'Payment ID ' + record.razorpayPaymentId + ' was captured, but the booking could not be saved. Please contact ' + BRAND.phoneDisplay + ' to finalize or refund.');
+                      }
+                    }).catch(function () {
+                      detachWatch();
+                      state.processing = false;
+                      document.getElementById('submitBtn').disabled = false;
+                      statusEl.textContent = '';
                       showNotice('Confirmation Issue', 'Payment ID ' + record.razorpayPaymentId + ' was captured, but the booking could not be saved. Please contact ' + BRAND.phoneDisplay + ' to finalize or refund.');
-                    }
+                    });
                   });
               },
               modal: {
                 ondismiss: function () {
-                  if (paid || finalizing || confirmedDone) return;
-                  releaseSlotHold(bookingBranch, roomType, bookingDate, startHour, duration, pendingId);
-                  state.processing = false;
-                  document.getElementById('submitBtn').disabled = false;
-                  statusEl.textContent = '';
-                  toast('Payment cancelled. Your slot hold has been released.', true);
+                  if (paid || finalizing || confirmedDone || confirmationShown) return;
+                  statusEl.textContent = 'Checking payment status\u2026';
+                  // Grace window so a PhonePe/UPI webhook arriving right as user returns/closes confirms instead of releasing!
+                  setTimeout(function () {
+                    if (paid || finalizing || confirmedDone || confirmationShown) return;
+                    db.ref(BOOKINGS_NODE + '/' + pendingId).once('value').then(function (snap) {
+                      if (paid || finalizing || confirmedDone || confirmationShown) return;
+                      var v = snap.exists() ? snap.val() : null;
+                      if (v && String(v.bookingStatus || v.status || '').toLowerCase() === 'confirmed' && v.razorpayPaymentId) {
+                        finishConfirmationUI(Object.assign({}, buildBaseRecord(v.razorpayOrderId || orderData.orderId || '', v.razorpayPaymentId, v.paymentStatus || 'paid_via_webhook'), v));
+                        toast('Payment confirmed via webhook! Booking Pass is ready.');
+                        return;
+                      }
+                      detachWatch();
+                      clearPendingCheckout(pendingId);
+                      releaseSlotHold(bookingBranch, roomType, bookingDate, startHour, duration, pendingId);
+                      state.processing = false;
+                      document.getElementById('submitBtn').disabled = false;
+                      statusEl.textContent = '';
+                      toast('Payment cancelled. Your slot hold has been released.', true);
+                    }).catch(function () {
+                      if (paid || finalizing || confirmedDone || confirmationShown) return;
+                      detachWatch();
+                      clearPendingCheckout(pendingId);
+                      releaseSlotHold(bookingBranch, roomType, bookingDate, startHour, duration, pendingId);
+                      state.processing = false;
+                      document.getElementById('submitBtn').disabled = false;
+                      statusEl.textContent = '';
+                      toast('Payment cancelled. Your slot hold has been released.', true);
+                    });
+                  }, 2500);
                 }
               }
             };
             if (orderData.orderId) rzpOptions.order_id = orderData.orderId;
             var rzp = new Razorpay(rzpOptions);
+            rzpInstance = rzp;
             rzp.on('payment.failed', function (resp) {
-              if (paid || finalizing || confirmedDone) return;
-              releaseSlotHold(bookingBranch, roomType, bookingDate, startHour, duration, pendingId);
-              state.processing = false;
-              document.getElementById('submitBtn').disabled = false;
-              statusEl.textContent = '';
-              showNotice('Payment Failed', (resp && resp.error && resp.error.description) ? resp.error.description : 'Payment could not be completed. Slot hold released.');
+              if (paid || finalizing || confirmedDone || confirmationShown) return;
+              // CRITICAL FIX: Do NOT release slot hold here! retry: { enabled: true } keeps Razorpay open
+              // so the customer can go back inside Razorpay (e.g., Debit Card -> PhonePe / UPI) and still keep their slot.
+              renewSlotHold(bookingBranch, roomType, bookingDate, startHour, duration, pendingId);
+              var errReason = (resp && resp.error && resp.error.description) ? resp.error.description : 'Payment attempt did not go through.';
+              statusEl.textContent = 'Payment attempt failed (' + errReason + ') — your slot is still held for retry inside Razorpay.';
+              toast('Payment failed — slot is still held! Try PhonePe / UPI or another method in the open window.', true);
             });
             rzp.open();
           })
@@ -6994,6 +7532,13 @@
       selectPackage('paradise_1');
       refreshCount();
       subscribeSiteSettings();
+      setInterval(updateOfferBanner, 1000);
+      setTimeout(checkPendingCheckoutRecovery, 1200);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') {
+          checkPendingCheckoutRecovery();
+        }
+      });
 
       /* =========================================================
          15. CUSTOMER FEEDBACK & LIVE REVIEWS SYSTEM
