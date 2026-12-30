@@ -3800,7 +3800,9 @@
         expandedPackages: {},
         vashiAudience: 'couples',
         legacyRoomLocks: {},
-        activeLegacyRoomRef: null
+        activeLegacyRoomRef: null,
+        companionRoomLocks: {},
+        activeCompanionRoomRef: null
       };
 
       var VASHI_AUDIENCE_THEMES = {
@@ -3845,6 +3847,13 @@
       /* Legacy shared room (pre-split bookings only). Never used for NEW bookings. */
       var LEGACY_PREMIUM_ROOM = 'premium_dinner';
       function isDinnerRoomType(rt) { return rt === 'dinner_luxury' || rt === 'dinner_royal'; }
+      function getSharedCompanionRoom(branch, roomType) {
+        if (branch === 'Vashi') {
+          if (roomType === 'family') return 'mega_party';
+          if (roomType === 'mega_party') return 'family';
+        }
+        return null;
+      }
       function resolveLegacyDinnerRoom(rec) {
         var pid = rec && rec.packageId;
         if (pid === 'vashi_dinner_luxury') return 'dinner_luxury';
@@ -5036,7 +5045,11 @@
       // conservatively occupy BOTH dinner rooms (matching their pre-split shared behaviour).
       function bookingOccupiesRoom(b, roomType) {
         var r = resolveBookingRoomTypeSafe(b);
-        return r === roomType || (r === LEGACY_PREMIUM_ROOM && isDinnerRoomType(roomType));
+        if (r === roomType) return true;
+        if (r === LEGACY_PREMIUM_ROOM && isDinnerRoomType(roomType)) return true;
+        var br = (b && b.branch) ? b.branch : state.branch;
+        var companion = getSharedCompanionRoom(br, roomType);
+        return !!(companion && r === companion);
       }
 
       // Returns an array of occupied hours (Numbers) for a booking record, tolerant of string-typed values.
@@ -5067,6 +5080,13 @@
           if (lock.status === 'confirmed') return { status: 'booked' };
           if (isValidActiveHold(lock, now)) {
             return { status: 'hold', expiresAt: lock.expiresAt };
+          }
+        }
+        var compLock = state.companionRoomLocks && state.companionRoomLocks[pad(hour)];
+        if (compLock) {
+          if (compLock.status === 'confirmed') return { status: 'booked' };
+          if (isValidActiveHold(compLock, now)) {
+            return { status: 'hold', expiresAt: compLock.expiresAt };
           }
         }
         if (isDinnerRoomType(currentRoomType)) {
@@ -5252,8 +5272,10 @@
         if (state.activeLockRef) { state.activeLockRef.off(); state.activeLockRef = null; }
         if (state.activeBookingsRef) { state.activeBookingsRef.off(); state.activeBookingsRef = null; }
         if (state.activeLegacyRoomRef) { state.activeLegacyRoomRef.off(); state.activeLegacyRoomRef = null; }
+        if (state.activeCompanionRoomRef) { state.activeCompanionRoomRef.off(); state.activeCompanionRoomRef = null; }
         state.slotLocks = {};
         state.legacyRoomLocks = {};
+        state.companionRoomLocks = {};
         state.legacyBookings = [];
         state.availabilitySubToken = (state.availabilitySubToken || 0) + 1;
 
@@ -5284,6 +5306,23 @@
           state.slotLocks = snap.val() || {};
           renderSlotGrid();
         });
+
+        var companionRoom = getSharedCompanionRoom(expectedBranch, expectedRoomType);
+        if (companionRoom) {
+          state.activeCompanionRoomRef = db.ref(getSlotLockPath(expectedBranch, companionRoom, expectedDate));
+          state.activeCompanionRoomRef.on('value', function (snap) {
+            var activePkg = PACKAGES[state.packageId];
+            var activeRoom = activePkg ? getRoomType(activePkg.category) : null;
+            if (subToken !== state.availabilitySubToken ||
+                state.branch !== expectedBranch ||
+                state.bookingDate !== expectedDate ||
+                activeRoom !== expectedRoomType) {
+              return;
+            }
+            state.companionRoomLocks = snap.val() || {};
+            renderSlotGrid();
+          });
+        }
 
         if (isDinnerRoomType(expectedRoomType)) {
           state.activeLegacyRoomRef = db.ref(getSlotLockPath(expectedBranch, LEGACY_PREMIUM_ROOM, expectedDate));
@@ -5728,12 +5767,17 @@
         var legacyPremiumRef = isDinnerRoomType(roomType)
           ? db.ref(getSlotLockPath(branch, LEGACY_PREMIUM_ROOM, date))
           : null;
+        var companionRoom = getSharedCompanionRoom(branch, roomType);
+        var companionRef = companionRoom
+          ? db.ref(getSlotLockPath(branch, companionRoom, date))
+          : null;
 
         return Promise.all([
           bookingsRef.once('value'),
           roomRef.once('value'),
           legacyRef.once('value'),
-          legacyPremiumRef ? legacyPremiumRef.once('value') : Promise.resolve(null)
+          legacyPremiumRef ? legacyPremiumRef.once('value') : Promise.resolve(null),
+          companionRef ? companionRef.once('value') : Promise.resolve(null)
         ]).then(function (snaps) {
           var checkNow = Date.now();
 
@@ -5798,6 +5842,18 @@
                   }
                 }
                 if (!pLinked || bookingOccupiesRoom({ roomType: pLinked }, roomType)) throw makeSlotTakenError();
+              }
+            }
+          }
+
+          // 3c) Shared-hall companion lock (Vashi family <-> mega_party)
+          var compNode = snaps[4] ? snaps[4].val() : null;
+          if (compNode && typeof compNode === 'object') {
+            for (var ch = startHour; ch < endHour; ch++) {
+              var cLock = compNode[pad(ch)];
+              if (cLock && cLock.bookingId !== bookingId &&
+                  (cLock.status === 'confirmed' || isValidActiveHold(cLock, checkNow))) {
+                throw makeSlotTakenError();
               }
             }
           }
@@ -5916,35 +5972,91 @@
         } catch (e) {}
       }
 
-      function checkPendingCheckoutRecovery() {
-        if (!db || state.processing) return;
-        var pending = readPendingCheckout();
-        if (!pending || !pending.bookingId) return;
-        var ageMs = Date.now() - (Number(pending.savedAt) || 0);
-        if (ageMs > 24 * 60 * 60 * 1000) {
-          clearPendingCheckout(pending.bookingId);
-          return;
+      var activeConfirmedModalId = '';
+
+      function getBookingIdFromUrl() {
+        try {
+          var p = new URLSearchParams(window.location.search || '');
+          return (p.get('booking') || '').trim();
+        } catch (e) {
+          return '';
         }
-        // Check if already saved locally in My Bookings
-        if (findBooking(pending.bookingId)) {
-          clearPendingCheckout(pending.bookingId);
-          return;
-        }
-        db.ref(BOOKINGS_NODE + '/' + pending.bookingId).once('value').then(function (snap) {
+      }
+
+      function setBookingIdInUrl(bookingId) {
+        try {
+          if (!bookingId || !window.history || !window.history.replaceState) return;
+          var url = new URL(window.location.href);
+          url.searchParams.set('booking', bookingId);
+          window.history.replaceState({}, '', url.toString());
+        } catch (e) {}
+      }
+
+      function clearBookingIdInUrl() {
+        try {
+          if (!window.history || !window.history.replaceState) return;
+          var url = new URL(window.location.href);
+          if (!url.searchParams.has('booking')) return;
+          url.searchParams.delete('booking');
+          window.history.replaceState({}, '', url.toString());
+        } catch (e) {}
+      }
+
+      function openConfirmationSafe(record) {
+        if (!record || !record.bookingId) return;
+        var ov = document.getElementById('cfOverlay');
+        var isOpen = ov && !ov.hidden && ov.classList.contains('is-open');
+        if (isOpen && activeConfirmedModalId === record.bookingId) return;
+        activeConfirmedModalId = record.bookingId;
+        openConfirmation(record);
+      }
+
+      function recoverBookingById(bookingId, recordTemplate) {
+        if (!db || !bookingId) return;
+        db.ref(BOOKINGS_NODE + '/' + bookingId).once('value').then(function (snap) {
           if (!snap.exists()) return;
           var val = snap.val();
           if (!val || typeof val !== 'object') return;
           var st = String(val.bookingStatus || val.status || '').toLowerCase();
           if (st === 'confirmed') {
-            var merged = Object.assign({}, pending.recordTemplate || {}, val);
-            merged.bookingId = merged.bookingId || pending.bookingId;
+            var merged = Object.assign({}, recordTemplate || {}, val);
+            merged.bookingId = merged.bookingId || bookingId;
             saveBookingLocally(merged);
-            clearPendingCheckout(pending.bookingId);
+            clearPendingCheckout(bookingId);
+            clearBookingIdInUrl();
             renderSlotGrid();
-            openConfirmation(merged);
-            toast('Your payment was confirmed via webhook! Booking Pass is ready.');
+            openConfirmationSafe(merged);
+            toast('Your payment was confirmed! Booking Pass is ready.');
           }
         }).catch(function () {});
+      }
+
+      function checkPendingCheckoutRecovery() {
+        if (!db || state.processing) return;
+        var pending = readPendingCheckout();
+        if (pending && pending.bookingId) {
+          var ageMs = Date.now() - (Number(pending.savedAt) || 0);
+          if (ageMs > 24 * 60 * 60 * 1000) {
+            clearPendingCheckout(pending.bookingId);
+          } else if (findBooking(pending.bookingId)) {
+            clearPendingCheckout(pending.bookingId);
+            clearBookingIdInUrl();
+            return;
+          } else {
+            recoverBookingById(pending.bookingId, pending.recordTemplate || {});
+            return;
+          }
+        }
+        var urlBookingId = getBookingIdFromUrl();
+        if (urlBookingId && urlBookingId.indexOf('BLINK-') === 0) {
+          var localExisting = findBooking(urlBookingId);
+          if (localExisting) {
+            clearBookingIdInUrl();
+            openConfirmationSafe(localExisting);
+          } else {
+            recoverBookingById(urlBookingId, {});
+          }
+        }
       }
 
       function confirmSlotLock(branch, roomType, date, startHour, duration, bookingId, allowReclaimIfFree) {
@@ -6152,6 +6264,7 @@
               finalizing = false;
               detachWatch();
               clearPendingCheckout(pendingId);
+              clearBookingIdInUrl();
               saveBookingLocally(finalRecord);
               state.processing = false;
               document.getElementById('submitBtn').disabled = false;
@@ -6160,7 +6273,7 @@
               state.slotAutoAdjusted = false;
               renderSlotGrid();
               try { if (rzpInstance && typeof rzpInstance.close === 'function') rzpInstance.close(); } catch (e) {}
-              openConfirmation(finalRecord);
+              openConfirmationSafe(finalRecord);
             }
 
             // Persist local recovery template in case phone suspends browser during PhonePe/UPI app switch
@@ -6169,6 +6282,7 @@
               savedAt: Date.now(),
               recordTemplate: buildBaseRecord(orderData.orderId || '', '', 'pending')
             });
+            setBookingIdInUrl(pendingId);
 
             // Live Firebase watcher: if Razorpay Webhook confirms booking while UPI app switch stalled JS handler()
             watchRef.on('value', function (snap) {

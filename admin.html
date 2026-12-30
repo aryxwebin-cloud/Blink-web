@@ -3273,6 +3273,13 @@
       function isDinnerRoom(roomType) {
         return roomType === 'dinner_luxury' || roomType === 'dinner_royal';
       }
+      function getSharedCompanionRoom(branch, roomType) {
+        if (branch === 'Vashi') {
+          if (roomType === 'family') return 'mega_party';
+          if (roomType === 'mega_party') return 'family';
+        }
+        return null;
+      }
       function isLegacyPremiumRaw(raw) {
         return !!raw && typeof raw.roomType === 'string' && raw.roomType.trim() === LEGACY_PREMIUM_ROOM;
       }
@@ -5047,10 +5054,11 @@
           if ((b.branch || 'Kurla') !== branch) continue;
           if ((b.bookingDate || b.date) !== date) continue;
           var bRoom = b.roomType || 'couples';
+          var companionRoom = getSharedCompanionRoom(branch, roomType);
           if (!b.roomType && b.legacyRoomType) {
             // Unattributable legacy shared-dinner booking: occupies both dinner rooms (pre-split behaviour).
             if (roomType && !isDinnerRoom(roomType)) continue;
-          } else if (roomType && bRoom !== roomType) continue;
+          } else if (roomType && bRoom !== roomType && bRoom !== companionRoom) continue;
           var bStart = Number(b.startHour);
           var bDur = Number(b.durationHours);
           if (!isFinite(bDur) || bDur < 1) bDur = 1;
@@ -5071,6 +5079,14 @@
         var rdNode = rNode && rNode[date];
         if (rdNode && rdNode[hh] && isActiveSlotLock(rdNode[hh], now)) {
           return rdNode[hh];
+        }
+
+        var compRoom = getSharedCompanionRoom(branch, roomType);
+        if (compRoom) {
+          var compNode = bNode[compRoom] && bNode[compRoom][date];
+          if (compNode && compNode[hh] && isActiveSlotLock(compNode[hh], now)) {
+            return Object.assign({}, compNode[hh], { _isSharedHall: true });
+          }
         }
 
         if (isDinnerRoom(roomType)) {
@@ -5144,7 +5160,8 @@
         state.bookings.forEach(function (b) {
           if (!b || b.bookingStatus !== 'confirmed') return;
           if (b.branch !== branch || b.bookingDate !== dateISO) return;
-          var matchesRoom = b.roomType === roomType || (!b.roomType && b.legacyRoomType && isDinnerRoom(roomType));
+          var compRmDay = getSharedCompanionRoom(branch, roomType);
+          var matchesRoom = b.roomType === roomType || (compRmDay && b.roomType === compRmDay) || (!b.roomType && b.legacyRoomType && isDinnerRoom(roomType));
           if (!matchesRoom) return;
           dayBookings.push(b);
           if (b.isOfflineBlock) blockCount += 1;
@@ -5705,9 +5722,10 @@
             if (b.bookingStatus !== 'confirmed') return;
             if (excludeBookingId && b.bookingId === excludeBookingId) return;
             if (b.branch !== branch || b.bookingDate !== date) return;
+            var compRmLeg = getSharedCompanionRoom(branch, roomType);
             if (!b.roomType && b.legacyRoomType) {
               if (!isDinnerRoom(roomType)) return;
-            } else if ((b.roomType || 'couples') !== roomType) return;
+            } else if ((b.roomType || 'couples') !== roomType && (b.roomType || 'couples') !== compRmLeg) return;
             var bStart = Number(b.startHour);
             var bDur = Number(b.durationHours);
             if (!isFinite(bStart) || !isFinite(bDur) || bDur < 1) return;
