@@ -2988,7 +2988,7 @@
 
             <div style="margin-top: 20px;">
               <button type="submit" class="btn btn--rose" id="submitBtn" style="width: 100%; min-height: 54px;">
-                Pay ₹1 Online &amp; Confirm Booking
+                Pay ₹795 Online &amp; Confirm Booking
               </button>
             </div>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
@@ -3014,16 +3014,16 @@
 
               <div class="summary-paybox">
                 <div class="summary-paybox__row">
-                  <span>Venue Advance (TEST)</span>
-                  <b id="sumVenueAdvance">₹1</b>
+                  <span>Venue Advance</span>
+                  <b id="sumVenueAdvance">₹750</b>
                 </div>
                 <div class="summary-paybox__row">
                   <span>Platform, Tax &amp; Gateway Charges</span>
-                  <b id="sumGatewayFee">₹0</b>
+                  <b id="sumGatewayFee">₹45</b>
                 </div>
                 <div class="summary-paybox__row summary-paybox__total">
                   <span>Online Advance Payable</span>
-                  <b id="sumOnlinePay">₹1</b>
+                  <b id="sumOnlinePay">₹795</b>
                 </div>
               </div>
 
@@ -3033,7 +3033,7 @@
               </div>
 
               <p class="policy-note" id="paymentPolicyNote">
-                ⚠️ ₹1 TEST MODE ACTIVE: ₹1 Online Advance (₹0 Gateway Fee). Testing ke baad original ₹795 wala index.html wapas upload kar dena.
+                ₹750 Venue Advance + ₹45 Platform, Tax &amp; Gateway Charges = ₹795 Online Advance Payable. ₹750 is adjusted toward your total booking value.
               </p>
             </div>
           </aside>
@@ -3302,7 +3302,7 @@
         <div class="cf-balance-strip">
           <div class="cf-balance-strip__left">
             <span class="cf-balance-strip__label">Balance Due at Venue</span>
-            <span class="cf-balance-strip__sub" id="cfAdvanceCreditedSub">Paid online: ₹1</span>
+            <span class="cf-balance-strip__sub" id="cfAdvanceCreditedSub">Paid online: ₹795</span>
           </div>
           <strong class="cf-balance-strip__amt" id="cfBalanceHeroAmount">₹0</strong>
         </div>
@@ -3399,9 +3399,9 @@
 
       var PAYMENT_CONFIG = {
         razorpayKey: 'rzp_live_U8QIzNDulRoLln',
-        venueAdvance: 1,
-        gatewayFee: 0,
-        expectedOnlineTotal: 1,
+        venueAdvance: 750,
+        gatewayFee: 45,
+        expectedOnlineTotal: 795,
         currency: 'INR',
         holdTtlMs: 10 * 60 * 1000 // 10-minute atomic temporary hold (safe for Debit Card -> UPI/PhonePe retries)
       };
@@ -3917,7 +3917,7 @@
           durationHours: 3,
           baseGuests: 20,
           extraGuestRate: 300,
-          extraHourRate: 700,
+          extraHourRate: 1000,
           badge: '',
           featured: false,
           includedAddons: ['screen_setup', 'letter_name', 'letter_digit', 'bubble_entry', 'fog_smoke', 'hanging_photo', 'cake_half_kg'],
@@ -3942,7 +3942,7 @@
           durationHours: 3,
           baseGuests: 30,
           extraGuestRate: 300,
-          extraHourRate: 700,
+          extraHourRate: 1000,
           badge: 'MOST POPULAR',
           featured: true,
           includedAddons: ['screen_setup', 'letter_name', 'letter_digit', 'bubble_entry', 'fog_smoke', 'hanging_photo', 'cake_half_kg'],
@@ -3968,7 +3968,7 @@
           durationHours: 3,
           baseGuests: 50,
           extraGuestRate: 300,
-          extraHourRate: 700,
+          extraHourRate: 1000,
           badge: 'GRAND 50 GUESTS',
           featured: false,
           includedAddons: ['screen_setup', 'letter_name', 'letter_digit', 'bubble_entry', 'fog_smoke', 'hanging_photo', 'cake_half_kg'],
@@ -5129,7 +5129,7 @@
           if (state.category === 'heaven_couple') {
             document.getElementById('pkgCatNote').textContent = 'Heaven for Couple \u2022 Base Guests: 2 \u2022 Extra Guest: \u20B9299/person \u2022 Extra 1 Hr: \u20B9700';
           } else if (state.category === 'mega_party') {
-            document.getElementById('pkgCatNote').textContent = 'Mega Party Group Events \u2022 20 to 50 Guests \u2022 Extra Guest: \u20B9300/person \u2022 Extra 1 Hr: \u20B9700';
+            document.getElementById('pkgCatNote').textContent = 'Mega Party Group Events \u2022 20 to 50 Guests \u2022 Extra Guest: \u20B9300/person \u2022 Extra 1 Hr: \u20B91,000';
           } else if (state.category === 'dinner_luxury') {
             document.getElementById('pkgCatNote').textContent = 'Luxury Dinner Setup \u2022 Base Guests: 2 \u2022 Extra Guest: \u20B9299/person \u2022 Extra 1 Hr: \u20B91,000';
           } else if (state.category === 'dinner_royal') {
