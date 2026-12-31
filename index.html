@@ -2654,7 +2654,7 @@
 
             <div style="margin-top: 20px;">
               <button type="submit" class="btn btn--rose" id="submitBtn" style="width: 100%; min-height: 54px;">
-                Pay ₹795 Online &amp; Confirm Booking
+                Pay ₹1 Online &amp; Confirm Booking
               </button>
             </div>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
@@ -2680,16 +2680,16 @@
 
               <div class="summary-paybox">
                 <div class="summary-paybox__row">
-                  <span>Venue Advance</span>
-                  <b id="sumVenueAdvance">₹750</b>
+                  <span>Venue Advance (TEST)</span>
+                  <b id="sumVenueAdvance">₹1</b>
                 </div>
                 <div class="summary-paybox__row">
                   <span>Platform, Tax &amp; Gateway Charges</span>
-                  <b id="sumGatewayFee">₹45</b>
+                  <b id="sumGatewayFee">₹0</b>
                 </div>
                 <div class="summary-paybox__row summary-paybox__total">
                   <span>Online Advance Payable</span>
-                  <b id="sumOnlinePay">₹795</b>
+                  <b id="sumOnlinePay">₹1</b>
                 </div>
               </div>
 
@@ -2699,7 +2699,7 @@
               </div>
 
               <p class="policy-note" id="paymentPolicyNote">
-                ₹750 Venue Advance + ₹45 Platform, Tax &amp; Gateway Charges = ₹795 Online Advance Payable. ₹750 is adjusted toward your total booking value.
+                ⚠️ ₹1 TEST MODE ACTIVE: ₹1 Online Advance (₹0 Gateway Fee). Testing ke baad original ₹795 wala index.html wapas upload kar dena.
               </p>
             </div>
           </aside>
@@ -3047,9 +3047,9 @@
 
       var PAYMENT_CONFIG = {
         razorpayKey: 'rzp_live_U8QIzNDulRoLln',
-        venueAdvance: 750,
-        gatewayFee: 45,
-        expectedOnlineTotal: 795,
+        venueAdvance: 1,
+        gatewayFee: 0,
+        expectedOnlineTotal: 1,
         currency: 'INR',
         holdTtlMs: 10 * 60 * 1000 // 10-minute atomic temporary hold (safe for Debit Card -> UPI/PhonePe retries)
       };
